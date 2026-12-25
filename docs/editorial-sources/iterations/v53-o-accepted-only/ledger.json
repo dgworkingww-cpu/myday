@@ -1,0 +1,1197 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "first-candidate.json": "61428540f1a0c4ebcf5388d528c33b8dc6bc1fc7d604d375dbe4bdde52214161",
+    "first-gate.json": "9de6701ea43b086353bc134b4c140a3f29ef03779459857ad7e48b1909ff5714",
+    "first-accepted.json": "a6c3c3f0ffd381641e75145dedf9d62b53c8d4be0dc4bc4a3ccef626e88466b8",
+    "first-held.json": "7bf2487a7a22326b8358e2c12d81ce6f6288a1c434b6a459a7dc79124f077642",
+    "reround-candidate.json": "303e08692de8db2353b1b293afea962155098430ea4bbfd395ceea875c985801",
+    "reround-gate.json": "28533002687af4e77d613d6b600fcbd7ff1d93ccee8c13b682b9297f415a0152",
+    "reround-accepted.json": "1a9143f4816e43e0e4ec600fbc011b2a50c7d5b8fd132471c629f0ba888f404c",
+    "reround-held.json": "4a8dfd1b69263b841ca9688a95c0d6c6fd88249fdd33a425aa717aa21e0409e4",
+    "previous-priority-proof.json": "a213bfd470e85a180affc8f072469433b02768a778f7cf7199f16634a79f7095"
+  },
+  "batches": [
+    {
+      "batch": "first",
+      "acceptedCount": 15,
+      "candidateCount": 23
+    },
+    {
+      "batch": "reround",
+      "acceptedCount": 8,
+      "candidateCount": 8
+    }
+  ],
+  "priorInventorySHA256": "f88879297a2feadb4faf2446c984c70f7c37113a77401196b339dba947714b2a",
+  "beforeConstructor": 3570,
+  "afterConstructor": 3570,
+  "rows": [
+    {
+      "id": "constructor:t15-auction-001",
+      "game": "auction",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "t15-auction-001",
+        "game": "auction",
+        "prompt": "Сколько школьных предметов назовёшь?",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-auction-001",
+        "game": "auction",
+        "prompt": "Самые нелепые отмазки за двойку, которую нужно показать родителям.",
+        "topics": [
+          "childhood",
+          "family"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "2b41a6bce9127f704c1dfc8156546197a7f6c6d808c0665931280124d34d6889",
+      "runtimeDigest": "4edb9a00d09486df3c150e41c9099a3fc309665d0278c387b0936c47b7f84555",
+      "score": 9.3,
+      "batch": "first",
+      "acceptedIndex": 1
+    },
+    {
+      "id": "constructor:b16-au-013",
+      "game": "auction",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "b16-au-013",
+        "game": "auction",
+        "prompt": "Сколько причин придумать вымышленному ведущему, чтобы оправдать кривую вывеску своего шоу?",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b16-au-013",
+        "game": "auction",
+        "prompt": "Отмазки друга, который надел свитер наизнанку и уверяет, что так модно.",
+        "topics": [
+          "roast",
+          "stupid"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "937e616e6a6cdbb4e2c853fbc05b2f02104eebe99cab2c245154d7497f9dd44f",
+      "runtimeDigest": "8f40cd296b65435ff9edc587a8ae7b903879851554062e540e68fd6c531195b9",
+      "score": 9.4,
+      "batch": "first",
+      "acceptedIndex": 2
+    },
+    {
+      "id": "constructor:b07-da-037",
+      "game": "dare",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b07-da-037",
+        "game": "dare",
+        "prompt": "Озвучь вымышленное любовное голосовое, в котором тебя постоянно перебивает будильник.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b07-da-037",
+        "game": "dare",
+        "prompt": "Озвучь выдуманную голосовуху крашу: оправдайся, зачем репетировал стоны перед зеркалом. Не отправляй.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "31250c0755d47308b6c26470541c8c2e0429f0d6831e41a55a4ea9b1e09bcb2f",
+      "runtimeDigest": "dc5e1af33eea3f45b6f8f6c9e94f7faba71916256a73e30867ec5fabd26393a3",
+      "score": 9.1,
+      "batch": "first",
+      "acceptedIndex": 3
+    },
+    {
+      "id": "constructor:b15-da-001",
+      "game": "dare",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "b15-da-001",
+        "game": "dare",
+        "prompt": "Объяви опоздавший чайник главным гостем вечеринки с торжественной речью на 10 секунд.",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b15-da-001",
+        "game": "dare",
+        "prompt": "Объяви опоздавший чайник главным гостем вечеринки, словно он звезда.",
+        "topics": [
+          "parties",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "203e5cb10662d79824af78a29a752584984279cd14d633d316533748265921da",
+      "runtimeDigest": "d4e76d58a37a34f3863cc65897916ff6b63da5cf1d270209f1d18cee9d90f4e5",
+      "score": 9.0,
+      "batch": "first",
+      "acceptedIndex": 4
+    },
+    {
+      "id": "constructor:b11-im-021",
+      "game": "imposter",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b11-im-021",
+        "game": "imposter",
+        "prompt": "Признаться на расстоянии",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Любовное письмо",
+          "Романтическое голосовое"
+        ]
+      },
+      "after": {
+        "id": "b11-im-021",
+        "game": "imposter",
+        "prompt": "Интимное признание не в тот чат",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "pair": [
+          "Интимное признание в семейном чате",
+          "Интимное признание в рабочем чате"
+        ]
+      },
+      "priorDigest": "e2e422d3cf5fa4b86488714ef9ddb664b59d21b3f6930188ec1fae3747a3266d",
+      "runtimeDigest": "910e200c47e99ffc8b47fb13529a745dd3112855c6763794786b09c280754ace",
+      "score": 9.3,
+      "batch": "first",
+      "acceptedIndex": 5
+    },
+    {
+      "id": "constructor:b06-ph-001",
+      "game": "phone",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "b06-ph-001",
+        "game": "phone",
+        "prompt": "Маленький мальчик принёс на урок банку с жабой и объяснил, что это его домашний психолог.",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "after": {
+        "id": "b06-ph-001",
+        "game": "phone",
+        "prompt": "Мама в панике вытряхивает жабу из школьного рюкзака.",
+        "topics": [
+          "family",
+          "childhood"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 4
+        }
+      },
+      "priorDigest": "915896488d2933a34dc60a2adf23a8dbc0901a930739fed74fa0e3ccdbd2254a",
+      "runtimeDigest": "f771806608c69fa17d6b013c184aabed9eb27bf36293f16559ec569d7cc52ff0",
+      "score": 9.4,
+      "batch": "first",
+      "acceptedIndex": 6
+    },
+    {
+      "id": "constructor:t15-phone-001",
+      "game": "phone",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "t15-phone-001",
+        "game": "phone",
+        "prompt": "В зале суда чайник требует жилплощадь у холодильника.",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-phone-001",
+        "game": "phone",
+        "prompt": "Чайник боксирует с холодильником на ринге.",
+        "topics": [
+          "absurd",
+          "nonsense"
+        ],
+        "intensity": 1,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "38b29db02909e1cc8e4a04867a9e645d9cf874010125d18af500b0e564416915",
+      "runtimeDigest": "dc15446d2f0cf5761aa29b474563e5be17741b57700682acfa9d699b9e33bac9",
+      "score": 9.4,
+      "batch": "first",
+      "acceptedIndex": 7
+    },
+    {
+      "id": "constructor:b12-ra-031",
+      "game": "ranking",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b12-ra-031",
+        "game": "ranking",
+        "prompt": "Насколько неловко встретить первое января у краша и понять, что у тебя с собой только костюм Деда Мороза?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-ra-031",
+        "game": "ranking",
+        "prompt": "Насколько кринжово, если после курантов краш достаёт вместо презерватива конфету с ёлки?",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark",
+          "newYear"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "e78c4e94eb73e336dad808df92025916f050f5df8f9f52d8110804f124bfd83f",
+      "runtimeDigest": "146a9c881e1d2c692f7732c9aec9e089a34cb401152dcdfc2eb7269c03042a3b",
+      "score": 9.4,
+      "batch": "first",
+      "acceptedIndex": 8
+    },
+    {
+      "id": "constructor:b16-sp-003",
+      "game": "spy",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "b16-sp-003",
+        "game": "spy",
+        "prompt": "Автокинотеатр",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "roles": [
+          "Киномеханик",
+          "Кассир",
+          "Парковщик",
+          "Водитель",
+          "Охранник",
+          "Буфетчик"
+        ]
+      },
+      "after": {
+        "id": "b16-sp-003",
+        "game": "spy",
+        "prompt": "Автомойка, где машины моют зубными щётками",
+        "topics": [
+          "cars",
+          "stupid"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3,
+        "roles": [
+          "Мойщик",
+          "Владелец",
+          "Клиент",
+          "Кассир",
+          "Механик оборудования",
+          "Поставщик химии"
+        ]
+      },
+      "priorDigest": "d2e5373ca820192e2f4eb2fc03c57c518c33c361cab8fe912f853e5f3cd753d6",
+      "runtimeDigest": "fc015cd6a5bc3619b0a626c9e282885bfd9998a40c3f698b285ea27e6dd0afd8",
+      "score": 9.1,
+      "batch": "first",
+      "acceptedIndex": 9
+    },
+    {
+      "id": "constructor:b08-sy-009",
+      "game": "sync",
+      "scope": "constructor",
+      "mood": null,
+      "adult": false,
+      "before": {
+        "id": "b08-sy-009",
+        "game": "sync",
+        "prompt": "Что чаще всего компания забывает взять с собой?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Зарядку",
+          "Пакет",
+          "Ключ"
+        ]
+      },
+      "after": {
+        "id": "b08-sy-009",
+        "game": "sync",
+        "prompt": "Друг забыл имя именинника, а тост уже начался. Как спасаем?",
+        "topics": [
+          "friendship",
+          "humor"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Скажем «За легенду!»",
+          "Подскажем шёпотом",
+          "Сделаем вид, что микрофон сломался"
+        ]
+      },
+      "priorDigest": "ae117c88f2b0b323bb52478998b24ef02939aed79607bac1db6c1996c2a4c46d",
+      "runtimeDigest": "84e1ab52748b76b086ae7c52d0b8fdc40b0e9db74227932ebc4a4518838df2b4",
+      "score": 9.5,
+      "batch": "first",
+      "acceptedIndex": 11
+    },
+    {
+      "id": "constructor:b02-tr-012",
+      "game": "truth",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b02-tr-012",
+        "game": "truth",
+        "prompt": "Какая отмазка в истории про двойное свидание настолько тупая, что её можно продавать как комедию?",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "doNotTell",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b02-tr-012",
+        "game": "truth",
+        "prompt": "Какую ебанутую отмазку придумает изменщик, если его партнёр и любовник встретились в одном такси?",
+        "topics": [
+          "adult",
+          "adultCheating",
+          "doNotTell",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 4,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "d825124e0a9cbed115b2f652212f612fdbbd484e319c0b6f88d8501e18a350dc",
+      "runtimeDigest": "e5e7a54b31e9dd368ad0e713ed404c595f74e1f81905fda4597ec05826a78b56",
+      "score": 9.3,
+      "batch": "first",
+      "acceptedIndex": 12
+    },
+    {
+      "id": "constructor:b06-ph-017",
+      "game": "phone",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b06-ph-017",
+        "game": "phone",
+        "prompt": "Голосовое с фразой про страсть попало в заявку на ремонт сантехники, и мастер приехал с шампанским.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b06-ph-017",
+        "game": "phone",
+        "prompt": "На рабочем проекторе открыт чат с картинкой вибратора.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "083bcaa9468c4e7d27afd8bfa3db5fede660abaed0fbfac8e7aa7c611e1774e1",
+      "runtimeDigest": "dda65e8b91dba55684462e6af2e1f86b05f7482b960736dcfc5b362aa9478311",
+      "score": 9.3,
+      "batch": "first",
+      "acceptedIndex": 14
+    },
+    {
+      "id": "constructor:b12-co-038",
+      "game": "court",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый показал крашу диплом «Лучший любовник», который сам себе распечатал.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "056d120d5e4243b2735aa714b0187a4c9b6bc72ec0ad489740ad3cdaaf5d2bfc",
+      "runtimeDigest": "a0baf40ac7fefd6ff00f981b8351a937aa13643092a5d784475f30c93c248f29",
+      "score": 9.5,
+      "batch": "reround",
+      "acceptedIndex": 0
+    },
+    {
+      "id": "constructor:b15-fl-029",
+      "game": "flag",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "Соглашается обсуждать только те взрослые темы, про которые заранее договорились все участники.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "В три ночи после секса предлагает пополам оплатить отель, хотя сам позвал туда.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "4a4eb45bfd02fa622de6294829e4cf907829f92a04a6c0c73f63948c3487aada",
+      "runtimeDigest": "920bb6d9607eaed8a719dbef3e9db5ff64bd3f926b972984c31bccc2a7e4a087",
+      "score": 9.6,
+      "batch": "reround",
+      "acceptedIndex": 1
+    },
+    {
+      "id": "constructor:b16-im-031",
+      "game": "imposter",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Витрина белья",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Боди",
+          "Корсет"
+        ]
+      },
+      "after": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Пошлый секрет",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Эротический сон",
+          "Сексуальная фантазия"
+        ]
+      },
+      "priorDigest": "0fa804775c9cf2ddf622f45191aa55486f6dc2dc57a7adeab33ab75b120ca124",
+      "runtimeDigest": "a6cbe112c34d0added6889930a1be4e443f2dc0a4bfebebd6b640f680bdaec24",
+      "score": 9.56,
+      "batch": "reround",
+      "acceptedIndex": 2
+    },
+    {
+      "id": "constructor:b18-li-021",
+      "game": "lie",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Две странные покупки, которые неловко показать, и одна выдумка.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "after": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Два невинных слова, которые у тебя ассоциируются с сексом, и одно для блефа.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "priorDigest": "278b7592f41df7da06a98e5ce45609ca38064cf6a9183ae8c9dc1570996fc2b8",
+      "runtimeDigest": "4853febdb8263839321d064e1593156d0a084157757f2a2278c6e4a5a0fd53ad",
+      "score": 9.4,
+      "batch": "reround",
+      "acceptedIndex": 4
+    },
+    {
+      "id": "constructor:b03-ne-013",
+      "game": "never",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Использовал романтический стикер в деловом сообщении и заметил это слишком поздно.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Закрывал экран ладонью, когда при посторонних приходило пошлое сообщение.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "2891da9113f811e8115a01e0f3f3c4f0c8ade34d37405e915900f1fba0f9323d",
+      "runtimeDigest": "869c470c25274e6c9127dd9195ccd5fda7e7690297c1646b392804e128661578",
+      "score": 9.4,
+      "batch": "reround",
+      "acceptedIndex": 5
+    },
+    {
+      "id": "constructor:b05-sy-035",
+      "game": "sync",
+      "scope": "constructor",
+      "mood": null,
+      "adult": true,
+      "before": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "Кому хуже всего рассказать неловкую ночную историю?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Соседке",
+          "Случайному таксисту",
+          "Знакомому мастеру"
+        ]
+      },
+      "after": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "В три ночи зашёл разговор о сексе. Что оставишь в секрете?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "С кем был",
+          "Как облажался в постели",
+          "Почему сбежал сразу после"
+        ]
+      },
+      "priorDigest": "909a89fd9d3ed1f30669a5a51f897ab12e80758b3ef126c3e9240d989fc583b7",
+      "runtimeDigest": "4d6d8b8a96fd27a81ac64a5af021b833d8096ba27c696284c9c90d3f9ef4c774",
+      "score": 9.5,
+      "batch": "reround",
+      "acceptedIndex": 6
+    }
+  ],
+  "ordinaryRows": [
+    {
+      "id": "ordinary:auction:spicy:ab13cc3725c9ff515286",
+      "game": "auction",
+      "scope": "ordinary",
+      "mood": "spicy",
+      "adult": true,
+      "before": "Неловкие комплименты",
+      "after": "Комплименты, которые звучат как отзыв о сексе на маркетплейсе.",
+      "priorDigest": "c20a30d0a5ca0a92d4c8fdcfb952144796946c22d2323cf243c6f32ec0b6275b",
+      "runtimeDigest": "02e66a0dbfe05456ae6dd938650bbf2daa2abe50224bfbc610425e3ca044f570",
+      "score": 9.4,
+      "batch": "first",
+      "acceptedIndex": 0
+    },
+    {
+      "id": "ordinary:wrong:smart:eb32de656f93731ac627",
+      "game": "wrong",
+      "scope": "ordinary",
+      "mood": "smart",
+      "adult": false,
+      "before": [
+        "Что делает кнопка «Без звука» на телефоне?",
+        "Отключает звук"
+      ],
+      "after": [
+        "Что делает переключатель с перечёркнутым динамиком на смартфоне?",
+        "Отключает звук"
+      ],
+      "priorDigest": "5ef40f5be876cb252457994611c4949a76b55e1becdf99d12ef8b89653c9e998",
+      "runtimeDigest": "0b532385288f120462dc1cc389bb0df53cb9fd21ab28e8f572a12826728fbf5a",
+      "score": 9.1,
+      "batch": "first",
+      "acceptedIndex": 13
+    },
+    {
+      "id": "ordinary:lie:party:cd6cf42b104a9ec77511",
+      "game": "lie",
+      "scope": "ordinary",
+      "mood": "party",
+      "adult": false,
+      "before": "История, почему я опоздал на важную встречу.",
+      "after": "Две вещи, которые ты реально тащил на тусовку «на всякий случай», и одну выдуманную.",
+      "priorDigest": "ce411d02ab60b3544671a1f7c622d413e6b96f0eb43fc95adf33a970a1ef29c3",
+      "runtimeDigest": "6152729667344811bdc6e1ea62ebbd6b365256b5b0d59c93072f743cb55d32c9",
+      "score": 9.4,
+      "batch": "reround",
+      "acceptedIndex": 3
+    },
+    {
+      "id": "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+      "game": "wrong",
+      "scope": "ordinary",
+      "mood": "smart",
+      "adult": false,
+      "before": [
+        "Как называют телефон из прошлого с кнопками?",
+        "Кнопочный телефон"
+      ],
+      "after": [
+        "Телефон на зарядке уже 100%. Сколько процентов ещё не хватает?",
+        "0"
+      ],
+      "priorDigest": "1b05707cefa8d4aad42ac82641b470facb04da0d7362afb21ce77abfaedd56e3",
+      "runtimeDigest": "fb5606972ba0456286e9402dcfef87cc2794bbd9fc26c7e6dd4bd5853b449afe",
+      "score": 9.2,
+      "batch": "reround",
+      "acceptedIndex": 7
+    }
+  ],
+  "futureQuizRows": [
+    {
+      "id": "svoyak:53:Геймерская тусовка: Roblox и Mario:3:7e3133e8ecd2c95c3e10",
+      "game": "svoyak",
+      "scope": "quiz",
+      "mood": "party",
+      "adult": false,
+      "before": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "after": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "priorDigest": "5183709a8403d3c0b63c2614b7d3684d330b385ddadecbab5280e7ca5d116440",
+      "runtimeDigest": "03b2607d6614a04493f62dd41e5e77eb1a9126036c7e53b1c2881335ee4292b0",
+      "score": 8.89,
+      "batch": "first",
+      "acceptedIndex": 10
+    }
+  ]
+}

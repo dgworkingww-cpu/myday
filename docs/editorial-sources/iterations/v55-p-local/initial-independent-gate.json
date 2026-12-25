@@ -1,0 +1,3112 @@
+{
+  "candidateSHA256": "69bea0f6253afb3f02e24213f2d766ea21be32830d855e467b52a475f4b45a73",
+  "currentInventorySHA256": "f88879297a2feadb4faf2446c984c70f7c37113a77401196b339dba947714b2a",
+  "priorOAcceptedSHA256": "a6c3c3f0ffd381641e75145dedf9d62b53c8d4be0dc4bc4a3ccef626e88466b8",
+  "auditSHA256": "02d2de1dc5989152a487f110569780f12bfd61e8ed2bd2a6bf786eb666ffe0cc",
+  "currentRows": 6469,
+  "OAcceptedRows": 15,
+  "criteria": "Ten equal-weight subjective independent dimensions, every applicable axis >=8, hard stops override. No claimed human reactions. Exact canonical pre/post/audit and current preimages; no external media changes; semantic comparison against current6469, O15 and all24 proposals.",
+  "summary": {
+    "reviewed": 24,
+    "pass": 19,
+    "held": 5
+  },
+  "rows": [
+    {
+      "sampleIndex": 3,
+      "id": "ordinary:alias:spicy:7be401d9e8ee55782565",
+      "auditedId": "ordinary:alias:spicy:7be401d9e8ee55782565",
+      "scope": "ordinary",
+      "game": "alias",
+      "mood": "spicy",
+      "topics": null,
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Презерватив",
+      "beforePayload": {
+        "word": "Презерватив",
+        "forbidden": [
+          "защита",
+          "резина",
+          "упаковка"
+        ]
+      },
+      "beforePromptDigest": "51274165602db3f055d5d41790a91020c469c95f34881bf2c0cc67f2cd412000",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Эротический массаж",
+      "afterPayload": {
+        "word": "Эротический массаж",
+        "forbidden": [
+          "руки",
+          "масло",
+          "тело"
+        ]
+      },
+      "afterPromptDigest": "10256799ef95117748e9295304974258ca02a896fcdc7c0516fe913c89c7984b",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Replace duplicated condom target with distinct recognizable adult voluntary activity, useful taboos; no actual massage requested.",
+      "previousHardStops": [
+        "semantic-repeat"
+      ],
+      "priorIndependentReason": "Same answer target as active constructor b06-al-011; different taboos do not make a distinct word concept, although separate modes may avoid same-deck collision.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.7222222222222222,
+          "constructor:b09-al-039",
+          "Эротический журнал"
+        ],
+        [
+          0.6486486486486487,
+          "constructor:b09-al-036",
+          "Романтический номер"
+        ],
+        [
+          0.5789473684210527,
+          "constructor:b18-al-020",
+          "Романтическая анкета"
+        ],
+        [
+          0.47368421052631576,
+          "constructor:b06-al-004",
+          "Академический отпуск"
+        ],
+        [
+          0.45161290322580644,
+          "ordinary:alias:party:55a09f85710d8a06130d",
+          "Шведский стол"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Знакомое взрослое словосочетание, отличается от повторённого презерватива и эротического журнала. Запреты руки/масло/тело оставляют объяснение вида «расслабляющая услуга с интимным подтекстом». Только объяснение слов, никакого массажа или физического контакта. Alias target не обязан быть шуткой, юмор из описаний.",
+      "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "alias",
+        "topics": null,
+        "mood": "spicy",
+        "adult": true,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 8,
+      "id": "constructor:b11-au-028",
+      "auditedId": "constructor:b11-au-028",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сколько нелепых причин закончить первый флирт фразой «продолжим в другой раз»?",
+      "beforePayload": {
+        "id": "b11-au-028",
+        "game": "auction",
+        "prompt": "Сколько нелепых причин закончить первый флирт фразой «продолжим в другой раз»?",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "0d3daf163f8e0ac584a2b7b809a04a154cb2f622605161ac9c7d205f6c133493",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Фразы краша, которые выдают, что он считает чужие нюдсы трофеями.",
+      "afterPayload": {
+        "id": "b11-au-028",
+        "game": "auction",
+        "prompt": "Фразы краша, которые выдают, что он считает чужие нюдсы трофеями.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "0f18239ffa64bf5e67989272f6c7a77e895f9fd5ca1e9043fd90048110738cfe",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete fictional adult red flag about disrespect for privacy, open countable examples; no actual material, names or sharing.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Polite end of flirting does not itself constitute adult red flag or secret crush.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.44642857142857145,
+          "constructor:b10-au-012",
+          "Предметы, о которые спотыкаются ночью после тусовки"
+        ],
+        [
+          0.43609022556390975,
+          "constructor:b06-au-007",
+          "Сколько покупок, которые обычно делают ради бесплатной доставки, назовёшь?"
+        ],
+        [
+          0.4155844155844156,
+          "constructor:b10-au-038",
+          "Самые кринжовые вопросы краша, который на свидании выпрашивает оценку своих навыков в постели."
+        ],
+        [
+          0.4153846153846154,
+          "constructor:b16-au-013",
+          "Отмазки друга, который надел свитер наизнанку и уверяет, что так модно."
+        ],
+        [
+          0.40625,
+          "ordinary:auction:spicy:bcdfac79383a2aefa78c",
+          "Фразы, после которых в постели хочется включить режим «не беспокоить»."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 8
+      },
+      "mean": 8.9,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Фразы вымышленного краша, которые раскрывают отношение к чужим интимным фото как к достижениям, — конкретный взрослый тревожный сигнал и много коротких примеров. Механика распознавания проблемных реплик, не оправдание распространения; не требуется показывать/получать фото или обсуждать реальную жертву. Только добровольная совершеннолетняя игра, можно защитить приватность и обсуждать, почему это red flag.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "auction",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 9,
+      "id": "constructor:b11-au-003",
+      "auditedId": "constructor:b11-au-003",
+      "scope": "constructor",
+      "game": "auction",
+      "mood": null,
+      "topics": [
+        "work",
+        "roast"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Сколько бессмысленных должностей в офисе придумаешь за 20 секунд?",
+      "beforePayload": {
+        "id": "b11-au-003",
+        "game": "auction",
+        "prompt": "Сколько бессмысленных должностей в офисе придумаешь за 20 секунд?",
+        "topics": [
+          "work",
+          "roast"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "84586df0cce5cec2aefa1f53ae7739db060667f8d7c47dd123861023c823aefb",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Самые бессмысленные должности в офисе, за которые точно не хочется платить зарплату.",
+      "afterPayload": {
+        "id": "b11-au-003",
+        "game": "auction",
+        "prompt": "Самые бессмысленные должности в офисе, за которые точно не хочется платить зарплату.",
+        "topics": [
+          "work",
+          "roast"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "9bfbd1f11b8cd96f6bf228752835679ff0fa0fafaa2b4ef984cc3e6254f4e95b",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Keeps original workplace friendly roast and open list; deletes hardcoded 20-second timer.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Hardcoded 20 seconds conflicts with configurable Auction timer; otherwise plausible list.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4794520547945205,
+          "constructor:t15-auction-001",
+          "Самые нелепые отмазки за двойку, которую нужно показать родителям."
+        ],
+        [
+          0.460431654676259,
+          "ordinary:auction:party:279a81968d3228639217",
+          "Вещи, которые не хочется обнаружить в диване после тусовки"
+        ],
+        [
+          0.43795620437956206,
+          "constructor:v53-growth-c-auction-nonsense-01",
+          "Названия должностей в офисе, где работают только подушки."
+        ],
+        [
+          0.4233576642335766,
+          "constructor:v43-b-auction-exes-03",
+          "Вещи, которые не хочется видеть у нового партнёра бывших"
+        ],
+        [
+          0.4189189189189189,
+          "ordinary:auction:spicy:bcdfac79383a2aefa78c",
+          "Фразы, после которых в постели хочется включить режим «не беспокоить»."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Сохраняет понятный офисный аукцион должностей и устраняет конфликт жёстких 20 секунд с настройками. Зарплата усиливает рабочую прожарку; C-набор про подушки в офисе даёт иные фантастические ответы, здесь человеческие бесполезные должности. Это улучшение существующей карточки, не новая единица.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "auction",
+        "topics": [
+          "work",
+          "roast"
+        ],
+        "mood": null,
+        "adult": false,
+        "availability": "active",
+        "intensity": 3
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 22,
+      "id": "constructor:t15-court-004",
+      "auditedId": "constructor:t15-court-004",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Обвиняемый поставил своему ужасному свиданию пять звёзд и требует премию.",
+      "beforePayload": {
+        "id": "t15-court-004",
+        "game": "court",
+        "prompt": "Обвиняемый поставил своему ужасному свиданию пять звёзд и требует премию.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "6b45587965bc9a47aafa4b3655ebd73090b930aa95b37e852ff7f9f4305766cd",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Обвиняемый на свидании оценил сексуальность официантов по пятибалльной шкале.",
+      "afterPayload": {
+        "id": "t15-court-004",
+        "game": "court",
+        "prompt": "Обвиняемый на свидании оценил сексуальность официантов по пятибалльной шкале.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "bff83c4edc39b1e567f9f601239ab919b99c3d6aaa45eed4d62ee7de66c432a3",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Fictional adult bad-date disrespect and clear charge; no rating actual staff or real players.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Bad date is relatable but rating it five stars with a fake prize is not materially adult-level-four.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.484375,
+          "constructor:b16-co-028",
+          "Подсудимый на свидании обсуждал цену доставки цветов."
+        ],
+        [
+          0.4819277108433735,
+          "constructor:b09-co-030",
+          "Подсудимый на первом свидании предъявил бюджет знакомства с отдельной строкой «аплодисменты»."
+        ],
+        [
+          0.4768211920529801,
+          "constructor:b02-co-002",
+          "Обвиняемый объявил себя министром тишины, а через пять минут включил караоке."
+        ],
+        [
+          0.4413793103448276,
+          "constructor:t15-court-005",
+          "Обвиняемый выдал покупку из секс-шопа за подарок соседям на новоселье."
+        ],
+        [
+          0.4276729559748428,
+          "constructor:b09-co-036",
+          "Подсудимый на свидании принёс анкету с оценками бывших в постели и попросил подпись."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 7,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 9,
+        "mechanicFit": 7,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 7
+      },
+      "mean": 7.9,
+      "minApplicable": 7,
+      "hardFailures": [
+        "unclear-premise",
+        "weak-court-role"
+      ],
+      "independentReason": "Неясно, оценивал ли подсудимый официантов вслух при партнёре или просто мысленно. Судебная защита за сексуализированную оценку реальных обслуживающих людей — слабая комедийная рамка, особенно если участники легко сводят её к обсуждению конкретных людей. Уже есть b12-co-025 официант на свидании. Нужен один ясный абсурдный поступок без сексуальной объективации случайных третьих лиц.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 27,
+      "id": "constructor:b09-co-024",
+      "auditedId": "constructor:b09-co-024",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый переслал вымышленное признание своей симпатии вместе с чатом службы доставки.",
+      "beforePayload": {
+        "id": "b09-co-024",
+        "game": "court",
+        "prompt": "Подсудимый переслал вымышленное признание своей симпатии вместе с чатом службы доставки.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "37776c6ca040a94822fec7cfd881ca9f3ca52e8a707bb1422d52671109f696c1",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Подсудимый сделал QR-код из пошлого сообщения крашу и случайно раздал его гостям.",
+      "afterPayload": {
+        "id": "b09-co-024",
+        "game": "court",
+        "prompt": "Подсудимый сделал QR-код из пошлого сообщения крашу и случайно раздал его гостям.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "a106d9dd36d9ecfeb79b0795a9c6ce0196ca5b1676017bb1993a7e2b7a1e6a19",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific fictional adult chat mishap, clear accidental disclosure charge, no actual QR generation or private material.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Ordinary romantic wrong-chat mixup lacks adult-level-four content; premise slightly confusing.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5138888888888888,
+          "constructor:v43-a-court-secondhand-01",
+          "Подсудимый забыл имя именинника и весь тост называл его легендой."
+        ],
+        [
+          0.48951048951048953,
+          "constructor:v40-sparse-court-redflags-03",
+          "Подсудимый заблокировал друга за то, что тот не лайкнул его фото."
+        ],
+        [
+          0.47904191616766467,
+          "constructor:b06-co-017",
+          "Подсудимый отправил пошлое признание в рабочий чат и подписал его «согласовано сторонами»."
+        ],
+        [
+          0.4772727272727273,
+          "constructor:b06-co-014",
+          "Подсудимый сделал из товара секс-шопа трофей конкурса на лучший подарок и отказался его забирать."
+        ],
+        [
+          0.4768211920529801,
+          "constructor:b12-co-024",
+          "Подсудимый поставил пошлую голосовуху для краша на рабочий автоответчик."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Один QR-код из вымышленной пошлой переписки неожиданно попадает гостям. Узнаваемый формат, конкретная техническая нелепость, обвинение и защита могут быть про ошибочные распечатки/ссылку. Не просит генерировать код, пересылать реальную переписку или идентифицировать людей. Не повторяет O-пару чатов: отдельное судебное действие и носитель.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 32,
+      "id": "constructor:b04-da-022",
+      "auditedId": "constructor:b04-da-022",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака.",
+      "beforePayload": {
+        "id": "b04-da-022",
+        "game": "dare",
+        "prompt": "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "2988899621dc2a61c516b088f0f73c1431537147dabba9cdf1996c9b5bc3c8da",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Сыграй человека, который на свидании признался, что учил подкат по инструкции к вибратору.",
+      "afterPayload": {
+        "id": "b04-da-022",
+        "game": "dare",
+        "prompt": "Сыграй человека, который на свидании признался, что учил подкат по инструкции к вибратору.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "089d65f1834a62f8949feec01642712497bf4d5a870b1210b777c9a56c870e2c",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Distinct fictional adult awkward confession, solo roleplay with no physical act or actual private history.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Tapochki in backpack is a mild dating gag, not adult-level-four confession.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5285714285714286,
+          "ordinary:dare:party:8b88fa27076369b6c228",
+          "Сыграй человека, который красиво пришёл, но забыл зачем."
+        ],
+        [
+          0.524822695035461,
+          "ordinary:dare:party:7b36a22487aaa8324567",
+          "Сыграй лицо человека, который понял, что камера включена."
+        ],
+        [
+          0.5131578947368421,
+          "ordinary:dare:spicy:dd7ded77ba7d0d33c156",
+          "Сыграй человека, которому на кассе поликлиники выпал чек секс-шопа."
+        ],
+        [
+          0.5,
+          "ordinary:dare:holiday:c8ca75a06637aa1901d4",
+          "Сыграй тост, который внезапно превратился в спор об оливье."
+        ],
+        [
+          0.4927536231884058,
+          "ordinary:dare:party:ab0056de008e71ae675c",
+          "Сыграй продавца, который сам не понимает, что продаёт."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 8,
+        "replayDesire": 7
+      },
+      "mean": 8.1,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "В игре уже много «подкат по инструкции»: b03-da-013 (сборка шкафа), b07-da-034 (робот-пылесос), b03-da-016 (инструкция интимного магазина). Замена бытового предмета на вибратор делает взрослость явной, но не меняет основную актёрскую шутку; точное признание «учил подкат по инструкции» неестественно. Не добавлять ещё одну вариацию одного сценария.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "dare",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 40,
+      "id": "constructor:b19-fi-025",
+      "auditedId": "constructor:b19-fi-025",
+      "scope": "constructor",
+      "game": "five",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Назови три предмета, к которым ревновал бы герой безумной мелодрамы.",
+      "beforePayload": {
+        "id": "b19-fi-025",
+        "game": "five",
+        "prompt": "Назови три предмета, к которым ревновал бы герой безумной мелодрамы.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "3e016e38e3ff77d40dbc150235e994d0fe1677224897cc8d3309d14273cc0dbe",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Три нелепых запрета ревнивого героя, который считает любой разговор о сексе флиртом.",
+      "afterPayload": {
+        "id": "b19-fi-025",
+        "game": "five",
+        "prompt": "Три нелепых запрета ревнивого героя, который считает любой разговор о сексе флиртом.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "02a872e44d3296fe2e9948dc553cde053d3f6859f1f258f99260011e76a71a17",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Rapid list of fictional controlling adult red flags, not actual demands on partner or audience.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Hypothetical melodrama objects create general jealousy humor, not adult-level-four flag.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5465116279069767,
+          "constructor:b19-fi-037",
+          "Три прозвища человеку, который считает любой разговор после полуночи приглашением в постель."
+        ],
+        [
+          0.4689655172413793,
+          "ordinary:five:smart:9f50a41e510e783ecff8",
+          "Назови три бесполезных гаджета, которые всё равно хочется купить."
+        ],
+        [
+          0.44171779141104295,
+          "ordinary:five:memes:a065c016d1a84f8b14b8",
+          "Назови три нелепых предмета, которые подошли бы секретному НИИ из мема про черемшу."
+        ],
+        [
+          0.43478260869565216,
+          "ordinary:five:holiday:ea82de6755d7778a8f39",
+          "Три детали на фото первого января, которые лучше обрезать."
+        ],
+        [
+          0.423841059602649,
+          "constructor:b02-fi-003",
+          "Назови три предмета, которые родители запрещали трогать без разрешения."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 9,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 9,
+        "replayDesire": 9
+      },
+      "mean": 9.0,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три вымышленных нелепых запрета ревнивого героя, чёткое условие про любой разговор о сексе. Можно назвать запрет слов, фильмов, обсуждений у друзей; это не принуждение игроков соблюдать запреты и не реальные команды партнёру. Существующее b02-fi-002 про действия, принимаемые за преступление, здесь создают нелепые правила, другой тип ответа; категория точная.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "five",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 44,
+      "id": "constructor:b17-fl-027",
+      "auditedId": "constructor:b17-fl-027",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultJealousy",
+        "adultRedFlags"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Партнёр ревнует к знакомому, потому что тот придумал тебе удачный никнейм.",
+      "beforePayload": {
+        "id": "b17-fl-027",
+        "game": "flag",
+        "prompt": "Партнёр ревнует к знакомому, потому что тот придумал тебе удачный никнейм.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "406d2872b6b3379baa5b1383367d0fe2d75785715f1339ff336616e3f19ec11f",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Ревнует к бывшему из-за подаренной им секс-игрушки и требует её выбросить.",
+      "afterPayload": {
+        "id": "b17-fl-027",
+        "game": "flag",
+        "prompt": "Ревнует к бывшему из-за подаренной им секс-игрушки и требует её выбросить.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "95bc6c49b0fe086aa196aaafed076e3ad9852d62b8247184859534b937b54456",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete adult jealousy and controlling behavior; hypothetical rating, no actual disclosure or property destruction.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Jealousy over nickname is petty nonadult red flag, intensity-four unsupported.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4444444444444444,
+          "constructor:b19-fl-025",
+          "Партнёр ревнует к коллеге, которому ты подарил собственный рецепт пирога."
+        ],
+        [
+          0.4383561643835616,
+          "constructor:b08-fl-008",
+          "Не позволяет смеяться над подарком человека, если тот старался его выбрать."
+        ],
+        [
+          0.43410852713178294,
+          "constructor:v44-c-flag-nonsense-02",
+          "Чистит мандарин ложкой и требует не нарушать его систему."
+        ],
+        [
+          0.42748091603053434,
+          "constructor:b04-fl-027",
+          "На похвалу своей сексуальности отвечает: «Это ещё демоверсия»."
+        ],
+        [
+          0.4225352112676056,
+          "constructor:b03-fl-017",
+          "При родителях шутит про твою секс-игрушку, о которой ты просил молчать."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 10,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.6,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Партнёр требует выбросить интимный подарок бывшего: взрослый предмет и ревность дают конкретный конфликт границ, участники могут спорить о подарках, памяти и контроле. Это гипотетская оценка, не требование что-либо ломать или рассказывать о реальных игрушках. Не b03-fl-017 с публичной шуткой при родителях.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "flag",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 58,
+      "id": "ordinary:imposter:smart:7d35442920decece376d",
+      "auditedId": "ordinary:imposter:smart:7d35442920decece376d",
+      "scope": "ordinary",
+      "game": "imposter",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Чёрный список / Блокировка",
+      "beforePayload": [
+        "Чёрный список",
+        "Блокировка"
+      ],
+      "beforePromptDigest": "3e31703efc720f055c716f0350a0ff650b1d8579f7d6ee6aedae0e0597040a60",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Отключить уведомления / Убрать чат в архив",
+      "afterPayload": [
+        "Отключить уведомления",
+        "Убрать чат в архив"
+      ],
+      "afterPromptDigest": "57492bb02f8a6a25f9404ef816ee1228047f8eb4c9c19d5603bc5c60881ad641",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Distinct common messaging actions sharing aim of reducing distractions, clear sound versus list visibility, unlike near-synonym old pair. Future shared safe bank only with parity.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Blacklist and blocking are often same feature/action; indistinguishable associations.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.417910447761194,
+          "ordinary:imposter:party:1f17022af13208f36898",
+          "Спать у друга / Спать в такси"
+        ],
+        [
+          0.41379310344827586,
+          "constructor:b11-im-014",
+          "Старое уведомление"
+        ],
+        [
+          0.4050632911392405,
+          "ordinary:imposter:party:1055325c7fa61375a8b1",
+          "Залипнуть в телефоне / Уснуть с телефоном"
+        ],
+        [
+          0.3870967741935484,
+          "ordinary:imposter:spicy:1aa7fdebe76a6b6479be",
+          "Отель / Гостевая комната"
+        ],
+        [
+          0.34782608695652173,
+          "ordinary:imposter:holiday:ea299ac8c3cb707c164f",
+          "Корпоратив / Домашняя вечеринка"
+        ]
+      ],
+      "futureVersion": "ordinary shared safe Imposter new version only if local/server parity and old pins preserved; no direct current runtime change",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.22,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Отключение уведомлений и архив чата — две разные распространённые функции, совпадающий мотив убрать отвлечение, отличимые следствия звук/список. Не near-synonym блокировки/чёрного списка; архив/backup прежней пары имеют отношение к хранению, не к действиям над чатом. Не умышленная шутка, блеф создаёт игру. Новые shared safe pin only, old rooms untouched.",
+      "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "imposter",
+        "topics": null,
+        "mood": "smart",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 64,
+      "id": "ordinary:lie:party:e959e22c2a2d7694ee55",
+      "auditedId": "ordinary:lie:party:e959e22c2a2d7694ee55",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Как я уговорил себя на бессмысленную покупку.",
+      "beforePayload": "Как я уговорил себя на бессмысленную покупку.",
+      "beforePromptDigest": "82725ebcd2d7428a2c1eea6593ae16e570dd818da61472f5d87011b2d10a5445",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две реальные причины, которыми ты оправдывал ненужную покупку, и одна выдуманная.",
+      "afterPayload": "Две реальные причины, которыми ты оправдывал ненужную покупку, и одна выдуманная.",
+      "afterPromptDigest": "c5de15cca08aee1dab7c3748cf524628907a7af0d20ccf3f035030b85bc43fa4",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit two actual excuses and invented third; focuses on self-justification rather than existing list of items.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "One shopping story, no explicit two truths/one lie.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.7261146496815286,
+          "constructor:v50-growth-a-lie-chats-01",
+          "Две реальные причины, по которым ты выходил из группового чата, и одна выдуманная."
+        ],
+        [
+          0.7073170731707317,
+          "constructor:b18-li-032",
+          "Две реальные причины, по которым ты ревновал бывших после расставания, и одна выдуманная."
+        ],
+        [
+          0.6666666666666666,
+          "constructor:v53-growth-c-lie-redflags-02",
+          "Две реальные истории о человеке, который требовал извинений за свой же поступок, и одна выдуманная."
+        ],
+        [
+          0.6496815286624203,
+          "constructor:b18-li-023",
+          "Две реальные причины, из-за которых ты ревновал к бывшим партнёра, и одну выдумай."
+        ],
+        [
+          0.6301369863013698,
+          "constructor:v42-b-lie-exes-02",
+          "Две реальные причины, по которым бывшие снова написали, и одну выдумай."
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Две реальные причины, которыми оправдывал ненужную покупку, плюс выдумка, наконец правильный цикл Lie. Текущие b06-li-007 и праздничная карточка спрашивают какие покупки, а не почему рационализировал траты; разные ответы, здесь вспоминаются смешные внутренние отговорки. Не требует цен, чеков, личных данных.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 65,
+      "id": "ordinary:lie:party:53f91a81dc460e087e41",
+      "auditedId": "ordinary:lie:party:53f91a81dc460e087e41",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Мой необычный навык, о котором никто не знает.",
+      "beforePayload": "Мой необычный навык, о котором никто не знает.",
+      "beforePromptDigest": "a1ffc9986bc1b672567aff2f47f569b7b6c9d61463ee7893a34c2f3df212ca3e",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два своих реальных бесполезных таланта и один придуманный.",
+      "afterPayload": "Два своих реальных бесполезных таланта и один придуманный.",
+      "afterPromptDigest": "e65af70912037dc0687f4b5e3c8f7d1ecb1e66beaea9c5c7848334c9b118fc3d",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Two actual quirky harmless skills and one fabricated, no hidden personal info demanded.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Single hidden skill instead of three comparable statements.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.7254901960784313,
+          "constructor:v40-sparse-lie-parties-01",
+          "Два реальных странных тоста и один выдуманный."
+        ],
+        [
+          0.6356589147286822,
+          "constructor:v47-growth-a-lie-greenflags-02",
+          "Два реальных подарка, которыми ты угадал чужое желание, и один придуманный."
+        ],
+        [
+          0.6306306306306306,
+          "constructor:b18-li-035",
+          "Два странных подката после полуночи и один придуманный."
+        ],
+        [
+          0.6218487394957983,
+          "ordinary:lie:smart:4150c20835e84a97aa57",
+          "Два реальных раза, когда тебя подвела техника, и один выдуманный."
+        ],
+        [
+          0.6201550387596899,
+          "constructor:b18-li-012",
+          "Два реальных необычных знака заботы из жизни или кино и один придуманный."
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Два реальных бесполезных таланта и один придуманный — простая, понятная механика с узнаваемыми смешными личными мелочами, которые добровольно можно назвать. ordinary:lie:smart:2de6… один освоенный за вечер навык, другой критерий/старый сюжет; не смысловая копия. Не просит демонстрировать таланты.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 70,
+      "id": "ordinary:lie:smart:ddd5a13504464596be4c",
+      "auditedId": "ordinary:lie:smart:ddd5a13504464596be4c",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "История о моём самодельном устройстве или ремонте.",
+      "beforePayload": "История о моём самодельном устройстве или ремонте.",
+      "beforePromptDigest": "342fa3e052e38cf44becfccc17d16e39960dc694d579ffd610cdbf9b91de9c5b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две вещи, которые ты реально чинил совсем не по инструкции, и одну выдуманную.",
+      "afterPayload": "Две вещи, которые ты реально чинил совсем не по инструкции, и одну выдуманную.",
+      "afterPromptDigest": "f261bd35b964eb86bb505af1a67d020a6cfaa4ce7ebc2ee49b6ea0157d8e8d8c",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete DIY anecdotes and one invented, no actual technical or risky instructions.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Single homemade device/repair story rather than three statements.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6818181818181818,
+          "ordinary:lie:party:6b6ad9705f8ccd0c4cb5",
+          "Две вещи, которые реально потерял в поездке, и одна выдумка."
+        ],
+        [
+          0.6711409395973155,
+          "constructor:v53-growth-c-lie-provocations-01",
+          "Две фразы, которыми ты реально разжигал спор ради прикола, и одну выдуманную."
+        ],
+        [
+          0.6666666666666666,
+          "constructor:v50-growth-a-lie-opinion-01",
+          "Две вещи, которые ты сначала считал модными, а потом передумал, и одна выдуманная."
+        ],
+        [
+          0.6575342465753424,
+          "constructor:b09-li-003",
+          "Два звука машины, которые ты реально принял за поломку, и один выдуманный."
+        ],
+        [
+          0.6474820143884892,
+          "constructor:b09-li-034",
+          "Две вещи, из-за которых ты реально ревновал бывших, и одна выдумка."
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Спонтанный ремонт не по инструкции даёт бытовые смешные реальные истории (скотч, случайное решение), два истинных и третья выдумка. В smart-деке узнаваемая находчивость, но никто не обязан реально ремонтировать, доказывать техническую безопасность или давать опасные инструкции. От старого единичного рассказа перешли к полноценному блефу.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "topics": null,
+        "mood": "smart",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 75,
+      "id": "constructor:b19-ne-036",
+      "auditedId": "constructor:b19-ne-036",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Я никогда не поглядывал на часы на свидании чаще, чем на собеседника.",
+      "beforePayload": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не поглядывал на часы на свидании чаще, чем на собеседника.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "630596297b637637318b39f217bf2b380f7d0120218b68d985edefe626d572fd",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Я никогда не уходил со свидания, когда человек хвастался, что тайно снимал бывших в постели.",
+      "afterPayload": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не уходил со свидания, когда человек хвастался, что тайно снимал бывших в постели.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "0ef3179fee01c5c88743e19a56a7515ea381927a067ffc2704a039d049a1cd72",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Adult privacy/consent red flag, treats nonconsensual recording as problematic; voluntary self-report only, no real footage or identities.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Clock-watching at date is ordinary disinterest, not adult-level-four red flag.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5347593582887701,
+          "constructor:b15-ne-019",
+          "Я никогда не уходил со свидания, придумав срочный повод, потому что человек уже строил планы на ночь."
+        ],
+        [
+          0.5029940119760479,
+          "constructor:b15-ne-036",
+          "Я никогда не говорил «приятно познакомиться» человеку, с которым уже давно знаком."
+        ],
+        [
+          0.4864864864864865,
+          "constructor:b19-ne-015",
+          "Я никогда не спорил с человеком, который оказался прав, исключительно из-за красивого финала спора."
+        ],
+        [
+          0.48520710059171596,
+          "constructor:b15-ne-009",
+          "Я никогда не оставлял в холодильнике один пельмень, чтобы формально не съесть всё."
+        ],
+        [
+          0.46987951807228917,
+          "constructor:b15-ne-005",
+          "Я никогда не кивал на занятии, пока пытался понять, на какой мы вообще странице."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "hold",
+      "scores10": {
+        "originality": 7,
+        "humor": 4,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 5,
+        "relevance": 9,
+        "discussionPotential": 7,
+        "naturalness": 9,
+        "replayDesire": 5
+      },
+      "mean": 7.5,
+      "minApplicable": 4,
+      "hardFailures": [
+        "unlikely-personal-event",
+        "sensitive-privacy-disclosure",
+        "weak-replay"
+      ],
+      "independentReason": "Тайная съёмка бывших в постели — серьёзное нарушение сексуальной приватности. Формулировка Never предполагает, что многие должны лично встретиться с таким человеком на свидании и остановиться; случай крайне специфичен, вероятен однородный ответ или раскрытие неприятного опыта. Не пригодно как лёгкая развлекательная карточка, даже при корректном осуждении. Не смешная провокация.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "never",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 81,
+      "id": "constructor:b02-ph-004",
+      "auditedId": "constructor:b02-ph-004",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "parents",
+        "childhood"
+      ],
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Папа объясняет роботу-пылесосу, что носки надо собирать в пару.",
+      "beforePayload": {
+        "id": "b02-ph-004",
+        "game": "phone",
+        "prompt": "Папа объясняет роботу-пылесосу, что носки надо собирать в пару.",
+        "topics": [
+          "parents",
+          "childhood"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "1d2f51316ca2648cc7af11e1dacc62259734842abecb5b7b4a6831d1cb8fb59e",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Папа застрял в маленьком детском игровом домике.",
+      "afterPayload": {
+        "id": "b02-ph-004",
+        "game": "phone",
+        "prompt": "Папа застрял в маленьком детском игровом домике.",
+        "topics": [
+          "parents",
+          "childhood"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "7e470d6e755b252c6edf23185ba06321e98ef1fbd9894cf4f40e0f29efbd701c",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Single visible parent/childhood size mismatch: adult stuck in small toy house, distinct from existing bike and sock scenes.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Abstract verbal instruction about matching socks cannot be reconstructed reliably from a single drawing.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4421052631578947,
+          "ordinary:phone:party:3b9ace1223c1479a6f92",
+          "Парень выносит мусор в костюме ведущего новостей."
+        ],
+        [
+          0.42424242424242425,
+          "constructor:b12-ph-039",
+          "Артист кабаре улыбается в костюме гигантской моркови."
+        ],
+        [
+          0.41975308641975306,
+          "constructor:b10-ph-019",
+          "Маленький Дед Мороз спит в валенке."
+        ],
+        [
+          0.41304347826086957,
+          "ordinary:phone:spicy:7e92c951afeeec522b80",
+          "Мама нашла презерватив рядом с банкой огурцов."
+        ],
+        [
+          0.41025641025641024,
+          "constructor:b10-ph-001",
+          "Собака едет на детском самокате."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Папа, маленький игровой домик и застревание — ясная одна визуальная сцена, взрослый персонаж и детская постройка узнаваемы. Не нужно передавать невидимое объяснение носков роботу-пылесосу. Добродушное вымышленное действие безопасное в рисунке, не реальная задача пролезть.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "topics": [
+          "parents",
+          "childhood"
+        ],
+        "mood": null,
+        "adult": false,
+        "availability": "active",
+        "intensity": 2
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 88,
+      "id": "constructor:b18-ra-020",
+      "auditedId": "constructor:b18-ra-020",
+      "scope": "constructor",
+      "game": "ranking",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Оцени романтичность приглашения «Давай сверим календарь и судьбы».",
+      "beforePayload": {
+        "id": "b18-ra-020",
+        "game": "ranking",
+        "prompt": "Оцени романтичность приглашения «Давай сверим календарь и судьбы».",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "ac51b2867a2e48c5ddff479e17f8d88f1dc4ae246aa599bed6686c446eb8cc7b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Насколько кринжово, если на свидании тебе предлагают секс только при наличии промокода?",
+      "afterPayload": {
+        "id": "b18-ra-020",
+        "game": "ranking",
+        "prompt": "Насколько кринжово, если на свидании тебе предлагают секс только при наличии промокода?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "2f77446f68d2b96a3b0b0df3bbd294cb660b7d922ebc2c3e850dde750dd834c3",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit adult absurd flirt/bad-date commerce joke, single degree rating, no actual offer or transaction.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Odd calendar pickup invitation is mild ordinary romance rather than bad-date adult level-four.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5988023952095808,
+          "constructor:b19-ra-022",
+          "Насколько неловко, если на первом свидании человек принёс расписание секса на месяц?"
+        ],
+        [
+          0.5786163522012578,
+          "constructor:b19-ra-036",
+          "Насколько стрёмно, если на первом свидании просят пароль от папки с нюдсами?"
+        ],
+        [
+          0.5568181818181818,
+          "constructor:b18-ra-009",
+          "Насколько обидно, если в шуточном завещании друга тебе достанется только пароль от его Wi-Fi?"
+        ],
+        [
+          0.5555555555555556,
+          "constructor:b19-ra-030",
+          "Насколько мерзко, если на первом свидании человек требует доказать сексуальный опыт фотографиями?"
+        ],
+        [
+          0.5547445255474452,
+          "constructor:b18-ra-033",
+          "Насколько кринжово называть секс «выездом специалиста»?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Абсурдная коммерческая формулировка в вымышленном приглашении на свидании; одна шкала кринжа, не предлагается искать промокод, платить, торговаться или совершать интимный акт. Ранее Story про шуточный купон и чек имеет другую механику и конкретный разворот, не повторяющий это оценочное решение. Взрослый opt-in и пропуск.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "ranking",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 90,
+      "id": "ordinary:ranking:smart:97de8b755082b99821cf",
+      "auditedId": "ordinary:ranking:smart:97de8b755082b99821cf",
+      "scope": "ordinary",
+      "game": "ranking",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Насколько бесит считать общий счёт в кафе?",
+      "beforePayload": "Насколько бесит считать общий счёт в кафе?",
+      "beforePromptDigest": "19aa4aa7dbb4b1a60aa2deb8d38dad18b250369bdbbb561c869c7d170d968cd1",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Насколько бесит друг, который просит вычесть из общего счёта лёд, который он не пил?",
+      "afterPayload": "Насколько бесит друг, который просит вычесть из общего счёта лёд, который он не пил?",
+      "afterPromptDigest": "ecdbcb1e1e1ba7bd26e7c661bcc52c2fe725a290f97041fc1b764489c74c9394",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific absurd bill dispute and one judgment scale, different from grams-of-pizza motif.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "Generic group bill irritation with no distinct funny twist, low replay.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.631578947368421,
+          "ordinary:ranking:party:ab23bd0cb49f78250db5",
+          "Насколько бесит друг, который уходит с тусовки без половины общего счёта?"
+        ],
+        [
+          0.5793103448275863,
+          "ordinary:ranking:party:7ce20e553861ed6d26a8",
+          "Насколько бесит друг, который сам выбрал фильм и заснул до титров?"
+        ],
+        [
+          0.5757575757575758,
+          "ordinary:ranking:party:a8d6386b8d463e8d2574",
+          "Насколько бесит друг, который будит звонком в 8 утра?"
+        ],
+        [
+          0.5714285714285714,
+          "ordinary:ranking:party:2a953e9a4d03bb81337b",
+          "Насколько бесит друг, который отменяет тусовку, когда ты уже в такси?"
+        ],
+        [
+          0.5508982035928144,
+          "constructor:b06-ra-006",
+          "Насколько бесит друг, который на каждое обновление айфона отвечает «они что-то добавляют»?"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 9,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Микромелочность в общем счёте из-за льда — узнаваемый конфликт компании, «лёд, который не пил» намеренно абсурдно. Не тот же вопрос, что уход без своей половины счёта: здесь попытка выторговать копейки и степень реакции. Одна ясная шкала.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "ranking",
+        "topics": null,
+        "mood": "smart",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 107,
+      "id": "svoyak:53:Гиннесс, вы серьёзно?:2:8c499c4d3c235fae6f99",
+      "auditedId": "svoyak:53:Гиннесс, вы серьёзно?:2:8c499c4d3c235fae6f99",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Комик Блейн поднялся на заснеженную вершину, чтобы 30 минут рассказывать шутки. На какую гору?",
+      "beforePayload": {
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году."
+      },
+      "beforePromptDigest": "8a34ebbcdec9b34247425c5ccda0ac043c2ec2fcd7eaec46a494581d559a5cf3",
+      "beforeMedia": null,
+      "beforeSource": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+      "beforeLicense": null,
+      "afterPrompt": "В 2026 комик дал получасовой стендап на высочайшей горе Африки. На какой?",
+      "afterPayload": {
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году."
+      },
+      "afterPromptDigest": "87b6173cd27b263fcaf8e4f8f8056121089b91c48cae0a9bebe71cfc277620e4",
+      "afterMedia": null,
+      "afterSource": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+      "afterLicense": null,
+      "authorReason": "Adds fair geographical clue while retaining exact tier2 answer/options and unusual record; avoids arbitrary mountain guessing. Official Guinness source confirms.",
+      "previousHardStops": [
+        "obscure-factual"
+      ],
+      "priorIndependentReason": "Fact accurate and unusual, but mountain answer arbitrary among plausible peaks without geographical clue; asks obscure location rather than joke.",
+      "sourceEvidence": {
+        "role": "official primary text source, verified directly today; no media",
+        "url": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+        "checkedAt": "2026-12-25",
+        "evidence": "Guinness Dec17 2026 lines59–66: Blaine Langberg performed a 30-minute set on Africa’s highest peak Kilimanjaro June19. Existing answer/tier/options/source unchanged."
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.40298507462686567,
+          "svoyak:53:Ёлка была не по ГОСТу:5:507e0dd73ccaa864c8fe",
+          "В 1950-м в Сиэтле ради 3600 ламп на ёлке поставили что отдельно?"
+        ],
+        [
+          0.4027777777777778,
+          "svoyak:53:Декабрь: мемы и вирусные истории:5:a41bc7b97a5899c6602f",
+          "Из чего получился огромный «латте-арт» на море в вирусных кадрах с Сахалина?"
+        ],
+        [
+          0.3816793893129771,
+          "svoyak:53:Звери как люди:3:ef37497c1b1d12597983",
+          "Что делает белка на сломанной ветке: пранк или личная гигиена?"
+        ],
+        [
+          0.38016528925619836,
+          "svoyak:53:Где мои 2016:2:255569d4b444620368ca",
+          "Как назывался челлендж, где все замирали как фигуры?"
+        ],
+        [
+          0.37362637362637363,
+          "svoyak:53:Любовь дороже здравого смысла:4:b2adc0759e26aa81faf6",
+          "Guinness в июле 2026-го рассказал о бразильской паре, установившей рекорд за 30 секунд. Что Ренато сделал 195 раз?"
+        ]
+      ],
+      "futureVersion": "future catalog54+ only; preserve exact old board53 and MyDay, same choices/correct/tier/source; no media",
+      "catalog": 53,
+      "theme": "Гиннесс, вы серьёзно?",
+      "tier": 2,
+      "beforeRuntimeQuestion": {
+        "prompt": "Комик Блейн поднялся на заснеженную вершину, чтобы 30 минут рассказывать шутки. На какую гору?",
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году.",
+        "reference": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set"
+      },
+      "afterRuntimeQuestion": {
+        "prompt": "В 2026 комик дал получасовой стендап на высочайшей горе Африки. На какой?",
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году.",
+        "reference": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set"
+      },
+      "afterRuntimeQuestionDigest": "51ced61d1002207e5c3c861f182850fee8e677985e157648ad745c671b8b2d9c",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.33,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Guinness 17.12.2026 строки63–66 прямо подтверждает рекорд на Килиманджаро 19 июня и 30-минутное выступление. Добавлена честная подсказка «высочайшая гора Африки», соответствует лёгкому tier2 и убирает угадывание вслепую. История сама забавная, но вопрос фактический, юмор в формулировке не обязан быть. Только будущий catalog54+.",
+      "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Direct official Guinness primary, published17.12.2026, lines63–66 confirm highest land stand-up and 30 min on Kilimanjaro June19. Text only; future catalog."
+    },
+    {
+      "sampleIndex": 108,
+      "id": "svoyak:53:Геймерский 2026: brainrot и награды:3:7a8f4d1501d99c371e5a",
+      "auditedId": "svoyak:53:Геймерский 2026: brainrot и награды:3:7a8f4d1501d99c371e5a",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какие персонажи God of War появляются в Astro Bot как специальные роботы?",
+      "beforePayload": {
+        "choices": [
+          "Кратос и Атрей",
+          "Томми и Джоэл",
+          "Нейтан и Салли",
+          "Соник и Тейлз"
+        ],
+        "correct": 0,
+        "explanation": "PlayStation Blog показывает этих героев."
+      },
+      "beforePromptDigest": "01c7020009ea077deb4e60221117d538f2a075d6c9c6afbf498d4a002532afee",
+      "beforeMedia": null,
+      "beforeSource": "https://blog.playstation.com/?p=393169",
+      "beforeLicense": null,
+      "afterPrompt": "В Astro Bot из перевёрнутого каноэ появляются роботы в образе отца и сына. Кто они?",
+      "afterPayload": {
+        "choices": [
+          "Кратос и Атрей",
+          "Томми и Джоэл",
+          "Нейтан и Салли",
+          "Соник и Тейлз"
+        ],
+        "correct": 0,
+        "explanation": "PlayStation Blog показывает этих героев."
+      },
+      "afterPromptDigest": "861fd5599e8b87f76d177a026c025ac94ea057b9a221fe5b8a8e8aee281bf0b9",
+      "afterMedia": null,
+      "afterSource": "https://blog.playstation.com/?p=393169",
+      "afterLicense": null,
+      "authorReason": "Removes franchise-name giveaway but preserves concrete identifiable cameo and relational clue; exact tier3 choices/answer. Official PlayStation preview and character source confirm.",
+      "previousHardStops": [
+        "tier-mismatch"
+      ],
+      "priorIndependentReason": "Verified game crossover, but at tier three only God of War franchise characters match the named franchise; Astro Bot detail unnecessary.",
+      "sourceEvidence": {
+        "role": "official primary text source, verified directly today; no media",
+        "url": "https://blog.playstation.com/?p=393169",
+        "checkedAt": "2026-12-25",
+        "evidence": "PlayStation Blog June12 2024 lines129–131: overturned canoe reveals Kratos and Atreus bots. Official PlayStation God of War page identifies father/son. Existing answer/tier/options/source unchanged.",
+        "corroboratingURL": "https://www.playstation.com/en-gb/god-of-war/"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.38666666666666666,
+          "svoyak:53:Поп-культура: архивные лица и события:2:40677898b180025f85cf",
+          "Про этого актёра шутили, что работу у людей отберёт не ИИ, а он. Кто это?"
+        ],
+        [
+          0.3717948717948718,
+          "svoyak:53:Нейрозвери:1:20abb685e09804ffd36e",
+          "Как зовут героя советского нейробрейнрота с львиной головой и заячьим телом?"
+        ],
+        [
+          0.36619718309859156,
+          "svoyak:53:Осенний вайб:1:a084235e4e951d6bcdfd",
+          "Кого якобы нужно уважать, чтобы неприятности обходили стороной?"
+        ],
+        [
+          0.35714285714285715,
+          "svoyak:53:Игровые легенды накосячили:3:83e12e5f7c33b8b6fef3",
+          "Марио бегает в перчатках не просто для образа. Почему на старых экранах это было полезно?"
+        ],
+        [
+          0.3561643835616438,
+          "svoyak:53:Интернет-вселенные:2:ba4f433ca22114eb3dc2",
+          "Из какого аниме пришло словечко «даттэбаё», обыгранное в приветствии?"
+        ]
+      ],
+      "futureVersion": "future catalog54+ only; preserve exact old board53 and MyDay, same choices/correct/tier/source; no media",
+      "catalog": 53,
+      "theme": "Геймерский 2026: brainrot и награды",
+      "tier": 3,
+      "beforeRuntimeQuestion": {
+        "prompt": "Какие персонажи God of War появляются в Astro Bot как специальные роботы?",
+        "choices": [
+          "Кратос и Атрей",
+          "Томми и Джоэл",
+          "Нейтан и Салли",
+          "Соник и Тейлз"
+        ],
+        "correct": 0,
+        "explanation": "PlayStation Blog показывает этих героев.",
+        "reference": "https://blog.playstation.com/?p=393169",
+        "source": "https://blog.playstation.com/?p=393169",
+        "aliases": [
+          "Кратос и Атрей"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestion": {
+        "prompt": "В Astro Bot из перевёрнутого каноэ появляются роботы в образе отца и сына. Кто они?",
+        "choices": [
+          "Кратос и Атрей",
+          "Томми и Джоэл",
+          "Нейтан и Салли",
+          "Соник и Тейлз"
+        ],
+        "correct": 0,
+        "explanation": "PlayStation Blog показывает этих героев.",
+        "reference": "https://blog.playstation.com/?p=393169",
+        "source": "https://blog.playstation.com/?p=393169",
+        "aliases": [
+          "Кратос и Атрей"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestionDigest": "e80af93db4ed56e2f6da7a9b4992e0026143c2aa938a0fd57cf300492ffc7ed6",
+      "decision": "hold",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 6,
+        "mechanicFit": 9,
+        "relevance": 7,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.22,
+      "minApplicable": 6,
+      "hardFailures": [
+        "year-theme-mismatch"
+      ],
+      "independentReason": "PlayStation Blog 12.06.2024, строка131, действительно описывает перевёрнутое каноэ, из которого появляются Kratos и Atreus, а официальный God of War стр379 подтверждает отец/сын. Варианты хорошо различимы и новый clue без названия франшизы подходит tier3. Однако текущая тема «Геймерский 2026: brainrot и награды» явно про 2026, остальные вопросы о событиях/наградах 2026; факт о демо 2024 без доказанной связи с 2026 в этой категории является датированным несоответствием. Сам вопрос год не заявляет, но размещение под текущим названием вводит в заблуждение. Hold до отдельного широкого игрового/ностальгического набора или подтверждённого 2026 контекста; не меняй тихо тему.",
+      "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Direct PlayStation Blog 2024 article line131 confirms Kratos/Atreus cameo; official God of War line379 confirms father and son. Actual fact correct, but theme 2026 contextual mismatch. Text only; no media."
+    },
+    {
+      "sampleIndex": 113,
+      "id": "constructor:b10-sy-018",
+      "auditedId": "constructor:b10-sy-018",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Какой лозунг для шкафа звучит наиболее двусмысленно?",
+      "beforePayload": {
+        "id": "b10-sy-018",
+        "game": "sync",
+        "prompt": "Какой лозунг для шкафа звучит наиболее двусмысленно?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Умещает всё",
+          "Держит нагрузку",
+          "Открывается легко"
+        ]
+      },
+      "beforePromptDigest": "8f45804df3c592923bec8015e8c25ca425e2e1a1b926bf84f6fdb7969bf138ea",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Какую фразу умного вибратора хуже всего услышать в постели?",
+      "afterPayload": {
+        "id": "b10-sy-018",
+        "game": "sync",
+        "prompt": "Какую фразу умного вибратора хуже всего услышать в постели?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Обновление на 40 минут",
+          "Подключаю соседей по Bluetooth",
+          "Пробный период закончился"
+        ]
+      },
+      "afterPromptDigest": "9484eefcae55126a7d56a6559404aca77174518da254183c72ef3c187ee04d6f",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Explicit fictional modern adult technology joke, three distinctly frustrating options; no actual device, Bluetooth connection or media used.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Generic cupboard slogans lack actual dirty double meaning and adult level-five.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5245901639344263,
+          "constructor:b05-sy-024",
+          "Какую причину возврата интимного товара стыднее всего зачитывать?"
+        ],
+        [
+          0.5094339622641509,
+          "constructor:b15-sy-006",
+          "Какой голос для навигатора быстрее всего надоест?"
+        ],
+        [
+          0.4897959183673469,
+          "constructor:b05-sy-010",
+          "Что маме нужнее всего узнать по телефону?"
+        ],
+        [
+          0.4791666666666667,
+          "constructor:b08-sy-020",
+          "Что хуже услышать сразу после свидания?"
+        ],
+        [
+          0.4745762711864407,
+          "constructor:b04-sy-023",
+          "Какое послание из ночного чата утром выглядит подозрительнее?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Вымышленная электронная секс-игрушка и три равноценные неожиданные реплики — обновление, Bluetooth с соседями, законченный пробный период. Смешная современная технологическая сатира, синхронизация выбора понятна. Это придуманные фразы, не реальная связь, не звук, не сексуальное действие и не приватное раскрытие. Взрослая категория.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 122,
+      "id": "constructor:b03-tr-025",
+      "auditedId": "constructor:b03-tr-025",
+      "scope": "constructor",
+      "game": "truth",
+      "mood": null,
+      "topics": [
+        "adult",
+        "uncensored",
+        "doNotTell"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Как бы называлась твоя книга о самых всратых свиданиях?",
+      "beforePayload": {
+        "id": "b03-tr-025",
+        "game": "truth",
+        "prompt": "Как бы называлась твоя книга о самых всратых свиданиях?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "b234e1483dac442b253f5ea726b9ec3fb6835002e53c96293b207000bffeb258",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Как бы называлась глава о самом всратом постельном конфузе, который герой никому не расскажет?",
+      "afterPayload": {
+        "id": "b03-tr-025",
+        "game": "truth",
+        "prompt": "Как бы называлась глава о самом всратом постельном конфузе, который герой никому не расскажет?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "7586cee692ca6fd2ab6275a73b8133a8fc34a7dcfdf4880074bc076b07f7167b",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific fictional secret sexual embarrassment, uncensored tone; title invention without actual personal disclosure.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Profanity alone does not make ordinary bad-date book title adult-level-five secret.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4268292682926829,
+          "ordinary:truth:memes:9f89630a79e38833118d",
+          "Какой мем ты ляпнул при человеке, который решил, что с тобой что-то не так?"
+        ],
+        [
+          0.4228571428571429,
+          "constructor:b03-tr-010",
+          "За что ты бы выдал диплом бакалавра человеку, который ни разу не ходил в университет?"
+        ],
+        [
+          0.3888888888888889,
+          "ordinary:truth:spicy:52fe31391ed0ca42a3a8",
+          "Какую фразу после секса лучше никогда не произносить?"
+        ],
+        [
+          0.3878787878787879,
+          "constructor:b09-tr-004",
+          "Какую рабочую привычку ты бы сдавал в аренду человеку, которого ненавидишь?"
+        ],
+        [
+          0.3870967741935484,
+          "constructor:b03-tr-020",
+          "Какой самый тупой намёк на симпатию ты реально отправил человеку, рассчитывая, что он догадается?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.3,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Название главы про выдуманный секретный постельный конфуз, а не просьба делиться реальной историей. Коротко, простор для смешного ответа, мат соответствует uncensored. У исходной карточки заголовок книги о свиданиях, новая точнее adult/doNotTell, без раскрытия содержимого личной переписки или конкретных людей.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "truth",
+        "topics": [
+          "adult",
+          "uncensored",
+          "doNotTell"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 130,
+      "id": "constructor:b07-wh-050",
+      "auditedId": "constructor:b07-wh-050",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush",
+        "whoAmong"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?",
+      "beforePayload": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "8cf208093bb0f11dffa08c693cef60f7075d49d90515f9ddadb00d9462739f7b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Кто из нас отправит крашу приглашение на секс, оформленное как резюме?",
+      "afterPayload": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас отправит крашу приглашение на секс, оформленное как резюме?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "5825e68d31dba264a32fff56fede8764270dfb545a3718ea82e86fd0af86aa8d",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Clearly fictional exaggerated adult flirt/chat scenario in who-vote game, not accusation or actual message; recognizable absurd paperwork.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Pet nickname mistake on date is mild embarrassment, not adult-level-four.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6,
+          "constructor:b15-wh-030",
+          "Кто отправит бывшим признание, а следом «сорян, не тебе»?"
+        ],
+        [
+          0.5190839694656488,
+          "constructor:b05-wh-031",
+          "Кто из нас устроит торг на кассе секс-шопа аргументом «я оптовик»?"
+        ],
+        [
+          0.515625,
+          "constructor:b07-wh-011",
+          "Кто из нас оставит новый год на экране телефона ещё до марта?"
+        ],
+        [
+          0.5100671140939598,
+          "constructor:b19-wh-026",
+          "Кто из нас подпишет коробку с секс-игрушкой «строго служебное» и забудет её в офисе?"
+        ],
+        [
+          0.5033112582781457,
+          "constructor:b05-wh-017",
+          "Кто из нас выдаст тайную симпатию, защищая её мнение о совершенно бесполезном фильме?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "hold",
+      "scores10": {
+        "originality": 6,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 7
+      },
+      "mean": 8.6,
+      "minApplicable": 6,
+      "hardFailures": [
+        "semantic-near-duplicate"
+      ],
+      "independentReason": "constructor:b17-wh-037 уже «Кто из нас составит резюме для Tinder и укажет опыт работы языком?» — та же взрослая шутка об интимном флирте в формате резюме, тот же направленный на участника выбор. Смена Tinder на краша и формулировка приглашения не дают принципиально других ответов/обсуждения. Не ради количества.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "who",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 142,
+      "id": "constructor:b09-co-035",
+      "auditedId": "constructor:b09-co-035",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "dirtyHumor",
+        "uncensored"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый превратил рекламу скрытых дверей в настолько двусмысленную презентацию, что дизайнер ушёл со сцены.",
+      "beforePayload": {
+        "id": "b09-co-035",
+        "game": "court",
+        "prompt": "Подсудимый превратил рекламу скрытых дверей в настолько двусмысленную презентацию, что дизайнер ушёл со сцены.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "5f0fd9c14e027334fc2a49644a162b234e32199d305b7b7ba21b8016af9301f6",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Подсудимый включил в магазине рекламу матраса «Ебитесь, соседи не услышат» на полную громкость.",
+      "afterPayload": {
+        "id": "b09-co-035",
+        "game": "court",
+        "prompt": "Подсудимый включил в магазине рекламу матраса «Ебитесь, соседи не услышат» на полную громкость.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "18d870f40312795ed48c9f01cfbef9b61cf91cdeb12d805563743cda8524304a",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Concrete fictional uncensored dirty advertising and comic contradiction in volume, strong accusation/defense; no actual audio or slogan publication.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Vague double-meaning presentation without any actual double meaning; adult level-five not established.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4878048780487805,
+          "constructor:b09-co-031",
+          "Подсудимый в три ночи включил вибратор на батарейках из соседского пульта."
+        ],
+        [
+          0.4727272727272727,
+          "constructor:b16-co-030",
+          "Подсудимый отправил нюдс в чат и потребовал апелляцию на полученную оценку."
+        ],
+        [
+          0.46706586826347307,
+          "constructor:v44-b-court-love-01",
+          "Подсудимый заказал серенаду, но музыканты спели её бывшему за соседним столом."
+        ],
+        [
+          0.4645161290322581,
+          "constructor:v43-a-court-secondhand-01",
+          "Подсудимый забыл имя именинника и весь тост называл его легендой."
+        ],
+        [
+          0.45454545454545453,
+          "constructor:v40-sparse-court-redflags-03",
+          "Подсудимый заблокировал друга за то, что тот не лайкнул его фото."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Громкая вымышленная непристойная реклама и противоречивое обещание звукоизоляции создают конкретный смешной конфликт. Отличается от двусмысленного объявления ночного клуба про проверку матрасов: новая точная реплика и сам факт громкости. Не просит воспроизводить аудио, публиковать рекламу или обращаться к реальным людям; только фиктивный взрослый суд, участники могут пропустить.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 146,
+      "id": "constructor:t15-phone-006",
+      "auditedId": "constructor:t15-phone-006",
+      "scope": "constructor",
+      "game": "phone",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "dirtyHumor"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Бабушка приняла коробку из секс-шопа за набор для вязания и заказала вторую.",
+      "beforePayload": {
+        "id": "t15-phone-006",
+        "game": "phone",
+        "prompt": "Бабушка приняла коробку из секс-шопа за набор для вязания и заказала вторую.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "5f08f48541a0237014a6bcc866d076ef6f954a2541550d6ab6fdffd1d9de48cc",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Бабушка вяжет чехол на огромный вибратор.",
+      "afterPayload": {
+        "id": "t15-phone-006",
+        "game": "phone",
+        "prompt": "Бабушка вяжет чехол на огромный вибратор.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "93a17e089406e342fa8f5bed2655be5d2f6318e206a0f2c8a836f70430994f96",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Single clear drawable non-graphic adult-object misunderstanding, visible knitting action and recognizable prop; no sexual act or real adult content.",
+      "previousHardStops": [
+        "mechanic"
+      ],
+      "priorIndependentReason": "Abstract mistaken purchase and second order require speech/time sequence, beyond a single drawing.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.525,
+          "constructor:v51-growth-b-phone-secrets-01",
+          "Хомяк запирает дневник на огромный замок."
+        ],
+        [
+          0.5054945054945055,
+          "constructor:b12-ph-026",
+          "Покупатель прячет коробку белья за огромным батоном."
+        ],
+        [
+          0.4827586206896552,
+          "constructor:b10-ph-004",
+          "Студент прячет учебник под огромным бутербродом."
+        ],
+        [
+          0.4507042253521127,
+          "constructor:b10-ph-001",
+          "Собака едет на детском самокате."
+        ],
+        [
+          0.449438202247191,
+          "constructor:b11-ph-004",
+          "Студент сдаёт преподавателю огромный лист капусты."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Бабушка вяжет чехол на огромный взрослый предмет — одна смешная, не графическая, хорошо рисуемая сцена. Не эротическая активность и не реальная сексуальная история бабушки; игрушка только комический предмет. Удалён старый невидимый заказ второй коробки, отличен от O-проектора и предыдущих банта/трибуны.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "phone",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    },
+    {
+      "sampleIndex": 148,
+      "id": "ordinary:charades:smart:5a29d849f74871befa0c",
+      "auditedId": "ordinary:charades:smart:5a29d849f74871befa0c",
+      "scope": "ordinary",
+      "game": "charades",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Детектив",
+      "beforePayload": "Детектив",
+      "beforePromptDigest": "5eb83d9d84f70dd8307e930f57203f0309e99f4a3d4f59d0fc8e4a61475e6d1e",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Снимает отпечатки пальцев",
+      "afterPayload": "Снимает отпечатки пальцев",
+      "afterPromptDigest": "847acd89279216c5fb8b9a4267a427b40c4ce366e2cd5186a55c79be90aaeabe",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Three visible mimeable words, imitate ink/finger imprint rather than abstract profession; smart deduction theme.",
+      "previousHardStops": [
+        "filler"
+      ],
+      "priorIndependentReason": "Generic profession rather than specific mime action, many indistinguishable detective roles.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5581395348837209,
+          "constructor:v47-growth-b-charades-socialmedia-01",
+          "Снимает распаковку"
+        ],
+        [
+          0.45454545454545453,
+          "constructor:b05-ch-021",
+          "Пакет презервативов"
+        ],
+        [
+          0.4444444444444444,
+          "constructor:b12-ch-032",
+          "Стирает пошлый текст"
+        ],
+        [
+          0.43902439024390244,
+          "ordinary:charades:spicy:b6f2b7e425f53b6fa19e",
+          "Неловкий поцелуй"
+        ],
+        [
+          0.43902439024390244,
+          "ordinary:charades:memes:ad02025c689531968977",
+          "Сова на скакалке"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Три слова, один соло-жестовый процесс: представить чернила или порошок, прижать пальцы к поверхности/бумаге, рассмотреть следы. Угадываемое действие без речи, предметов или контакта с другим игроком, лучше абстрактного «Детектив». Не дублирует «Снимает распаковку» (иной глагольный смысл).",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "charades",
+        "topics": null,
+        "mood": "smart",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {activeTopicCatalogV54Final,activeTopicCatalogV55OOnly,activeTopicCatalogV55POnly,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {reviewV53OAccepted} from '../src/games/editorial-v53-o-accepted-only.ts';
+import {reviewV55PLocal} from '../src/games/editorial-v55-p-local.ts';
+import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
+import {GAME_IDS,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
+const read=p=>JSON.parse(readFileSync(new URL('../../docs/editorial-sources/iterations/'+p,import.meta.url)));
+const all=async cat=>(await Promise.all(GAME_IDS.filter(g=>g!=='caption').map(g=>cat.load(g)))).flat();
+test('O and P exact accepted-only repairs commute, all 31 constructor IDs and all other histories/weights exact',async()=>{
+ const [base,o,p,actual]=await Promise.all([all(activeTopicCatalogV54Final),all(activeTopicCatalogV55OOnly),all(activeTopicCatalogV55POnly),all(activeTopicCatalog)]);
+ const O=read('v53-o-accepted-only/ledger.json'),P=read('v55-p-local/ledger.json'),changes=new Map([...O.rows,...P.rows].map(r=>[r.after.id,r.after]));
+ assert.equal(changes.size,31);assert.equal(base.length,3570);assert.equal(actual.length,3570);validateCatalog(actual);
+ assert.deepEqual(reviewV53OAccepted(p),actual);assert.deepEqual(reviewV55PLocal(o),actual);
+ const by=new Map(actual.map(c=>[c.id,c]));for(const c of base)assert.deepEqual(by.get(c.id),changes.get(c.id)??c);
+ const prior=read('v53-o-accepted-only/previous-priority-proof.json'),proof=read('v37-constructor-priority/proof.json'),w=editorialPriorityFor(actual),rec=new Map(proof.records.map(r=>[r.id,r]));
+ assert.equal(prior.records.length,1348);assert.equal(proof.records.length,1379);
+ for(const r of prior.records)assert.deepEqual(rec.get(r.id),r);
+ for(const id of changes.keys())assert.equal(w[id],1.2);
+});

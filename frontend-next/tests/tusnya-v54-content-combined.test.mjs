@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {activeTopicCatalogV52Final,activeTopicCatalogV53COnly,activeTopicCatalogV53NOnly,activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
+import {activeTopicCatalogV52Final,activeTopicCatalogV53COnly,activeTopicCatalogV53NOnly,activeTopicCatalogV54Final as activeTopicCatalog} from '../src/games/lazy-topic-catalog.ts';
 import {reviewV53NAccepted} from '../src/games/editorial-v53-n-accepted-only.ts';
 import {editorialPriorityFor} from '../src/games/editorial-priority-v37.ts';
 import {eligibleCards,GAME_IDS,validateCatalog} from '../src/games/topics-v15/party-topic-engine.ts';
@@ -16,7 +16,7 @@ test('actual N then C union commutes exactly with C then N: 21 exact constructor
  assert.deepEqual(reviewV53NAccepted(cOnly),actual);
  for(const [id,x] of b){assert.deepEqual(c.get(id),x);assert.deepEqual(n.get(id),repairs.get(id)??x);assert.deepEqual(a.get(id),repairs.get(id)??x);}
  for(const [id,x] of additions){assert.ok(!b.has(id)&&!repairs.has(id));assert.deepEqual(c.get(id),x);assert.deepEqual(a.get(id),x);}
- const prior=read('v53-original-growth-c/previous-priority-proof.json'),proof=read('v37-constructor-priority/proof.json'),w=editorialPriorityFor(actual),by=new Map(proof.records.map(r=>[r.id,r]));
+ const prior=read('v53-original-growth-c/previous-priority-proof.json'),proof=read('v53-o-accepted-only/previous-priority-proof.json'),w=editorialPriorityFor(actual),by=new Map(proof.records.map(r=>[r.id,r]));
  assert.equal(prior.records.length,1301);assert.equal(proof.records.length,1348);
  for(const r of prior.records)assert.deepEqual(by.get(r.id),r);
  for(const id of [...additions.keys(),...repairs.keys()])assert.equal(w[id],1.2);

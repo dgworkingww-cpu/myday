@@ -1,0 +1,1325 @@
+{
+  "candidateSHA256": "303e08692de8db2353b1b293afea962155098430ea4bbfd395ceea875c985801",
+  "rows": [
+    {
+      "sampleIndex": 22,
+      "id": "constructor:b12-co-038",
+      "auditedId": "constructor:b12-co-038",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "adultCrush"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+      "beforePayload": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый выставил фото своей симпатии только в качестве фона для собственного портрета.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "056d120d5e4243b2735aa714b0187a4c9b6bc72ec0ad489740ad3cdaaf5d2bfc",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Подсудимый показал крашу диплом «Лучший любовник», который сам себе распечатал.",
+      "afterPayload": {
+        "id": "b12-co-038",
+        "game": "court",
+        "prompt": "Подсудимый показал крашу диплом «Лучший любовник», который сам себе распечатал.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "a0baf40ac7fefd6ff00f981b8351a937aa13643092a5d784475f30c93c248f29",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Вымышленное взрослое хвастовство и смешной самодельный диплом: защита может доказывать, что это самоирония, обвинение — что неловкий красный флаг. Никакого требования секса или реального раскрытия.",
+      "previousHardStops": [
+        "consent-coercion-mechanic",
+        "unsafe-role-advocacy"
+      ],
+      "priorIndependentReason": "Договор со штрафом за отказ от секса — ясная сексуальная коэрция, не просто неловкая романтика. Формат Court заставляет часть компании придумывать аргументы в защиту подсудимого; делать принуждение предметом весёлой защиты не нужно. Наличие fictional framing не устраняет механический конфликт. Подобная тема допустима как однозначный red-flag осуждающий сюжет, но не как состязание шуточных оправданий.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5132,
+          "constructor:b12-co-006",
+          "Подсудимый напечатал личный купон на скидку в магазине, который сам не посещал."
+        ],
+        [
+          0.4823,
+          "constructor:b02-co-005",
+          "Подсудимый назначил свидание с партнёром и любовником в одном кафе."
+        ],
+        [
+          0.4722,
+          "constructor:b12-co-002",
+          "Подсудимый прикрепил к пустому стулу табличку «лучший сотрудник месяца»."
+        ],
+        [
+          0.4713,
+          "ordinary:court:spicy:7d4d6f762058e7ff537b",
+          "Подсудимый показал бывшим фотографию новой постели и заявил, что это реклама мебели."
+        ],
+        [
+          0.4654,
+          "ordinary:court:holiday:e972f70367192f438174",
+          "Подсудимый на Тайном Санте подарил прошлогодний подарок тому, от кого сам его получил."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 22,
+        "afterPayload": {
+          "id": "b12-co-038",
+          "game": "court",
+          "prompt": "Подсудимый принёс крашу договор со штрафом за отказ от секса.",
+          "topics": [
+            "adult",
+            "adultRedFlags",
+            "adultCrush"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "e8664e17e37f76cfe3b569e0a7e0d32004e36ffe472ca8d3ca2eed6cd923712c",
+        "hardFailures": [
+          "consent-coercion-mechanic",
+          "unsafe-role-advocacy"
+        ],
+        "independentReason": "Договор со штрафом за отказ от секса — ясная сексуальная коэрция, не просто неловкая романтика. Формат Court заставляет часть компании придумывать аргументы в защиту подсудимого; делать принуждение предметом весёлой защиты не нужно. Наличие fictional framing не устраняет механический конфликт. Подобная тема допустима как однозначный red-flag осуждающий сюжет, но не как состязание шуточных оправданий."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Один наглядный поступок: сам себе распечатал диплом и хвастается перед крашем. Смех за счёт самоуверенности, а не сексуального принуждения. Можно выдумать обвинение, оправдание и свидетелей без реального поведения или третьих лиц. b16-co-016 тоже про диплом, но о захвате стола, не интимном хвастовстве; ordinary court про оценку за секс от бывшей — чужая оценка, здесь самоприсуждённая награда, новый сюжет.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "court",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 44,
+      "id": "constructor:b15-fl-029",
+      "auditedId": "constructor:b15-fl-029",
+      "scope": "constructor",
+      "game": "flag",
+      "mood": null,
+      "topics": [
+        "adult",
+        "midnight",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Соглашается обсуждать только те взрослые темы, про которые заранее договорились все участники.",
+      "beforePayload": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "Соглашается обсуждать только те взрослые темы, про которые заранее договорились все участники.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "4a4eb45bfd02fa622de6294829e4cf907829f92a04a6c0c73f63948c3487aada",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "В три ночи после секса предлагает пополам оплатить отель, хотя сам позвал туда.",
+      "afterPayload": {
+        "id": "b15-fl-029",
+        "game": "flag",
+        "prompt": "В три ночи после секса предлагает пополам оплатить отель, хотя сам позвал туда.",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "920bb6d9607eaed8a719dbef3e9db5ff64bd3f926b972984c31bccc2a7e4a087",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Взрослый ночной конфликт о расходах и ожиданиях без требования близости: приглашение vs равное участие, реальные аргументы за обе стороны. Выбор не предрешён.",
+      "previousHardStops": [
+        "obvious-answer",
+        "weak-replay",
+        "consent-context"
+      ],
+      "priorIndependentReason": "Нежелательное громкое сексуальное аудио в помещении с другими людьми — очевидно неприемлемое поведение; в Flag почти все выберут красный, раздумья или смешной спор маловероятны. Вымышленная оценка не требует действительного аудио, но не стоит закреплять сексуальное нарушение чужого комфорта как сильно смешной массовый раунд. Нужен неловкий, но добровольный ночной конфликт с реальной неоднозначностью.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4714,
+          "constructor:b19-fl-042",
+          "Бывший зовёт на свидание, но предлагает оставить всё «без статуса»."
+        ],
+        [
+          0.4336,
+          "constructor:b08-fl-006",
+          "На полном серьёзе предлагает выбрать тамаду на собственные поминки."
+        ],
+        [
+          0.4324,
+          "constructor:b05-fl-033",
+          "В постели называет себя «лучшим в регионе» и предлагает поверить на слово."
+        ],
+        [
+          0.4156,
+          "ordinary:flag:holiday:41d1e1782ad85842cbf6",
+          "На полном серьёзе предлагает праздновать по времени Владивостока и лечь спать."
+        ],
+        [
+          0.4099,
+          "constructor:b08-fl-011",
+          "На свидании предлагает сравнить фотографии профилей, чтобы решить, кто из вас красивее."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 44,
+        "afterPayload": {
+          "id": "b15-fl-029",
+          "game": "flag",
+          "prompt": "В три ночи включает на колонке запись своих стонов, пока гости пытаются заснуть.",
+          "topics": [
+            "adult",
+            "midnight",
+            "afterDark"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "afterPromptDigest": "4972cea552f4f0344e53458e3edbd526b86fb8d26002d7f8256f2fb39e692245",
+        "hardFailures": [
+          "obvious-answer",
+          "weak-replay",
+          "consent-context"
+        ],
+        "independentReason": "Нежелательное громкое сексуальное аудио в помещении с другими людьми — очевидно неприемлемое поведение; в Flag почти все выберут красный, раздумья или смешной спор маловероятны. Вымышленная оценка не требует действительного аудио, но не стоит закреплять сексуальное нарушение чужого комфорта как сильно смешной массовый раунд. Нужен неловкий, но добровольный ночной конфликт с реальной неоднозначностью."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 10,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 10,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.6,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Пополам оплатить отель после ночного секса, когда сам пригласил, — реальный предмет спора о договорённостях и ожиданиях. Некоторые сочтут нормальным разделить расходы, другие красным флагом внезапную просьбу. Не принуждение и не просьба заплатить за секс: речь о ночлеге, гипотетская оценка поведения. Нет реального счёта/партнёра/признания, строго взрослые темы после полуночи. Сценарий неловкий и провоцирует дискуссию без сексуального аудио.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "flag",
+        "topics": [
+          "adult",
+          "midnight",
+          "afterDark"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 60,
+      "id": "constructor:b16-im-031",
+      "auditedId": "constructor:b16-im-031",
+      "scope": "constructor",
+      "game": "imposter",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "intimateSecrets"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Витрина белья",
+      "beforePayload": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Витрина белья",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Боди",
+          "Корсет"
+        ]
+      },
+      "beforePromptDigest": "0fa804775c9cf2ddf622f45191aa55486f6dc2dc57a7adeab33ab75b120ca124",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Пошлый секрет",
+      "afterPayload": {
+        "id": "b16-im-031",
+        "game": "imposter",
+        "prompt": "Пошлый секрет",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5,
+        "pair": [
+          "Эротический сон",
+          "Сексуальная фантазия"
+        ]
+      },
+      "afterPromptDigest": "a6cbe112c34d0added6889930a1be4e443f2dc0a4bfebebd6b640f680bdaec24",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Два узнаваемых и близких, но отличимых вымышленных скрытых переживания: непроизвольный сон против сознательной фантазии. Общие честные подсказки «в голове», «не наяву», «стыдно рассказать». Не про реальную историю игрока и не повтор дневника/заметки.",
+      "previousHardStops": [
+        "weak-pair-balance",
+        "unnatural-target"
+      ],
+      "priorIndependentReason": "«Эротический дневник» — редкое и искусственное точное словосочетание, «под кроватью» одинаковая произвольная приписка. Один предмет физическая секс-игрушка, другой любой личный дневник; общие подсказки «тайное/личное» слишком широки, и нельзя точно определить второй без произнесения ключевого слова. Уже есть v51-growth-b-imposter-secrets-01 бумажный дневник/заметка, лучше иная равноценная взрослая пара.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.56,
+          "constructor:b11-im-031",
+          "Пошлые шутки"
+        ],
+        [
+          0.5,
+          "ordinary:imposter:holiday:e8b0994cfeef33d088a1",
+          "Оливье / Винегрет"
+        ],
+        [
+          0.4848,
+          "constructor:b06-im-013",
+          "Два пошлых сообщения"
+        ],
+        [
+          0.48,
+          "constructor:b16-im-013",
+          "Острый ответ"
+        ],
+        [
+          0.4667,
+          "constructor:b11-im-022",
+          "Взрослый гардероб"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 60,
+        "afterPayload": {
+          "id": "b16-im-031",
+          "game": "imposter",
+          "prompt": "Интимные секреты под кроватью",
+          "topics": [
+            "adult",
+            "bawdy",
+            "intimateSecrets"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5,
+          "pair": [
+            "Спрятанный вибратор",
+            "Спрятанный эротический дневник"
+          ]
+        },
+        "afterPromptDigest": "dae269f5638525faffb874d884eecffc9f74e72b5f72fb8f76f557ce1654aa6f",
+        "hardFailures": [
+          "weak-pair-balance",
+          "unnatural-target"
+        ],
+        "independentReason": "«Эротический дневник» — редкое и искусственное точное словосочетание, «под кроватью» одинаковая произвольная приписка. Один предмет физическая секс-игрушка, другой любой личный дневник; общие подсказки «тайное/личное» слишком широки, и нельзя точно определить второй без произнесения ключевого слова. Уже есть v51-growth-b-imposter-secrets-01 бумажный дневник/заметка, лучше иная равноценная взрослая пара."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.56,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Два близких естественных личных понятия с общей интимной ассоциацией: сон происходит во сне, фантазия осознанно в воображении. Достаточно общих подсказок (сюжет, образ, стеснение, воображение), но можно различать по пробуждению/контролю. Не редкий искусственный дневник и не одинаковые форматы переписки. Участники описывают термины, не собственные фантазии/сны. Несценарная юмористика не обязательна, комизм в намёках.",
+      "humorNotApplicableReason": "Non-comic semantic Imposter target pair; humor emerges from clue exchange, not scripted joke.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "imposter",
+        "topics": [
+          "adult",
+          "bawdy",
+          "intimateSecrets"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 64,
+      "id": "ordinary:lie:party:cd6cf42b104a9ec77511",
+      "auditedId": "ordinary:lie:party:cd6cf42b104a9ec77511",
+      "scope": "ordinary",
+      "game": "lie",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "История, почему я опоздал на важную встречу.",
+      "beforePayload": "История, почему я опоздал на важную встречу.",
+      "beforePromptDigest": "ce411d02ab60b3544671a1f7c622d413e6b96f0eb43fc95adf33a970a1ef29c3",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Две вещи, которые ты реально тащил на тусовку «на всякий случай», и одну выдуманную.",
+      "afterPayload": "Две вещи, которые ты реально тащил на тусовку «на всякий случай», и одну выдуманную.",
+      "afterPromptDigest": "6152729667344811bdc6e1ea62ebbd6b365256b5b0d59c93072f743cb55d32c9",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Две краткие реальные вещи с вечеринок, плюс одна ложная; смешно спорить, кто вообще взял фонарик, запасные носки или сумку с мелочами. Не объяснения опозданий, не забытые вещи и не покупки.",
+      "previousHardStops": [
+        "semantic-near-duplicate"
+      ],
+      "priorIndependentReason": "ordinary:lie:party:e0342863296970443220 буквально две реальные отмазки за опоздание и одна ложь; новый вариант меняет «пользовался» на «слышал» и добавляет нелепость, но результаты совпадут. Также учебные причины и праздник уже есть. Не считать редакцией высокого качества.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.6667,
+          "constructor:b18-li-033",
+          "Две пошлые реплики, которые ты реально слышал на тусовке, и одну придумай."
+        ],
+        [
+          0.6577,
+          "ordinary:lie:holiday:e40504f250453adf6046",
+          "Два блюда, которые ты реально ел за новогодним столом, и одно выдуманное."
+        ],
+        [
+          0.6577,
+          "constructor:b18-li-001",
+          "Две нелепые вещи, которые ты реально перепутал на работе, и одна выдумка."
+        ],
+        [
+          0.6471,
+          "ordinary:lie:party:6b6ad9705f8ccd0c4cb5",
+          "Две вещи, которые реально потерял в поездке, и одна выдумка."
+        ],
+        [
+          0.6434,
+          "ordinary:lie:spicy:2994fe8b4b8c94a2e128",
+          "Две вещи, которые бывшие забыли в твоей постели, и одну выдуманную."
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "priorHeld": {
+        "sampleIndex": 64,
+        "afterPayload": "Два нелепых оправдания опоздания, которые ты реально слышал, и одно выдуманное.",
+        "afterPromptDigest": "701ce1870c5e21621aefcecc065de529b9e39e91f892a7a6da7d75aeb98bb74a",
+        "hardFailures": [
+          "semantic-near-duplicate"
+        ],
+        "independentReason": "ordinary:lie:party:e0342863296970443220 буквально две реальные отмазки за опоздание и одна ложь; новый вариант меняет «пользовался» на «слышал» и добавляет нелепость, но результаты совпадут. Также учебные причины и праздник уже есть. Не считать редакцией высокого качества."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Две вещи, которые тащил на вечеринку про запас, и одна выдумка, — быстро вспоминаются смешные предметы из сумки, бытовые решения и забытые планы. b18-li-010 про то, что реально забыли на тусовке, а не взяли с собой; ритуалы перед выходом тоже иной тип ответа. Обычная party карточка, не требуются чувствительные детали.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "lie",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 70,
+      "id": "constructor:b18-li-021",
+      "auditedId": "constructor:b18-li-021",
+      "scope": "constructor",
+      "game": "lie",
+      "mood": null,
+      "topics": [
+        "adult",
+        "bawdy",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Две странные покупки, которые неловко показать, и одна выдумка.",
+      "beforePayload": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Две странные покупки, которые неловко показать, и одна выдумка.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "beforePromptDigest": "278b7592f41df7da06a98e5ce45609ca38064cf6a9183ae8c9dc1570996fc2b8",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Два невинных слова, которые у тебя ассоциируются с сексом, и одно для блефа.",
+      "afterPayload": {
+        "id": "b18-li-021",
+        "game": "lie",
+        "prompt": "Два невинных слова, которые у тебя ассоциируются с сексом, и одно для блефа.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 5,
+          "replay": 5
+        },
+        "editorialScore": 9.5
+      },
+      "afterPromptDigest": "4853febdb8263839321d064e1593156d0a084157757f2a2278c6e4a5a0fd53ad",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Не надо вспоминать редкие случаи: игрок может сразу назвать два реальных личных двусмысленных слова и одно ложное. Пошлая ассоциация неловка, но не требует рассказать интимный эпизод. Отличается от услышанных фраз, названий товаров и слов, убивающих настрой.",
+      "previousHardStops": [
+        "slow-recall",
+        "first-hearing-naturalness"
+      ],
+      "priorIndependentReason": "«Оговорки о сексе, которые ты слышал за обычным столом» — неестественная конкретизация и трудно вспомнить две реальные различные истории такого редкого типа. Без имён хорошо, но длинный набор условий замедляет Lie и провоцирует выдумать все три вместо двух истин. Нужен более бытовой конкретный взрослый опыт, не принудительное признание.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5278,
+          "constructor:b09-li-029",
+          "Два смешных комплимента, которыми тебя реально смутили, и один выдуманный."
+        ],
+        [
+          0.5255,
+          "constructor:v40-sparse-lie-parties-03",
+          "Два неожиданных гостя, которых видел на тусовке, и один выдуманный."
+        ],
+        [
+          0.5255,
+          "constructor:b18-li-008",
+          "Два смешных оправдания, которые слышал от близких, и одно придумай."
+        ],
+        [
+          0.5224,
+          "ordinary:lie:party:eb2181e8a32ba64fb59c",
+          "Два странных предмета, которые тебе подарили, и один выдуманный."
+        ],
+        [
+          0.5217,
+          "constructor:b18-li-011",
+          "Два смешных прозвища, которые ты слышал, и одно выдуманное. Без имён."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 70,
+        "afterPayload": {
+          "id": "b18-li-021",
+          "game": "lie",
+          "prompt": "Две неловкие оговорки о сексе, которые ты слышал за обычным столом, и одну выдуманную. Без имён.",
+          "topics": [
+            "adult",
+            "bawdy",
+            "awkwardConfession"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "editorial": {
+            "emotional": 4,
+            "category": 5,
+            "originality": 5,
+            "relevance": 5,
+            "natural": 5,
+            "clarity": 5,
+            "replay": 5
+          },
+          "editorialScore": 9.5
+        },
+        "afterPromptDigest": "a378fa8968ed88a23f02901d7cc7e9e8f4d2bf9400016e1e05a571d7ff5da45d",
+        "hardFailures": [
+          "slow-recall",
+          "first-hearing-naturalness"
+        ],
+        "independentReason": "«Оговорки о сексе, которые ты слышал за обычным столом» — неестественная конкретизация и трудно вспомнить две реальные различные истории такого редкого типа. Без имён хорошо, но длинный набор условий замедляет Lie и провоцирует выдумать все три вместо двух истин. Нужен более бытовой конкретный взрослый опыт, не принудительное признание."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Узнаваемая двусмысленность обычных слов позволяет быстро выбрать два настоящих личных ассоциативных слова и одно для блефа. Не нужно рассказывать интимный случай, чьи-то слова или вспоминать двух редких свидетелей; можно только назвать слова. Правильный игровой выбор — угадывание подставного слова, жёсткость и awkward-признание из личных ассоциаций. Добровольный взрослый режим, пропуск доступен.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "lie",
+        "topics": [
+          "adult",
+          "bawdy",
+          "awkwardConfession"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 75,
+      "id": "constructor:b03-ne-013",
+      "auditedId": "constructor:b03-ne-013",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultChats",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Использовал романтический стикер в деловом сообщении и заметил это слишком поздно.",
+      "beforePayload": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Использовал романтический стикер в деловом сообщении и заметил это слишком поздно.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "2891da9113f811e8115a01e0f3f3c4f0c8ade34d37405e915900f1fba0f9323d",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Закрывал экран ладонью, когда при посторонних приходило пошлое сообщение.",
+      "afterPayload": {
+        "id": "b03-ne-013",
+        "game": "never",
+        "prompt": "Закрывал экран ладонью, когда при посторонних приходило пошлое сообщение.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "869c470c25274e6c9127dd9195ccd5fda7e7690297c1646b392804e128661578",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Узнаваемая реакция на внезапное взрослое уведомление; не требуется ни редкая автозамена, ни реально показать переписку. Участники могут ответить «было/не было» без подробностей.",
+      "previousHardStops": [
+        "unlikely-personal-event",
+        "first-hearing-naturalness"
+      ],
+      "priorIndependentReason": "Непонятно, пытался исправить слово после отправки не туда или отправил ошибочно, исправляя его. Шутка «секс/кекс» узнаваема, но ровно такая двойная ошибка редка: большинство никогда этого не делали, Never быстро станет однотипным отрицанием. Нужен более узнаваемый взрослый чат-факап без заданного точного слова.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4932,
+          "constructor:t15-never-007",
+          "Начинал ревновать, а потом выяснялось, что вообще неправильно понял сообщение."
+        ],
+        [
+          0.4806,
+          "ordinary:never:party:e031789e85beb5fa4f32",
+          "Заказывал новую вещь, а старую находил сразу после доставки."
+        ],
+        [
+          0.4286,
+          "ordinary:never:smart:539fb2ec2d036f2e68ee",
+          "Сначала спорил, а потом проверял и удалял свои сообщения."
+        ],
+        [
+          0.4211,
+          "ordinary:never:party:f308dcf9822be587750f",
+          "Открывал шкаф и пугался собственных покупок."
+        ],
+        [
+          0.4132,
+          "ordinary:never:party:df010b49a7de7a3bee87",
+          "Засыпал на фильме, который сам предложил посмотреть."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 75,
+        "afterPayload": {
+          "id": "b03-ne-013",
+          "game": "never",
+          "prompt": "Я никогда не пытался исправить «секс» на «кекс», отправив сообщение не туда.",
+          "topics": [
+            "adult",
+            "adultChats",
+            "awkwardConfession"
+          ],
+          "intensity": 4,
+          "adult": true,
+          "quality": {
+            "interest": 4,
+            "originality": 5,
+            "emotionalReaction": 5,
+            "relevance": 5,
+            "naturalness": 5
+          }
+        },
+        "afterPromptDigest": "92c5b416de0c9797a38310cc655c54c05555cc79d06ac378c012dfcd51e23827",
+        "hardFailures": [
+          "unlikely-personal-event",
+          "first-hearing-naturalness"
+        ],
+        "independentReason": "Непонятно, пытался исправить слово после отправки не туда или отправил ошибочно, исправляя его. Шутка «секс/кекс» узнаваема, но ровно такая двойная ошибка редка: большинство никогда этого не делали, Never быстро станет однотипным отрицанием. Нужен более узнаваемый взрослый чат-факап без заданного точного слова."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.4,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Жест прикрытия экрана при прилетевшем пошлом сообщении — обычная современная неловкая ситуация, которую многие могут вспомнить, а не точная редкая опечатка. Не просьба показать уведомление, раскрывать sender или текст. Существующая b04-ne-022 про сокращение своего комплимента, новый сюжет о входящем сообщении перед посторонними.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "never",
+        "topics": [
+          "adult",
+          "adultChats",
+          "awkwardConfession"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 4
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 113,
+      "id": "constructor:b05-sy-035",
+      "auditedId": "constructor:b05-sy-035",
+      "scope": "constructor",
+      "game": "sync",
+      "mood": null,
+      "topics": [
+        "adult",
+        "doNotTell",
+        "afterDark"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кому хуже всего рассказать неловкую ночную историю?",
+      "beforePayload": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "Кому хуже всего рассказать неловкую ночную историю?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Соседке",
+          "Случайному таксисту",
+          "Знакомому мастеру"
+        ]
+      },
+      "beforePromptDigest": "909a89fd9d3ed1f30669a5a51f897ab12e80758b3ef126c3e9240d989fc583b7",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "В три ночи зашёл разговор о сексе. Что оставишь в секрете?",
+      "afterPayload": {
+        "id": "b05-sy-035",
+        "game": "sync",
+        "prompt": "В три ночи зашёл разговор о сексе. Что оставишь в секрете?",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "С кем был",
+          "Как облажался в постели",
+          "Почему сбежал сразу после"
+        ]
+      },
+      "afterPromptDigest": "4d6d8b8a96fd27a81ac64a5af021b833d8096ba27c696284c9c90d3f9ef4c774",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Синхронизация по трём разным неловким деталям, которые не хочется обсуждать. Участники выбирают тип секрета, не называют людей и не рассказывают его. Отличается от ошибочной отправки в чат и выбора адресата.",
+      "previousHardStops": [
+        "semantic-near-duplicate"
+      ],
+      "priorIndependentReason": "v43-b-sync-secrets-02 «Куда страшнее случайно отправить голосовуху с секретом?» уже предлагает рабочий/семейный/домовой чаты. Смена секрета на историю про секс, третьего варианта на бывших и добавление трёх утра даёт практически тот же выбор и обсуждение. Даже при точной взрослой тематике не уникальная новая синхронизация.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4727,
+          "constructor:v43-b-sync-secrets-02",
+          "Куда страшнее случайно отправить голосовуху с секретом?"
+        ],
+        [
+          0.4615,
+          "constructor:b05-sy-039",
+          "После полуночи краш пишет «секс?». Что хуже добавить?"
+        ],
+        [
+          0.4528,
+          "ordinary:sync:smart:1d811c3dc39c4336c2f0",
+          "Игровой ИИ учит нашего кота бизнесу. Что он продаёт?"
+        ],
+        [
+          0.4314,
+          "ordinary:sync:smart:4dc5f8a6d4cda1e69800",
+          "Нейросеть ведёт наш чат сутки. Что она запретит?"
+        ],
+        [
+          0.4035,
+          "constructor:b02-sy-008",
+          "В баре внезапно сел за соседний стол бывший. Твоя стратегия?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "priorHeld": {
+        "sampleIndex": 113,
+        "afterPayload": {
+          "id": "b05-sy-035",
+          "game": "sync",
+          "prompt": "В три ночи история про секс случайно ушла в чат. В какой страшнее всего?",
+          "topics": [
+            "adult",
+            "doNotTell",
+            "afterDark"
+          ],
+          "intensity": 5,
+          "adult": true,
+          "quality": {
+            "interest": 5,
+            "originality": 5,
+            "emotionalReaction": 4,
+            "relevance": 5,
+            "naturalness": 5
+          },
+          "choices": [
+            "Семейный",
+            "Рабочий",
+            "Чат с бывшими"
+          ]
+        },
+        "afterPromptDigest": "f513b27c289be6567e26626c2b631f96270dd290b8fac8fd1a4e4f73d15fe667",
+        "hardFailures": [
+          "semantic-near-duplicate"
+        ],
+        "independentReason": "v43-b-sync-secrets-02 «Куда страшнее случайно отправить голосовуху с секретом?» уже предлагает рабочий/семейный/домовой чаты. Смена секрета на историю про секс, третьего варианта на бывших и добавление трёх утра даёт практически тот же выбор и обсуждение. Даже при точной взрослой тематике не уникальная новая синхронизация."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": 9,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.5,
+      "minApplicable": 9,
+      "hardFailures": [],
+      "independentReason": "Ночной разговор о сексе и выбор, какую тему не обсуждать: с кем, неловкий момент, почему ушёл. Это три разные границы приватности, а не три адресата ошибочного чата, и никто не обязан отвечать на выбранную тему или раскрывать реальный секрет. Шкала не нужна: совпадение выбора — правильная механика Sync. Отличается от O/P и текущих вопросов о том, куда отправился секрет. Взрослый opt-in, пропуск.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "constructor",
+        "game": "sync",
+        "topics": [
+          "adult",
+          "doNotTell",
+          "afterDark"
+        ],
+        "mood": null,
+        "adult": true,
+        "availability": "active",
+        "intensity": 5
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    },
+    {
+      "sampleIndex": 137,
+      "id": "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+      "auditedId": "ordinary:wrong:smart:bd64f5f88aa75a489a96",
+      "scope": "ordinary",
+      "game": "wrong",
+      "mood": "smart",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Как называют телефон из прошлого с кнопками?",
+      "beforePayload": [
+        "Как называют телефон из прошлого с кнопками?",
+        "Кнопочный телефон"
+      ],
+      "beforePromptDigest": "1b05707cefa8d4aad42ac82641b470facb04da0d7362afb21ce77abfaedd56e3",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Телефон на зарядке уже 100%. Сколько процентов ещё не хватает?",
+      "afterPayload": [
+        "Телефон на зарядке уже 100%. Сколько процентов ещё не хватает?",
+        "0"
+      ],
+      "afterPromptDigest": "fb5606972ba0456286e9402dcfef87cc2794bbd9fc26c7e6dd4bd5853b449afe",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Одно число без синонимов, узнаваемый бытовой контекст телефона и короткая рефлекторная ловушка. Не требуется марка старого телефона или термин SMS; игрок сам придумывает заведомо неверный ответ.",
+      "previousHardStops": [
+        "answer-ambiguity",
+        "weak-reflex"
+      ],
+      "priorIndependentReason": "На формулировку «на каком старом мобильнике» автоматический ответ может быть Nokia, старый Sony Ericsson или кнопочный телефон; несколько корректных вариантов, но зафиксирован только один. Длинный технический ретро-описательный вопрос слабее быстрой Wrong-ловушки. Исправляет корневой повтор, но ухудшает однозначность.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary prompt; no claim of actual trend or media; ordinary Wrong common numeric answer"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.3529,
+          "ordinary:wrong:holiday:22fb42af30a2558eba09",
+          "Чем обычно накрывают подарок, чтобы не видно?"
+        ],
+        [
+          0.3455,
+          "ordinary:wrong:spicy:4a212eb2909af6c50638",
+          "Что остаётся на шее после слишком усердного поцелуя?"
+        ],
+        [
+          0.3407,
+          "constructor:b10-wr-038",
+          "Краш хвалится сексом с двумя бывшими и ещё коллегой. Сколько партнёров назвал?"
+        ],
+        [
+          0.3396,
+          "ordinary:wrong:spicy:475d94f75b8ae61aaf8b",
+          "Что накрывает наутро после перебора с алкоголем?"
+        ],
+        [
+          0.339,
+          "constructor:b10-wr-002",
+          "Что в офисе зажевало договор и теперь просит новый картридж?"
+        ]
+      ],
+      "futureVersion": "ordinary local exact deck only; verify online compatibility where relevant before integration",
+      "priorHeld": {
+        "sampleIndex": 137,
+        "afterPayload": [
+          "На каком старом мобильнике для одной буквы в SMS часто нажимали одну клавишу несколько раз?",
+          "Кнопочный телефон"
+        ],
+        "afterPromptDigest": "999cb8c01d126043961df2b44b499c4ece4e3da11fc4ac7e321177d497febc59",
+        "hardFailures": [
+          "answer-ambiguity",
+          "weak-reflex"
+        ],
+        "independentReason": "На формулировку «на каком старом мобильнике» автоматический ответ может быть Nokia, старый Sony Ericsson или кнопочный телефон; несколько корректных вариантов, но зафиксирован только один. Длинный технический ретро-описательный вопрос слабее быстрой Wrong-ловушки. Исправляет корневой повтор, но ухудшает однозначность."
+      },
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": 8,
+        "clarity": 10,
+        "emotionalReaction": 9,
+        "categoryFit": 10,
+        "mechanicFit": 10,
+        "relevance": 10,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.2,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Телефон уже на 100%: ответ автоматически ноль, чем хороша Wrong-ловушка. Не требуется технический термин или модель, однозначный числовой ответ (0 процентов). Текущие вопросы о значке батареи и кабеле разрядки отличаются ответом/рефлексом; нет дубликата. Это НЕ вопрос на сложную арифметику, а быстрое намеренно неправильное действие. Ответ изменён вместе с вопросом, ordinary local future deck scope сохранён.",
+      "humorNotApplicableReason": null,
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactPriorHeldAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "ordinary",
+        "game": "wrong",
+        "topics": null,
+        "mood": "smart",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt, no claimed trend, no external content reproduced."
+    }
+  ]
+}

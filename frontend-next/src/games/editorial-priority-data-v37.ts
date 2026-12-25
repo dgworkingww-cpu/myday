@@ -186,6 +186,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     0
   ],
   [
+    "b02-ph-004",
+    "{\"id\":\"b02-ph-004\",\"game\":\"phone\",\"prompt\":\"Папа застрял в маленьком детском игровом домике.\",\"topics\":[\"parents\",\"childhood\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b02-ph-006",
     "{\"id\":\"b02-ph-006\",\"game\":\"phone\",\"prompt\":\"Морская свинка Плаксик в колпаке обнимает пустой мешок подарков.\",\"topics\":[\"newYear\",\"memes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -248,6 +253,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b02-tr-010",
     "{\"id\":\"b02-tr-010\",\"game\":\"truth\",\"prompt\":\"Какую романтическую историю с бывшими нельзя было бы экранизировать без предупреждения о кринже?\",\"topics\":[\"adult\",\"adultExes\",\"intimateSecrets\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b02-tr-012",
+    "{\"id\":\"b02-tr-012\",\"game\":\"truth\",\"prompt\":\"Какую ебанутую отмазку придумает изменщик, если его партнёр и любовник встретились в одном такси?\",\"topics\":[\"adult\",\"adultCheating\",\"doNotTell\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":4,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -391,6 +401,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b03-ne-013",
+    "{\"id\":\"b03-ne-013\",\"game\":\"never\",\"prompt\":\"Закрывал экран ладонью, когда при посторонних приходило пошлое сообщение.\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b03-ne-015",
     "{\"id\":\"b03-ne-015\",\"game\":\"never\",\"prompt\":\"Ревновал краша к человеку, с которым он обсуждал секс, хотя они просто шутили.\",\"topics\":[\"adult\",\"adultJealousy\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -473,6 +488,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b03-tr-023",
     "{\"id\":\"b03-tr-023\",\"game\":\"truth\",\"prompt\":\"Какую самую нелепую отмазку за скрип кровати ты слышал?\",\"topics\":[\"adult\",\"dirtyHumor\",\"intimateSecrets\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b03-tr-025",
+    "{\"id\":\"b03-tr-025\",\"game\":\"truth\",\"prompt\":\"Как бы называлась глава о самом всратом постельном конфузе, который герой никому не расскажет?\",\"topics\":[\"adult\",\"uncensored\",\"doNotTell\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -856,6 +876,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b05-sy-035",
+    "{\"id\":\"b05-sy-035\",\"game\":\"sync\",\"prompt\":\"В три ночи зашёл разговор о сексе. Что оставишь в секрете?\",\"topics\":[\"adult\",\"doNotTell\",\"afterDark\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"С кем был\",\"Как облажался в постели\",\"Почему сбежал сразу после\"]}",
+    1.2
+  ],
+  [
     "b05-sy-039",
     "{\"id\":\"b05-sy-039\",\"game\":\"sync\",\"prompt\":\"После полуночи краш пишет «секс?». Что хуже добавить?\",\"topics\":[\"adult\",\"midnight\",\"adultFlirt\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"Я уже вызвал такси\",\"У меня между встречами час\",\"Потом оставишь отзыв\"]}",
     1.2
@@ -1111,8 +1136,18 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b06-ph-001",
+    "{\"id\":\"b06-ph-001\",\"game\":\"phone\",\"prompt\":\"Мама в панике вытряхивает жабу из школьного рюкзака.\",\"topics\":[\"family\",\"childhood\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":4}}",
+    1.2
+  ],
+  [
     "b06-ph-002",
     "{\"id\":\"b06-ph-002\",\"game\":\"phone\",\"prompt\":\"Стажёр ставит кошачий отпечаток на документ.\",\"topics\":[\"work\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b06-ph-017",
+    "{\"id\":\"b06-ph-017\",\"game\":\"phone\",\"prompt\":\"На рабочем проекторе открыт чат с картинкой вибратора.\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -1263,6 +1298,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b07-da-033",
     "{\"id\":\"b07-da-033\",\"game\":\"dare\",\"prompt\":\"Скажи матерный тост за людей, которые раздают советы о сексе, но сами не вывозят.\",\"topics\":[\"adult\",\"uncensored\",\"noBrakes\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b07-da-037",
+    "{\"id\":\"b07-da-037\",\"game\":\"dare\",\"prompt\":\"Озвучь выдуманную голосовуху крашу: оправдайся, зачем репетировал стоны перед зеркалом. Не отправляй.\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -1436,6 +1476,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b07-wh-050",
+    "{\"id\":\"b07-wh-050\",\"game\":\"who\",\"prompt\":\"Кто из нас пришлёт крашу фото новой кровати с подписью «Ищу второго тестировщика»?\",\"topics\":[\"adult\",\"adultFlirt\",\"adultCrush\",\"whoAmong\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b08-fi-001",
     "{\"id\":\"b08-fi-001\",\"game\":\"five\",\"prompt\":\"Три вещи, которые приходится мыть после гостей.\",\"topics\":[\"parties\",\"humor\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -1538,6 +1583,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b08-sy-005",
     "{\"id\":\"b08-sy-005\",\"game\":\"sync\",\"prompt\":\"Друг паркуется десятый раз. Как поддержим?\",\"topics\":[\"cars\",\"humor\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"Аплодируем\",\"Подключим навигатор\",\"Скажем: «С первого раза!»\"]}",
+    1.2
+  ],
+  [
+    "b08-sy-009",
+    "{\"id\":\"b08-sy-009\",\"game\":\"sync\",\"prompt\":\"Друг забыл имя именинника, а тост уже начался. Как спасаем?\",\"topics\":[\"friendship\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"Скажем «За легенду!»\",\"Подскажем шёпотом\",\"Сделаем вид, что микрофон сломался\"]}",
     1.2
   ],
   [
@@ -1711,6 +1761,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b09-co-024",
+    "{\"id\":\"b09-co-024\",\"game\":\"court\",\"prompt\":\"Подсудимый сделал QR-код из пошлого сообщения крашу и случайно раздал его гостям.\",\"topics\":[\"adult\",\"adultChats\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b09-co-028",
     "{\"id\":\"b09-co-028\",\"game\":\"court\",\"prompt\":\"Подсудимый сдал общие игрушки из секс-шопа в комиссионку и отправил бывшим половину выручки.\",\"topics\":[\"adult\",\"uncensored\",\"noBrakes\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -1733,6 +1788,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b09-co-034",
     "{\"id\":\"b09-co-034\",\"game\":\"court\",\"prompt\":\"Подсудимый копит бонусы на карте бывшего. Новый партнёр узнал.\",\"topics\":[\"adult\",\"adultExes\",\"adultJealousy\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b09-co-035",
+    "{\"id\":\"b09-co-035\",\"game\":\"court\",\"prompt\":\"Подсудимый включил в магазине рекламу матраса «Ебитесь, соседи не услышат» на полную громкость.\",\"topics\":[\"adult\",\"dirtyHumor\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -2251,6 +2311,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b10-sy-018",
+    "{\"id\":\"b10-sy-018\",\"game\":\"sync\",\"prompt\":\"Какую фразу умного вибратора хуже всего услышать в постели?\",\"topics\":[\"adult\",\"bawdy\",\"dirtyHumor\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"Обновление на 40 минут\",\"Подключаю соседей по Bluetooth\",\"Пробный период закончился\"]}",
+    1.2
+  ],
+  [
     "b10-sy-019",
     "{\"id\":\"b10-sy-019\",\"game\":\"sync\",\"prompt\":\"Какой автоперевод сделает признание в любви максимально нелепым?\",\"topics\":[\"adult\",\"adultChats\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"choices\":[\"Холодный привет\",\"Тёплый бетон\",\"Любимый тариф\"]}",
     0.55
@@ -2361,6 +2426,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     0.55
   ],
   [
+    "b11-au-003",
+    "{\"id\":\"b11-au-003\",\"game\":\"auction\",\"prompt\":\"Самые бессмысленные должности в офисе, за которые точно не хочется платить зарплату.\",\"topics\":[\"work\",\"roast\"],\"intensity\":3,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b11-au-004",
     "{\"id\":\"b11-au-004\",\"game\":\"auction\",\"prompt\":\"Сколько причин оставить машину дома назовёшь?\",\"topics\":[\"cars\",\"stupid\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     0.55
@@ -2378,6 +2448,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b11-au-027",
     "{\"id\":\"b11-au-027\",\"game\":\"auction\",\"prompt\":\"Матерные названия курсов для тех, кто в постели только пиздит.\",\"topics\":[\"adult\",\"uncensored\",\"noBrakes\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "b11-au-028",
+    "{\"id\":\"b11-au-028\",\"game\":\"auction\",\"prompt\":\"Фразы краша, которые выдают, что он считает чужие нюдсы трофеями.\",\"topics\":[\"adult\",\"adultRedFlags\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [
@@ -2508,6 +2583,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b11-im-020",
     "{\"id\":\"b11-im-020\",\"game\":\"imposter\",\"prompt\":\"Две доски\",\"topics\":[\"reputation\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"pair\":[\"Доска почёта\",\"Доска позора\"]}",
+    1.2
+  ],
+  [
+    "b11-im-021",
+    "{\"id\":\"b11-im-021\",\"game\":\"imposter\",\"prompt\":\"Интимное признание не в тот чат\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"pair\":[\"Интимное признание в семейном чате\",\"Интимное признание в рабочем чате\"]}",
     1.2
   ],
   [
@@ -2896,6 +2976,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b12-co-038",
+    "{\"id\":\"b12-co-038\",\"game\":\"court\",\"prompt\":\"Подсудимый показал крашу диплом «Лучший любовник», который сам себе распечатал.\",\"topics\":[\"adult\",\"adultRedFlags\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b12-co-039",
     "{\"id\":\"b12-co-039\",\"game\":\"court\",\"prompt\":\"Подсудимый продавал вымышленному ночному клубу подушки с названием «не задавай вопросов».\",\"topics\":[\"adult\",\"dirtyHumor\",\"afterDark\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     0
@@ -3001,6 +3086,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b12-ra-031",
+    "{\"id\":\"b12-ra-031\",\"game\":\"ranking\",\"prompt\":\"Насколько кринжово, если после курантов краш достаёт вместо презерватива конфету с ёлки?\",\"topics\":[\"adult\",\"midnight\",\"afterDark\",\"newYear\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "b12-ra-032",
     "{\"id\":\"b12-ra-032\",\"game\":\"ranking\",\"prompt\":\"Насколько неловко случайно отправить крашу пошлое голосовое, в котором слышна твоя мама?\",\"topics\":[\"adult\",\"adultChats\",\"awkwardConfession\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
     1.2
@@ -3076,6 +3166,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b15-da-001",
+    "{\"id\":\"b15-da-001\",\"game\":\"dare\",\"prompt\":\"Объяви опоздавший чайник главным гостем вечеринки, словно он звезда.\",\"topics\":[\"parties\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
     "b15-da-010",
     "{\"id\":\"b15-da-010\",\"game\":\"dare\",\"prompt\":\"Убеди воображаемых родителей, что разбросанные пакеты — это система резервного хранения.\",\"topics\":[\"parents\",\"humor\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
@@ -3143,6 +3238,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b15-fl-026",
     "{\"id\":\"b15-fl-026\",\"game\":\"flag\",\"prompt\":\"В компании рассказывает, кто из бывших был лучше в постели, но не называет имён.\",\"topics\":[\"adult\",\"uncensored\",\"noBrakes\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":4},\"editorial\":{\"emotional\":4,\"category\":4,\"originality\":5,\"relevance\":5,\"natural\":4,\"clarity\":4,\"replay\":4},\"editorialScore\":8.6}",
+    1.2
+  ],
+  [
+    "b15-fl-029",
+    "{\"id\":\"b15-fl-029\",\"game\":\"flag\",\"prompt\":\"В три ночи после секса предлагает пополам оплатить отель, хотя сам позвал туда.\",\"topics\":[\"adult\",\"midnight\",\"afterDark\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5}",
     1.2
   ],
   [
@@ -3373,6 +3473,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b16-au-010",
     "{\"id\":\"b16-au-010\",\"game\":\"auction\",\"prompt\":\"Сколько дачных вещей батя выдаст за подарок?\",\"topics\":[\"parents\",\"humor\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
+    "b16-au-013",
+    "{\"id\":\"b16-au-013\",\"game\":\"auction\",\"prompt\":\"Отмазки друга, который надел свитер наизнанку и уверяет, что так модно.\",\"topics\":[\"roast\",\"stupid\"],\"intensity\":3,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
   ],
   [
@@ -3616,6 +3721,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b16-im-031",
+    "{\"id\":\"b16-im-031\",\"game\":\"imposter\",\"prompt\":\"Пошлый секрет\",\"topics\":[\"adult\",\"bawdy\",\"intimateSecrets\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5,\"pair\":[\"Эротический сон\",\"Сексуальная фантазия\"]}",
+    1.2
+  ],
+  [
     "b16-im-032",
     "{\"id\":\"b16-im-032\",\"game\":\"imposter\",\"prompt\":\"Из-за чего ревнуют к бывшим\",\"topics\":[\"adult\",\"adultExes\",\"adultJealousy\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3,\"pair\":[\"Нюдсы бывшего\",\"Секс-видео с бывшим\"]}",
     1.2
@@ -3628,6 +3738,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b16-im-038",
     "{\"id\":\"b16-im-038\",\"game\":\"imposter\",\"prompt\":\"После полуночи без тормозов\",\"topics\":[\"adult\",\"midnight\",\"uncensored\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5,\"pair\":[\"Ночной секс\",\"Ночной стриптиз\"]}",
+    1.2
+  ],
+  [
+    "b16-sp-003",
+    "{\"id\":\"b16-sp-003\",\"game\":\"spy\",\"prompt\":\"Автомойка, где машины моют зубными щётками\",\"topics\":[\"cars\",\"stupid\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3,\"roles\":[\"Мойщик\",\"Владелец\",\"Клиент\",\"Кассир\",\"Механик оборудования\",\"Поставщик химии\"]}",
     1.2
   ],
   [
@@ -3896,6 +4011,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b17-fl-027",
+    "{\"id\":\"b17-fl-027\",\"game\":\"flag\",\"prompt\":\"Ревнует к бывшему из-за подаренной им секс-игрушки и требует её выбросить.\",\"topics\":[\"adult\",\"adultJealousy\",\"adultRedFlags\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
     "b17-fl-038",
     "{\"id\":\"b17-fl-038\",\"game\":\"flag\",\"prompt\":\"На первом свидании просит удалить приложение знакомств прямо при нём.\",\"topics\":[\"adult\",\"adultRedFlags\",\"badDate\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
@@ -4161,6 +4281,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b18-li-021",
+    "{\"id\":\"b18-li-021\",\"game\":\"lie\",\"prompt\":\"Два невинных слова, которые у тебя ассоциируются с сексом, и одно для блефа.\",\"topics\":[\"adult\",\"bawdy\",\"awkwardConfession\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5}",
+    1.2
+  ],
+  [
     "b18-li-022",
     "{\"id\":\"b18-li-022\",\"game\":\"lie\",\"prompt\":\"Два неловких сообщения, которые ты реально отправлял крашу, и одно выдуманное.\",\"topics\":[\"adult\",\"adultChats\",\"adultCrush\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
@@ -4238,6 +4363,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b18-ra-018",
     "{\"id\":\"b18-ra-018\",\"game\":\"ranking\",\"prompt\":\"Насколько торжественно сказать за праздничным столом «подводим итоги квартала»?\",\"topics\":[\"newYear\",\"cringe\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
+    "b18-ra-020",
+    "{\"id\":\"b18-ra-020\",\"game\":\"ranking\",\"prompt\":\"Насколько кринжово, если на свидании тебе предлагают секс только при наличии промокода?\",\"topics\":[\"adult\",\"adultFlirt\",\"badDate\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
   ],
   [
@@ -4441,6 +4571,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "b19-fi-025",
+    "{\"id\":\"b19-fi-025\",\"game\":\"five\",\"prompt\":\"Три нелепых запрета ревнивого героя, который считает любой разговор о сексе флиртом.\",\"topics\":[\"adult\",\"adultJealousy\",\"adultRedFlags\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
+    1.2
+  ],
+  [
     "b19-fi-027",
     "{\"id\":\"b19-fi-027\",\"game\":\"five\",\"prompt\":\"Три отмазки за пошлое сообщение от любовника.\",\"topics\":[\"adult\",\"adultCheating\",\"adultChats\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
@@ -4548,6 +4683,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
   [
     "b19-ne-035",
     "{\"id\":\"b19-ne-035\",\"game\":\"never\",\"prompt\":\"Я никогда не прятал пошлый подарок от родственников.\",\"topics\":[\"adult\",\"dirtyHumor\",\"noBrakes\"],\"intensity\":5,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":5,\"replay\":5},\"editorialScore\":9.5}",
+    1.2
+  ],
+  [
+    "b19-ne-036",
+    "{\"id\":\"b19-ne-036\",\"game\":\"never\",\"prompt\":\"Я никогда не терял интерес на свидании после того, как человек начал хвастаться количеством любовников.\",\"topics\":[\"adult\",\"adultRedFlags\",\"badDate\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":5,\"originality\":5,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5},\"editorial\":{\"emotional\":4,\"category\":5,\"originality\":5,\"relevance\":5,\"natural\":5,\"clarity\":4,\"replay\":5},\"editorialScore\":9.3}",
     1.2
   ],
   [
@@ -4721,6 +4861,11 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "t15-auction-001",
+    "{\"id\":\"t15-auction-001\",\"game\":\"auction\",\"prompt\":\"Самые нелепые отмазки за двойку, которую нужно показать родителям.\",\"topics\":[\"childhood\",\"family\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":4,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "t15-auction-002",
     "{\"id\":\"t15-auction-002\",\"game\":\"auction\",\"prompt\":\"Сколько мемов 2026 года ты вспомнишь за десять секунд?\",\"topics\":[\"memes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":4,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     0
@@ -4836,8 +4981,18 @@ export const editorialPriorityRows:readonly (readonly [string,string,0|0.55|1.2]
     1.2
   ],
   [
+    "t15-phone-001",
+    "{\"id\":\"t15-phone-001\",\"game\":\"phone\",\"prompt\":\"Чайник боксирует с холодильником на ринге.\",\"topics\":[\"absurd\",\"nonsense\"],\"intensity\":1,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
     "t15-phone-002",
     "{\"id\":\"t15-phone-002\",\"game\":\"phone\",\"prompt\":\"Котёнок в доспехах держит оборону перед пылесосом.\",\"topics\":[\"memes\"],\"intensity\":2,\"adult\":false,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
+    1.2
+  ],
+  [
+    "t15-phone-006",
+    "{\"id\":\"t15-phone-006\",\"game\":\"phone\",\"prompt\":\"Бабушка вяжет чехол на огромный вибратор.\",\"topics\":[\"adult\",\"bawdy\",\"dirtyHumor\"],\"intensity\":4,\"adult\":true,\"quality\":{\"interest\":4,\"originality\":5,\"emotionalReaction\":5,\"relevance\":5,\"naturalness\":5}}",
     1.2
   ],
   [

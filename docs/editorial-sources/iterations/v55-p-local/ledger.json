@@ -1,0 +1,1031 @@
+{
+  "beforeConstructor": 3570,
+  "afterConstructor": 3570,
+  "files": {
+    "audit-p-review.json": "02d2de1dc5989152a487f110569780f12bfd61e8ed2bd2a6bf786eb666ffe0cc",
+    "initial-candidate24.json": "69bea0f6253afb3f02e24213f2d766ea21be32830d855e467b52a475f4b45a73",
+    "initial-independent-gate.json": "6036177f6437a86c88f4953b522f02a976b0bed1bf8c801113405800453442b3",
+    "initial-accepted-only.json": "f058726943eabb408a18f5a43070e847e8392bb07b69d7aa208aed2b73ebbde1",
+    "reround-reround4.json": "b8d4eca3e3d6b755eda004dce96a41402a2edd85860bd039157bba3d336d8001",
+    "reround-independent-gate.json": "e825dbae8a2f65d0a856be6533f77ab527096d4119e4dace2063ff4f43f0041a",
+    "reround-accepted-only.json": "6cb8712de8814dffd6fefce526353cda0ca0baaa700529539594747267da67a1",
+    "previous-priority-proof.json": "a213bfd470e85a180affc8f072469433b02768a778f7cf7199f16634a79f7095"
+  },
+  "batches": [
+    {
+      "batch": "initial",
+      "candidate": "initial-candidate24.json",
+      "gate": "initial-independent-gate.json",
+      "accepted": "initial-accepted-only.json",
+      "candidateCount": 24,
+      "acceptedCount": 19
+    },
+    {
+      "batch": "reround",
+      "candidate": "reround-reround4.json",
+      "gate": "reround-independent-gate.json",
+      "accepted": "reround-accepted-only.json",
+      "candidateCount": 4,
+      "acceptedCount": 2
+    }
+  ],
+  "rows": [
+    {
+      "id": "constructor:b11-au-028",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 1,
+      "score": 8.9,
+      "before": {
+        "id": "b11-au-028",
+        "game": "auction",
+        "prompt": "Сколько нелепых причин закончить первый флирт фразой «продолжим в другой раз»?",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b11-au-028",
+        "game": "auction",
+        "prompt": "Фразы краша, которые выдают, что он считает чужие нюдсы трофеями.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "0d3daf163f8e0ac584a2b7b809a04a154cb2f622605161ac9c7d205f6c133493",
+      "runtimeDigest": "0f18239ffa64bf5e67989272f6c7a77e895f9fd5ca1e9043fd90048110738cfe"
+    },
+    {
+      "id": "constructor:b11-au-003",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 2,
+      "score": 9.2,
+      "before": {
+        "id": "b11-au-003",
+        "game": "auction",
+        "prompt": "Сколько бессмысленных должностей в офисе придумаешь за 20 секунд?",
+        "topics": [
+          "work",
+          "roast"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b11-au-003",
+        "game": "auction",
+        "prompt": "Самые бессмысленные должности в офисе, за которые точно не хочется платить зарплату.",
+        "topics": [
+          "work",
+          "roast"
+        ],
+        "intensity": 3,
+        "adult": false,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "84586df0cce5cec2aefa1f53ae7739db060667f8d7c47dd123861023c823aefb",
+      "runtimeDigest": "9bfbd1f11b8cd96f6bf228752835679ff0fa0fafaa2b4ef984cc3e6254f4e95b"
+    },
+    {
+      "id": "constructor:b09-co-024",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 3,
+      "score": 9.4,
+      "before": {
+        "id": "b09-co-024",
+        "game": "court",
+        "prompt": "Подсудимый переслал вымышленное признание своей симпатии вместе с чатом службы доставки.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-co-024",
+        "game": "court",
+        "prompt": "Подсудимый сделал QR-код из пошлого сообщения крашу и случайно раздал его гостям.",
+        "topics": [
+          "adult",
+          "adultChats",
+          "adultCrush"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "37776c6ca040a94822fec7cfd881ca9f3ca52e8a707bb1422d52671109f696c1",
+      "runtimeDigest": "a106d9dd36d9ecfeb79b0795a9c6ce0196ca5b1676017bb1993a7e2b7a1e6a19"
+    },
+    {
+      "id": "constructor:b19-fi-025",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 4,
+      "score": 9.0,
+      "before": {
+        "id": "b19-fi-025",
+        "game": "five",
+        "prompt": "Назови три предмета, к которым ревновал бы герой безумной мелодрамы.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b19-fi-025",
+        "game": "five",
+        "prompt": "Три нелепых запрета ревнивого героя, который считает любой разговор о сексе флиртом.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "3e016e38e3ff77d40dbc150235e994d0fe1677224897cc8d3309d14273cc0dbe",
+      "runtimeDigest": "02a872e44d3296fe2e9948dc553cde053d3f6859f1f258f99260011e76a71a17"
+    },
+    {
+      "id": "constructor:b17-fl-027",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 5,
+      "score": 9.6,
+      "before": {
+        "id": "b17-fl-027",
+        "game": "flag",
+        "prompt": "Партнёр ревнует к знакомому, потому что тот придумал тебе удачный никнейм.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b17-fl-027",
+        "game": "flag",
+        "prompt": "Ревнует к бывшему из-за подаренной им секс-игрушки и требует её выбросить.",
+        "topics": [
+          "adult",
+          "adultJealousy",
+          "adultRedFlags"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "406d2872b6b3379baa5b1383367d0fe2d75785715f1339ff336616e3f19ec11f",
+      "runtimeDigest": "95bc6c49b0fe086aa196aaafed076e3ad9852d62b8247184859534b937b54456"
+    },
+    {
+      "id": "constructor:b02-ph-004",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 10,
+      "score": 9.5,
+      "before": {
+        "id": "b02-ph-004",
+        "game": "phone",
+        "prompt": "Папа объясняет роботу-пылесосу, что носки надо собирать в пару.",
+        "topics": [
+          "parents",
+          "childhood"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b02-ph-004",
+        "game": "phone",
+        "prompt": "Папа застрял в маленьком детском игровом домике.",
+        "topics": [
+          "parents",
+          "childhood"
+        ],
+        "intensity": 2,
+        "adult": false,
+        "quality": {
+          "interest": 4,
+          "originality": 4,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "1d2f51316ca2648cc7af11e1dacc62259734842abecb5b7b4a6831d1cb8fb59e",
+      "runtimeDigest": "7e470d6e755b252c6edf23185ba06321e98ef1fbd9894cf4f40e0f29efbd701c"
+    },
+    {
+      "id": "constructor:b18-ra-020",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 11,
+      "score": 9.4,
+      "before": {
+        "id": "b18-ra-020",
+        "game": "ranking",
+        "prompt": "Оцени романтичность приглашения «Давай сверим календарь и судьбы».",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b18-ra-020",
+        "game": "ranking",
+        "prompt": "Насколько кринжово, если на свидании тебе предлагают секс только при наличии промокода?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "ac51b2867a2e48c5ddff479e17f8d88f1dc4ae246aa599bed6686c446eb8cc7b",
+      "runtimeDigest": "2f77446f68d2b96a3b0b0df3bbd294cb660b7d922ebc2c3e850dde750dd834c3"
+    },
+    {
+      "id": "constructor:b10-sy-018",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 14,
+      "score": 9.5,
+      "before": {
+        "id": "b10-sy-018",
+        "game": "sync",
+        "prompt": "Какой лозунг для шкафа звучит наиболее двусмысленно?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Умещает всё",
+          "Держит нагрузку",
+          "Открывается легко"
+        ]
+      },
+      "after": {
+        "id": "b10-sy-018",
+        "game": "sync",
+        "prompt": "Какую фразу умного вибратора хуже всего услышать в постели?",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "choices": [
+          "Обновление на 40 минут",
+          "Подключаю соседей по Bluetooth",
+          "Пробный период закончился"
+        ]
+      },
+      "priorDigest": "8f45804df3c592923bec8015e8c25ca425e2e1a1b926bf84f6fdb7969bf138ea",
+      "runtimeDigest": "9484eefcae55126a7d56a6559404aca77174518da254183c72ef3c187ee04d6f"
+    },
+    {
+      "id": "constructor:b03-tr-025",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 15,
+      "score": 9.3,
+      "before": {
+        "id": "b03-tr-025",
+        "game": "truth",
+        "prompt": "Как бы называлась твоя книга о самых всратых свиданиях?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b03-tr-025",
+        "game": "truth",
+        "prompt": "Как бы называлась глава о самом всратом постельном конфузе, который герой никому не расскажет?",
+        "topics": [
+          "adult",
+          "uncensored",
+          "doNotTell"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "b234e1483dac442b253f5ea726b9ec3fb6835002e53c96293b207000bffeb258",
+      "runtimeDigest": "7586cee692ca6fd2ab6275a73b8133a8fc34a7dcfdf4880074bc076b07f7167b"
+    },
+    {
+      "id": "constructor:b09-co-035",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 16,
+      "score": 9.5,
+      "before": {
+        "id": "b09-co-035",
+        "game": "court",
+        "prompt": "Подсудимый превратил рекламу скрытых дверей в настолько двусмысленную презентацию, что дизайнер ушёл со сцены.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b09-co-035",
+        "game": "court",
+        "prompt": "Подсудимый включил в магазине рекламу матраса «Ебитесь, соседи не услышат» на полную громкость.",
+        "topics": [
+          "adult",
+          "dirtyHumor",
+          "uncensored"
+        ],
+        "intensity": 5,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "5f0fd9c14e027334fc2a49644a162b234e32199d305b7b7ba21b8016af9301f6",
+      "runtimeDigest": "18d870f40312795ed48c9f01cfbef9b61cf91cdeb12d805563743cda8524304a"
+    },
+    {
+      "id": "constructor:t15-phone-006",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 17,
+      "score": 9.5,
+      "before": {
+        "id": "t15-phone-006",
+        "game": "phone",
+        "prompt": "Бабушка приняла коробку из секс-шопа за набор для вязания и заказала вторую.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "t15-phone-006",
+        "game": "phone",
+        "prompt": "Бабушка вяжет чехол на огромный вибратор.",
+        "topics": [
+          "adult",
+          "bawdy",
+          "dirtyHumor"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "5f08f48541a0237014a6bcc866d076ef6f954a2541550d6ab6fdffd1d9de48cc",
+      "runtimeDigest": "93a17e089406e342fa8f5bed2655be5d2f6318e206a0f2c8a836f70430994f96"
+    },
+    {
+      "id": "constructor:b19-ne-036",
+      "batch": "reround-independent-gate.json",
+      "acceptedIndex": 0,
+      "score": 9.3,
+      "before": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не поглядывал на часы на свидании чаще, чем на собеседника.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "after": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не терял интерес на свидании после того, как человек начал хвастаться количеством любовников.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "priorDigest": "630596297b637637318b39f217bf2b380f7d0120218b68d985edefe626d572fd",
+      "runtimeDigest": "b9b45de90ae270189392621c05fefe8ed79115d548222bd1e251c1cf22585ac7"
+    },
+    {
+      "id": "constructor:b07-wh-050",
+      "batch": "reround-independent-gate.json",
+      "acceptedIndex": 1,
+      "score": 9.5,
+      "before": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "after": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас пришлёт крашу фото новой кровати с подписью «Ищу второго тестировщика»?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "priorDigest": "8cf208093bb0f11dffa08c693cef60f7075d49d90515f9ddadb00d9462739f7b",
+      "runtimeDigest": "70643559401eeb1644cb418acea4a43cfce4c7b7bafe00b5eb2604e38f7a23d0"
+    }
+  ],
+  "deferred": [
+    {
+      "id": "constructor:b18-al-021",
+      "beforeDigest": "2543cd4620c64706ac503844b4629a469a1f07c28ce1389244748a119fc6427b",
+      "reason": "Ordinary nightwear vocabulary is not level-five dirty humor or explicit adult scenario.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b09-ch-026",
+      "beforeDigest": "85c63070548cf83497610425f0e21761e2186cdef71a4c35065ae038c95a4488",
+      "reason": "Tiny package handling visually indistinguishable from ordinary wrapper, secret category absent.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:t15-court-004",
+      "beforeDigest": "6b45587965bc9a47aafa4b3655ebd73090b930aa95b37e852ff7f9f4305766cd",
+      "reason": "Bad date is relatable but rating it five stars with a fake prize is not materially adult-level-four.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b04-da-022",
+      "beforeDigest": "2988899621dc2a61c516b088f0f73c1431537147dabba9cdf1996c9b5bc3c8da",
+      "reason": "Tapochki in backpack is a mild dating gag, not adult-level-four confession.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b11-id-036",
+      "beforeDigest": "b98442f81e75b18f6fa3d24a3b16db47190b6923878f26ad406c1864a18b156a",
+      "reason": "Ordinary night comedian, no dirty humor or level-five content.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b10-id-027",
+      "beforeDigest": "209c64e2d640e10e63de8a228a5a2711d60ba1a635f4304040fb6fbdaadf4dc6",
+      "reason": "Affair partner met via chat is ambiguous standalone identity; “из переписки” not stable yes/no adjudication.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b02-id-008",
+      "beforeDigest": "7b20e67a60d206304fc6ed0c38961b8b50f74981de3ce73050b2f44835094f55",
+      "reason": "Nightclub bartender is ordinary job, not dirty humor or adult level-five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b16-id-038",
+      "beforeDigest": "01147cd6be1a09b75cc563292e74f50cc4ba0cdee49c51909d5756ca8ef9974c",
+      "reason": "Late talk show host does not necessarily involve uncensored adult content.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b10-id-033",
+      "beforeDigest": "bf7199739999300faadf1eca527ecc93b72746629063bf4c2d82a7e90d2f5883",
+      "reason": "Ordinary festive garment seller lacks intimate secret/level-five hook.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b16-id-036",
+      "beforeDigest": "eba652b3f79fe48063ef99edc463b8d54d2dbc8096781de66ce56f3a09d9efd2",
+      "reason": "Single dog owner is not inherently adult-level-four, flirt or bad date.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b11-im-027",
+      "beforeDigest": "c8772731c42e540005905a2060cf8108caf5a7d6a42e263b4546e4193e1f4f43",
+      "reason": "Pair is ordinary garment terminology, not no-brakes adult level-five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b11-im-028",
+      "beforeDigest": "ca9d392d41978b7262d19cecd377c7417712519fb81094c84621b2078554bc4d",
+      "reason": "Pickup artist and Casanova overlap, neither defined by distinct behaviors; adult red flag weak.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b02-im-008",
+      "beforeDigest": "4267bdc85cc04c01bc9372c2194770d89bac6411d4f5444a8ca8c78da7eedb2f",
+      "reason": "Nightgown and sexy dressing gown overlap and neither necessarily secret or dirty humor at level five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b11-im-024",
+      "beforeDigest": "50510349fb10d5f5e186491532038eba6a5d2e3fd24a230d44fe4c06df14437c",
+      "reason": "Divorce is a kind of breakup, asymmetric set and no distinct jealousy context.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b06-li-011",
+      "beforeDigest": "1699b3ca4fd02579e36928744825b1371bc4625590ffd097ca7cf17f1754065e",
+      "reason": "Unspecified double-meaning phrases can be harmless puns; not necessarily adult intimate secrets.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b06-ph-006",
+      "beforeDigest": "5308c91b3aefaf68c57f77f9ce63ad5c6e200f729ed910ef93e47871fa0e4048",
+      "reason": "Two specific characters plus abstract meeting/service plot too complex for single frame; no verified fresh meme assertion.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b12-ra-030",
+      "beforeDigest": "374303577c2990b2da3c4995b29df079fd42a72910f8e59878693a3cc7fcdde9",
+      "reason": "Generic self-centered date declaration not materially adult-level-four.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b16-sp-036",
+      "beforeDigest": "175bd4aaadd7b8d686d08df423489df63c446a032deb89b0d2eb8cdb790b429b",
+      "reason": "Generic improvisation studio roles, label says adult relationships but no actual level-four bad-date clue.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b18-st-030",
+      "beforeDigest": "4d63f0a746de543bf8700487353ca130301e7036974919276b26bdf7280ebc67",
+      "reason": "Grocery list replacing love note can be ordinary romance, no adult level-four explicit setup.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b18-st-035",
+      "beforeDigest": "90476c0f5fe632e23d1c9ae53075567203fdb08d8f67dd822a3d5b5d7c27fb43",
+      "reason": "Late-night menu guessing is generic romantic dinner, not adult-level-five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b16-st-038",
+      "beforeDigest": "cebd646d6bade73bd5b9f6c4997768ce1d155617a01ee9c88ec0b98935da20ca",
+      "reason": "Dress gowns and silly titles at night are not inherently adult uncensored level-five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b10-wr-039",
+      "beforeDigest": "53f98528978e20c3d3d1bd9950ff0dcf1a7ecd740d1dbabf3dff5a044727353a",
+      "reason": "Obscure clothing vocabulary and ordinary feathers accessory, not dirty humor level-five.",
+      "hardFailures": [
+        "age-category"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b03-ch-020",
+      "beforeDigest": "398b04f9b3559eeff6fa1f834abc44ef9a8af869594451e36ead726749973556",
+      "reason": "Tiny hidden garment at checkout not distinct in silent mime, no secret or strong adult specificity.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    },
+    {
+      "id": "constructor:b17-ch-038",
+      "beforeDigest": "0ca57a3ac1d4b102327f362becd84a6b0b16d192f5f67ac044515a8351bdd768",
+      "reason": "Self-admiration visible, pickup artist role and bad-date setting not discernible; adult restriction thin.",
+      "hardFailures": [
+        "mechanic"
+      ],
+      "status": "unresolved P audit judgment, unchanged runtime and prior weight; no approval"
+    }
+  ],
+  "ordinaryRows": [
+    {
+      "id": "ordinary:alias:spicy:7be401d9e8ee55782565",
+      "game": "alias",
+      "mood": "spicy",
+      "adult": true,
+      "beforePayload": {
+        "word": "Презерватив",
+        "forbidden": [
+          "защита",
+          "резина",
+          "упаковка"
+        ]
+      },
+      "afterPayload": {
+        "word": "Эротический массаж",
+        "forbidden": [
+          "руки",
+          "масло",
+          "тело"
+        ]
+      },
+      "priorDigest": "51274165602db3f055d5d41790a91020c469c95f34881bf2c0cc67f2cd412000",
+      "runtimeDigest": "10256799ef95117748e9295304974258ca02a896fcdc7c0516fe913c89c7984b",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 0
+    },
+    {
+      "id": "ordinary:lie:party:e959e22c2a2d7694ee55",
+      "game": "lie",
+      "mood": "party",
+      "adult": false,
+      "beforePayload": "Как я уговорил себя на бессмысленную покупку.",
+      "afterPayload": "Две реальные причины, которыми ты оправдывал ненужную покупку, и одна выдуманная.",
+      "priorDigest": "82725ebcd2d7428a2c1eea6593ae16e570dd818da61472f5d87011b2d10a5445",
+      "runtimeDigest": "c5de15cca08aee1dab7c3748cf524628907a7af0d20ccf3f035030b85bc43fa4",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 7
+    },
+    {
+      "id": "ordinary:lie:party:53f91a81dc460e087e41",
+      "game": "lie",
+      "mood": "party",
+      "adult": false,
+      "beforePayload": "Мой необычный навык, о котором никто не знает.",
+      "afterPayload": "Два своих реальных бесполезных таланта и один придуманный.",
+      "priorDigest": "a1ffc9986bc1b672567aff2f47f569b7b6c9d61463ee7893a34c2f3df212ca3e",
+      "runtimeDigest": "e65af70912037dc0687f4b5e3c8f7d1ecb1e66beaea9c5c7848334c9b118fc3d",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 8
+    },
+    {
+      "id": "ordinary:lie:smart:ddd5a13504464596be4c",
+      "game": "lie",
+      "mood": "smart",
+      "adult": false,
+      "beforePayload": "История о моём самодельном устройстве или ремонте.",
+      "afterPayload": "Две вещи, которые ты реально чинил совсем не по инструкции, и одну выдуманную.",
+      "priorDigest": "342fa3e052e38cf44becfccc17d16e39960dc694d579ffd610cdbf9b91de9c5b",
+      "runtimeDigest": "f261bd35b964eb86bb505af1a67d020a6cfaa4ce7ebc2ee49b6ea0157d8e8d8c",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 9
+    },
+    {
+      "id": "ordinary:ranking:smart:97de8b755082b99821cf",
+      "game": "ranking",
+      "mood": "smart",
+      "adult": false,
+      "beforePayload": "Насколько бесит считать общий счёт в кафе?",
+      "afterPayload": "Насколько бесит друг, который просит вычесть из общего счёта лёд, который он не пил?",
+      "priorDigest": "19aa4aa7dbb4b1a60aa2deb8d38dad18b250369bdbbb561c869c7d170d968cd1",
+      "runtimeDigest": "ecdbcb1e1e1ba7bd26e7c661bcc52c2fe725a290f97041fc1b764489c74c9394",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 12
+    },
+    {
+      "id": "ordinary:charades:smart:5a29d849f74871befa0c",
+      "game": "charades",
+      "mood": "smart",
+      "adult": false,
+      "beforePayload": "Детектив",
+      "afterPayload": "Снимает отпечатки пальцев",
+      "priorDigest": "5eb83d9d84f70dd8307e930f57203f0309e99f4a3d4f59d0fc8e4a61475e6d1e",
+      "runtimeDigest": "847acd89279216c5fb8b9a4267a427b40c4ce366e2cd5186a55c79be90aaeabe",
+      "batch": "initial-independent-gate.json",
+      "acceptedIndex": 18
+    }
+  ],
+  "externalApprovedIDs": [
+    "ordinary:imposter:smart:7d35442920decece376d",
+    "svoyak:53:Гиннесс, вы серьёзно?:2:8c499c4d3c235fae6f99"
+  ],
+  "scope": "ONLY 13 exact independently approved P constructor replacements; no broad P weighting; six local ordinary repairs. Shared Imposter and quiz separately scoped."
+}

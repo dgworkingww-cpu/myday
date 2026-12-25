@@ -1,0 +1,453 @@
+{
+  "base": "V54 frozen actual catalog53 6469 selectors, exact P5 held; P19 immutable",
+  "baseInventorySHA256": "f88879297a2feadb4faf2446c984c70f7c37113a77401196b339dba947714b2a",
+  "candidateSHA256": "69bea0f6253afb3f02e24213f2d766ea21be32830d855e467b52a475f4b45a73",
+  "heldOnlySHA256": "700e4049a21d5f2f8beb2b5f3da94c4f976af7f5a4ebb428747a034352d8d083",
+  "accepted19SHA256": "f058726943eabb408a18f5a43070e847e8392bb07b69d7aa208aed2b73ebbde1",
+  "rows": [
+    {
+      "sampleIndex": 22,
+      "id": "constructor:t15-court-004",
+      "auditedId": "constructor:t15-court-004",
+      "scope": "constructor",
+      "game": "court",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Обвиняемый поставил своему ужасному свиданию пять звёзд и требует премию.",
+      "beforePayload": {
+        "id": "t15-court-004",
+        "game": "court",
+        "prompt": "Обвиняемый поставил своему ужасному свиданию пять звёзд и требует премию.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "6b45587965bc9a47aafa4b3655ebd73090b930aa95b37e852ff7f9f4305766cd",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Обвиняемый пришёл на первое свидание с медалью «Лучший любовник» и отказался снять её до конца ужина.",
+      "afterPayload": {
+        "id": "t15-court-004",
+        "game": "court",
+        "prompt": "Обвиняемый пришёл на первое свидание с медалью «Лучший любовник» и отказался снять её до конца ужина.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "44e20cdd3448f61c97af38437a98b5b8a6472d54178f8e5cc7195166aea48f07",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Specific adult comic red flag: public self-awarded boast in fictional court, defensible as joke or misplaced confidence, no third-party sexual rating.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Bad date is relatable but rating it five stars with a fake prize is not materially adult-level-four.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.4634146341463415,
+          "constructor:b02-co-005",
+          "Подсудимый назначил свидание с партнёром и любовником в одном кафе."
+        ],
+        [
+          0.44692737430167595,
+          "constructor:b12-co-026",
+          "Подсудимый выдал дневник своих ночёвок с любовниками за журнал показаний счётчика."
+        ],
+        [
+          0.4418604651162791,
+          "constructor:b09-co-021",
+          "Подсудимый пришёл на свидание с цветами, а на них оставил ценник «для коллег»."
+        ],
+        [
+          0.4198895027624309,
+          "constructor:b12-co-008",
+          "Подсудимый принёс друзьям огромный пакет сладостей, в котором оказалась одна конфета."
+        ],
+        [
+          0.41916167664670656,
+          "constructor:b12-co-002",
+          "Подсудимый прикрепил к пустому стулу табличку «лучший сотрудник месяца»."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "previousHeldProposal": "Обвиняемый на свидании оценил сексуальность официантов по пятибалльной шкале.",
+      "previousHeldProposalDigest": "bff83c4edc39b1e567f9f601239ab919b99c3d6aaa45eed4d62ee7de66c432a3",
+      "previousIndependentGateReason": "Неясно, оценивал ли подсудимый официантов вслух при партнёре или просто мысленно. Судебная защита за сексуализированную оценку реальных обслуживающих людей — слабая комедийная рамка, особенно если участники легко сводят её к обсуждению конкретных людей. Уже есть b12-co-025 официант на свидании. Нужен один ясный абсурдный поступок без сексуальной объективации случайных третьих лиц."
+    },
+    {
+      "sampleIndex": 32,
+      "id": "constructor:b04-da-022",
+      "auditedId": "constructor:b04-da-022",
+      "scope": "constructor",
+      "game": "dare",
+      "mood": null,
+      "topics": [
+        "adult",
+        "badDate",
+        "awkwardConfession"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака.",
+      "beforePayload": {
+        "id": "b04-da-022",
+        "game": "dare",
+        "prompt": "Сыграй человека, который на свидании делает вид, будто это не его тапочки торчат из рюкзака.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "2988899621dc2a61c516b088f0f73c1431537147dabba9cdf1996c9b5bc3c8da",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Сыграй человека, который на свидании признаётся: соседи прозвали его чайником из-за стонов за стенкой.",
+      "afterPayload": {
+        "id": "b04-da-022",
+        "game": "dare",
+        "prompt": "Сыграй человека, который на свидании признаётся: соседи прозвали его чайником из-за стонов за стенкой.",
+        "topics": [
+          "adult",
+          "badDate",
+          "awkwardConfession"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 4,
+          "originality": 5,
+          "emotionalReaction": 5,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "7d877621016f9dd93a095fe03b69059a0bce72c47e068a7157a04c59fd8fc56d",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Distinct fictional embarrassing adult confession with comic nickname; solo acting a conversation, no actual personal disclosure or imitation of sexual activity.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Tapochki in backpack is a mild dating gag, not adult-level-four confession.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5681818181818182,
+          "constructor:b03-da-004",
+          "Сыграй человека, который спорит с голосовым помощником из-за точки в сообщении."
+        ],
+        [
+          0.5625,
+          "constructor:b15-da-036",
+          "Разыграй монолог героя, который на свидании перепутал флирт с собеседованием на должность мужа."
+        ],
+        [
+          0.5568181818181818,
+          "constructor:b18-da-029",
+          "Сыграй человека, который утром знакомится с родителями партнёра в чужом халате."
+        ],
+        [
+          0.5543478260869565,
+          "constructor:b09-da-024",
+          "Сыграй человека, который пытается соблазнительно заигрывать с автоматом выдачи талонов."
+        ],
+        [
+          0.5263157894736842,
+          "ordinary:dare:party:8b88fa27076369b6c228",
+          "Сыграй человека, который красиво пришёл, но забыл зачем."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "previousHeldProposal": "Сыграй человека, который на свидании признался, что учил подкат по инструкции к вибратору.",
+      "previousHeldProposalDigest": "089d65f1834a62f8949feec01642712497bf4d5a870b1210b777c9a56c870e2c",
+      "previousIndependentGateReason": "В игре уже много «подкат по инструкции»: b03-da-013 (сборка шкафа), b07-da-034 (робот-пылесос), b03-da-016 (инструкция интимного магазина). Замена бытового предмета на вибратор делает взрослость явной, но не меняет основную актёрскую шутку; точное признание «учил подкат по инструкции» неестественно. Не добавлять ещё одну вариацию одного сценария."
+    },
+    {
+      "sampleIndex": 75,
+      "id": "constructor:b19-ne-036",
+      "auditedId": "constructor:b19-ne-036",
+      "scope": "constructor",
+      "game": "never",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultRedFlags",
+        "badDate"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Я никогда не поглядывал на часы на свидании чаще, чем на собеседника.",
+      "beforePayload": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не поглядывал на часы на свидании чаще, чем на собеседника.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "beforePromptDigest": "630596297b637637318b39f217bf2b380f7d0120218b68d985edefe626d572fd",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Я никогда не терял интерес на свидании после того, как человек начал хвастаться количеством любовников.",
+      "afterPayload": {
+        "id": "b19-ne-036",
+        "game": "never",
+        "prompt": "Я никогда не терял интерес на свидании после того, как человек начал хвастаться количеством любовников.",
+        "topics": [
+          "adult",
+          "adultRedFlags",
+          "badDate"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        },
+        "editorial": {
+          "emotional": 4,
+          "category": 5,
+          "originality": 5,
+          "relevance": 5,
+          "natural": 5,
+          "clarity": 4,
+          "replay": 5
+        },
+        "editorialScore": 9.3
+      },
+      "afterPromptDigest": "b9b45de90ae270189392621c05fefe8ed79115d548222bd1e251c1cf22585ac7",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Relatable adult dating red flag and voluntary binary self-report, no naming, no request for count or sensitive story; no serious abuse scenario.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Clock-watching at date is ordinary disinterest, not adult-level-four red flag.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5325443786982249,
+          "constructor:b19-ne-004",
+          "Я никогда не удалял шутку после того, как её поняли слишком буквально."
+        ],
+        [
+          0.5222222222222223,
+          "constructor:b15-ne-016",
+          "Я никогда не менял мнение только после того, как сам услышал свой аргумент вслух."
+        ],
+        [
+          0.5168539325842697,
+          "constructor:b15-ne-034",
+          "Я никогда не терял интерес к крашу после «не ломайся» в ответ на отказ от секса."
+        ],
+        [
+          0.5113636363636364,
+          "constructor:b19-ne-022",
+          "Я никогда не выбирал подарок на свидание и не понимал, что он похож на откуп."
+        ],
+        [
+          0.4972375690607735,
+          "constructor:b15-ne-012",
+          "Я никогда не извинялся перед предметом мебели после того, как сам в него врезался."
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "previousHeldProposal": "Я никогда не уходил со свидания, когда человек хвастался, что тайно снимал бывших в постели.",
+      "previousHeldProposalDigest": "0ef3179fee01c5c88743e19a56a7515ea381927a067ffc2704a039d049a1cd72",
+      "previousIndependentGateReason": "Тайная съёмка бывших в постели — серьёзное нарушение сексуальной приватности. Формулировка Never предполагает, что многие должны лично встретиться с таким человеком на свидании и остановиться; случай крайне специфичен, вероятен однородный ответ или раскрытие неприятного опыта. Не пригодно как лёгкая развлекательная карточка, даже при корректном осуждении. Не смешная провокация."
+    },
+    {
+      "sampleIndex": 130,
+      "id": "constructor:b07-wh-050",
+      "auditedId": "constructor:b07-wh-050",
+      "scope": "constructor",
+      "game": "who",
+      "mood": null,
+      "topics": [
+        "adult",
+        "adultFlirt",
+        "adultCrush",
+        "whoAmong"
+      ],
+      "adult": true,
+      "availability": "active",
+      "beforePrompt": "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?",
+      "beforePayload": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас на свидании случайно назовёт человека своим любимым прозвищем для кота?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "beforePromptDigest": "8cf208093bb0f11dffa08c693cef60f7075d49d90515f9ddadb00d9462739f7b",
+      "beforeMedia": null,
+      "beforeSource": null,
+      "beforeLicense": null,
+      "afterPrompt": "Кто из нас пришлёт крашу фото новой кровати с подписью «Ищу второго тестировщика»?",
+      "afterPayload": {
+        "id": "b07-wh-050",
+        "game": "who",
+        "prompt": "Кто из нас пришлёт крашу фото новой кровати с подписью «Ищу второго тестировщика»?",
+        "topics": [
+          "adult",
+          "adultFlirt",
+          "adultCrush",
+          "whoAmong"
+        ],
+        "intensity": 4,
+        "adult": true,
+        "quality": {
+          "interest": 5,
+          "originality": 5,
+          "emotionalReaction": 4,
+          "relevance": 5,
+          "naturalness": 5
+        }
+      },
+      "afterPromptDigest": "70643559401eeb1644cb418acea4a43cfce4c7b7bafe00b5eb2604e38f7a23d0",
+      "afterMedia": null,
+      "afterSource": null,
+      "afterLicense": null,
+      "authorReason": "Distinct hypothetical cheeky adult flirt, concrete visual double entendre, no actual sending or disclosure; not CV/work experience joke.",
+      "previousHardStops": [
+        "age-category"
+      ],
+      "priorIndependentReason": "Pet nickname mistake on date is mild embarrassment, not adult-level-four.",
+      "sourceEvidence": {
+        "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+      },
+      "status": "author reround only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.5095541401273885,
+          "constructor:b04-wh-003",
+          "Кто из нас принесёт на работу зарядку для абсолютно всех, кроме своего телефона?"
+        ],
+        [
+          0.5,
+          "constructor:b07-wh-016",
+          "Кто из нас станет в шутку ревновать к новой компании из компьютерной игры?"
+        ],
+        [
+          0.4936708860759494,
+          "constructor:b05-wh-002",
+          "Кто из нас может заблудиться на прямой дороге и успеть подружиться с охранником?"
+        ],
+        [
+          0.48717948717948717,
+          "constructor:b15-wh-038",
+          "Кто из нас выиграет конкурс переименования чулок в предмет высокого искусства?"
+        ],
+        [
+          0.48148148148148145,
+          "constructor:b04-wh-006",
+          "Кто из нас придумает бюджет на отпуск, а реально потратит всё на дорогу до аэропорта?"
+        ]
+      ],
+      "futureVersion": "new local constructor exact stable ID, category/adult/intensity preserved",
+      "previousHeldProposal": "Кто из нас отправит крашу приглашение на секс, оформленное как резюме?",
+      "previousHeldProposalDigest": "5825e68d31dba264a32fff56fede8764270dfb545a3718ea82e86fd0af86aa8d",
+      "previousIndependentGateReason": "constructor:b17-wh-037 уже «Кто из нас составит резюме для Tinder и укажет опыт работы языком?» — та же взрослая шутка об интимном флирте в формате резюме, тот же направленный на участника выбор. Смена Tinder на краша и формулировка приглашения не дают принципиально других ответов/обсуждения. Не ради количества."
+    }
+  ],
+  "held": [
+    {
+      "sampleIndex": 108,
+      "id": "svoyak:53:Геймерский 2026: brainrot и награды:3:7a8f4d1501d99c371e5a",
+      "beforePromptDigest": "01c7020009ea077deb4e60221117d538f2a075d6c9c6afbf498d4a002532afee",
+      "reason": "No established 2026 connection from the existing primary 2024 preview; exact answer may be valid but does not fit dated theme. Hold unchanged, no invented linkage or category change.",
+      "previousIndependentReason": "PlayStation Blog 12.06.2024, строка131, действительно описывает перевёрнутое каноэ, из которого появляются Kratos и Atreus, а официальный God of War стр379 подтверждает отец/сын. Варианты хорошо различимы и новый clue без названия франшизы подходит tier3. Однако текущая тема «Геймерский 2026: brainrot и награды» явно про 2026, остальные вопросы о событиях/наградах 2026; факт о демо 2024 без доказанной связи с 2026 в этой категории является датированным несоответствием. Сам вопрос год не заявляет, но размещение под текущим названием вводит в заблуждение. Hold до отдельного широкого игрового/ностальгического набора или подтверждённого 2026 контекста; не меняй тихо тему."
+    }
+  ]
+}

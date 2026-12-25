@@ -1,3 +1,4 @@
+import {reviewOrdinaryV55P} from "../src/games/editorial-ordinary-v55-p.ts";
 import {reviewOrdinaryV53N} from "../src/games/editorial-ordinary-v53-n.ts";
 import {reviewOrdinaryV50L} from "../src/games/editorial-ordinary-v50-l.ts";
 import {reviewOrdinaryV47K} from "../src/games/editorial-ordinary-v47-k.ts";
@@ -25,7 +26,7 @@ test('all adult decks use new explicitly selected cards with previous capacity; 
  assert.equal(Object.values(spicy14).reduce((a,b)=>a+b.length,0),195);
  for(const [k,fn] of Object.entries(groups)){
    assert.equal(fn('spicy').length,spicy14[k].length,k);
-   const reviewed=reviewOrdinaryV53N(k,"spicy",reviewOrdinaryV50L(k,"spicy",reviewOrdinaryV47K(k,"spicy",reviewOrdinaryV46J(k,"spicy",reviewOrdinaryV45(k,"spicy",reviewOrdinaryV44(k,"spicy",reviewV54Local(k,"spicy",reviewLatestStock(k,"spicy",reviewRemainingStock(k,refineOrdinaryV25(k,"spicy",spicy14[k]))))))))));assert.deepEqual(fn('spicy'),reviewed,k);
+   const reviewed=reviewOrdinaryV55P(k,"spicy",reviewOrdinaryV53N(k,"spicy",reviewOrdinaryV50L(k,"spicy",reviewOrdinaryV47K(k,"spicy",reviewOrdinaryV46J(k,"spicy",reviewOrdinaryV45(k,"spicy",reviewOrdinaryV44(k,"spicy",reviewV54Local(k,"spicy",reviewLatestStock(k,"spicy",reviewRemainingStock(k,refineOrdinaryV25(k,"spicy",spicy14[k])))))))))));assert.deepEqual(fn('spicy'),reviewed,k);
    const mix=new Set(fn('mix').map(JSON.stringify));
    for(const c of reviewed)assert.ok(!mix.has(JSON.stringify(c)),k);
  }

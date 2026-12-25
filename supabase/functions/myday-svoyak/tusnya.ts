@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality54";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality55";
 export const TUSNYA_NEWS = {
- version: "Живые вопросы · 54",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/421c8dd0b2122a13f26e6bc498c79f48046e3ec5/frontend-next/public/tusnya/news/quality-v54.jpg",
- caption: "🔥 ТУСНЯ 54 — НОВЫЕ ПОВОДЫ ПОРЖАТЬ\n\n• 26 новых карточек и 25 переработанных заданий, прошедших независимую редактуру.\n• Пополнены 20 небольших тематических подборок. В «Самозванце», «Две правды, одна ложь» и «Испорченном телефоне» исправлены три особенно скудные темы.\n• Сохранили строгие фильтры, добровольный 18+ и весь новый механизм синхронизации мультимедиа.\n\nВыбирай тему под свою компанию!"
+ version: "Живее и удобнее · 55",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/fd3f6386c81c8a5911798ddb3e6f447cc2c306a6/frontend-next/public/tusnya/news/quality-v55.jpg",
+ caption: "🔥 ТУСНЯ 55 — ЖИВЕЕ И УДОБНЕЕ\n\n• Переработана 41 карточка в разных играх: меньше странных формулировок и больше конкретных ситуаций.\n• Удалён ещё один повторяющийся сценарий. Строгие темы и добровольный 18+ сохранены.\n• При удалении игры из избранного управление остаётся на следующей карточке. Очистка поиска больше не должна неожиданно возвращать фокус в поле после касания.\n• Синхронизация мультимедиа и старые онлайн-комнаты без изменений.\n\nЗаходи, выбирай и играй!"
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();
