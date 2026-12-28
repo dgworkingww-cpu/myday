@@ -1,0 +1,2 @@
+var e=[{id:`b09-al-023`,before:{id:`b09-al-023`,game:`alias`,prompt:`Корсет`,topics:[`adult`,`bawdy`,`dirtyHumor`],intensity:5,adult:!0,quality:{interest:5,originality:5,emotionalReaction:4,relevance:5,naturalness:5},forbidden:[`бельё`,`талия`,`шнуровка`]},after:{id:`b09-al-023`,game:`alias`,prompt:`Трусы с хоботом`,topics:[`adult`,`bawdy`,`dirtyHumor`],intensity:5,adult:!0,quality:{interest:5,originality:5,emotionalReaction:4,relevance:5,naturalness:5},forbidden:[`бельё`,`слон`,`нос`]}}];export{e as default};
+//# sourceMappingURL=constructor-121-alias-NnUtRuWM.js.map

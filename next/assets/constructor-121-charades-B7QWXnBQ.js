@@ -1,0 +1,2 @@
+var e=[{id:`b05-ch-007`,before:{id:`b05-ch-007`,game:`charades`,prompt:`Надиктовывает, жуя бутерброд`,topics:[`chats`,`cringe`],intensity:2,adult:!1,quality:{interest:5,originality:5,emotionalReaction:4,relevance:5,naturalness:5}},after:{id:`b05-ch-007`,game:`charades`,prompt:`Печатать в варежках`,topics:[`chats`,`cringe`],intensity:2,adult:!1,quality:{interest:5,originality:5,emotionalReaction:4,relevance:5,naturalness:5}}}];export{e as default};
+//# sourceMappingURL=constructor-121-charades-B7QWXnBQ.js.map

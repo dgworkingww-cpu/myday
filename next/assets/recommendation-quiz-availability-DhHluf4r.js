@@ -1,0 +1,2 @@
+import{i as e,l as t}from"./local-media-preference-PCJ85lBh.js";function n(n){let r=e(n===`spicy`?`adult`:n,[],`party-inline-v55`).themes;return{ready:r>=6&&t(n===`spicy`?`adult`:n,[]).length>=6,detail:r+` тем доступны`}}export{n as quizRecommendationAvailability};
+//# sourceMappingURL=recommendation-quiz-availability-DhHluf4r.js.map
