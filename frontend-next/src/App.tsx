@@ -1,3 +1,4 @@
+import DayCapacity from "./DayCapacity";
 import Segmented from "./Segmented";
 import HomeWeek from "./HomeWeek";
 import SettingsBrowser from "./SettingsBrowser";
@@ -6,7 +7,7 @@ import PrismWeek from "./PrismWeek";
 import PrismNav, { type NavTab } from "./PrismNav";
 import { PrismBackdrop, PrismFocusPanel, prismEaseOut, prismSheetMotion, type PrismTimerState } from "./PrismTools";
 import PrismPlanner from "./PrismPlanner";
-import { prismClock, prismFreeSlots, prismPlanDuration, prismPlannerHours, prismSlotOverlaps, readPrismSlot, timeFromMinute } from "./domain/prismSchedule";
+import { dayPriorities, summarizePrismWindow, prismClock, prismFreeSlots, prismPlanDuration, prismPlannerHours, prismSlotOverlaps, readPrismSlot, timeFromMinute } from "./domain/prismSchedule";
 import { getPrismPrefs, prismColors, prismScheme, type PrismPrefs, type PrismScheme } from "./domain/prism";
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion, useIsPresent } from "motion/react";
@@ -133,7 +134,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
       <div className="task-copy">
         <div className="task-title">{task.title}</div>{task.desc && <div className="task-description">{task.desc}</div>}
         <div className="task-meta">
-          <span className={late ? "late" : ""}>{task.due?`Срок: ${dueLabel(task.due)}`:"Без срока"}</span>
+          <span className={late ? "late" : ""}>{task.due?`${late?"Просрочено · ":"Срок: "}${dueLabel(task.due)}`:"Без срока"}</span>
           <span className="meta-dot" />
           <span>{task.space === "study" ? "Учёба" : task.space === "work" ? "Работа" : task.cat || "Личное"}</span>
           {task.prio === 2 && <span className="priority">Важно</span>}{Number(task.mins || 0) > 0 && <span>{Number(task.mins)} мин</span>}{subtasks.length > 0 && <span>Подзадачи {completedSubtasks}/{subtasks.length}</span>}
@@ -468,6 +469,9 @@ function App() {
       start: event.time,
       end: event.endTime,
     })),
+    ...profile.events.filter(event=>event.date===dateKey(plusDays(date,-1))&&isOvernight({id:event.id,kind:"event",title:event.title,label:"Событие",start:event.time,end:event.endTime})).map((event):DayEntry=>({
+      id:`event-carry-${event.id}`,source:{kind:"event",id:event.id,date:event.date},kind:"event",title:event.title,label:event.type||"Событие",detail:event.note,start:event.time,end:event.endTime,carriedOver:true,
+    })),
     ...openTasks.flatMap((task):DayEntry[]=>{
       const slot=readPrismSlot(task.prismSlot);
       if(!slot||task.id===ignoreTask||slot.date!==key)return [];
@@ -497,6 +501,14 @@ function App() {
   const totalToday = todayTasks.length + completedToday;
   const upcomingTasks = openTasks.filter((task) => isToday && profile.settings.homeUpcoming !== false && task.due && task.due > day)
     .sort((a, b) => String(a.due).localeCompare(String(b.due))).slice(0, 3);
+  const priorities=isToday&&activeTab==="today"?dayPriorities(tasks,profile.hw,day,profile.settings.homeOverdue!==false):[];
+  const priorityTaskIds=new Set(priorities.filter(p=>p.kind==="task").map(p=>p.id));
+  const priorityHomeworkIds=new Set(priorities.filter(p=>p.kind==="homework").map(p=>p.id));
+  const dueUnscheduled=(activeTab==="today"&&homeDay>=day?openTasks.filter(task=>!!task.due&&task.due<=homeDay&&(task.due===homeDay||(isToday&&profile.settings.homeOverdue!==false))&&readPrismSlot(task.prismSlot)?.date!==homeDay):[]).filter((task,i,all)=>all.findIndex(other=>other.id===task.id)===i);
+  const dueHomeworkUnscheduled=activeTab==="today"&&homeDay>=day?new Set(profile.hw.flatMap((item,index)=>Number(item.status)!==2&&typeof item.due==="string"&&!!item.due&&(item.due===homeDay||(isToday&&profile.settings.homeOverdue!==false&&item.due<homeDay))?[String(item.id||index)]:[])).size:0;
+  const demandEstimate=dueUnscheduled.reduce((total,t)=>total+(Number.isFinite(Number(t.mins))&&Number(t.mins)>0?Math.ceil(Number(t.mins)):0),0);
+  const demandUnknown=dueUnscheduled.filter(t=>!(Number.isFinite(Number(t.mins))&&Number(t.mins)>0)).length+dueHomeworkUnscheduled;
+  const capacity=activeTab==="today"&&homeDay>=day?summarizePrismWindow(entriesFor(homeDate,homeDay,true),isToday?Math.max(prismPlannerHours.start,today.getHours()*60+today.getMinutes()+(today.getSeconds()?1:0)):prismPlannerHours.start):null;
   const planCandidates = useMemo(()=>profile.tasks.filter(t=>t.status!==2)
     .sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999") || Number(b.prio||0)-Number(a.prio||0)),[profile.tasks]);
   const plannedTask=planner?planCandidates.find(t=>t.id===planner.taskId):undefined;
@@ -519,9 +531,9 @@ function App() {
     :planner?.date===day&&(today.getHours()*60+today.getMinutes())>=prismPlannerHours.end?
       "На сегодня поиск закончен: окна подбираются до 22:00."
       :`Нет свободных ${duration} мин подряд с 08:00 до 22:00.`;
-  const beginPlanner=(date:string)=>{
+  const beginPlanner=(date:string,taskId?:string)=>{
     const startDate=date<day?day:date;
-    const task=planCandidates.find(t=>getPlanOptions(startDate,t).length>0)
+    const task=planCandidates.find(t=>t.id===taskId)||planCandidates.find(t=>getPlanOptions(startDate,t).length>0)
       ||planCandidates.find(t=>!t.due||t.due>=startDate||t.due<day)||planCandidates[0];
     setPlannerFeedback("");setPlanner({date:startDate,taskId:task?.id||""});
   };
@@ -974,6 +986,7 @@ function App() {
       const window=[entry.carriedOver?"00:00":entry.start,entry.end].filter(Boolean).join("–");
       if(entry.kind==="study")return [{key:entry.id,title:entry.title,start:entry.start,caption:["Пара",window].filter(Boolean).join(" · "),Icon:GraduationCap,kind:"study",timed:entry}];
       if(entry.kind==="work")return [{key:entry.id,title:entry.title,start:entry.carriedOver?"00:00":entry.start,caption:[entry.carriedOver?"Смена с прошлого дня":"Работа",window].filter(Boolean).join(" · "),Icon:BriefcaseBusiness,kind:"work",timed:entry,allDay:prismClock(entry.start)===null}];
+      if(source?.kind==="event"&&entry.carriedOver)return [{key:entry.id,title:entry.title,start:"00:00",caption:[`${entry.label} · с вечера`,window].filter(Boolean).join(" · "),Icon:CalendarDays,kind:"event",timed:entry}];
       if(source?.kind==="task"){
         const task=openTasks.find(t=>t.id===source.id);
         const sameDayDue=task?.due===selectedDate ? (selectedDate===day?"Срок сегодня":"Срок в этот день") : "";
@@ -1003,6 +1016,7 @@ function App() {
           ? (weekDays.length && weekStart(weekDays[0].date)!==weekStart(weekDays[6].date)
               ? (currentWeekType(profile,weekDays[0].date)==="odd"?"Нижняя → верхняя":"Верхняя → нижняя")
               : (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя") : String(homeDate.getFullYear())}/>
+      {capacity&&<DayCapacity value={capacity} isToday={isToday} estimatedTasks={demandEstimate} unknownTasks={demandUnknown} onPlan={()=>beginPlanner(capacity.start===capacity.end&&isToday?tomorrow:homeDay)}/>}
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
           <h2 id="today-timeline">Расписание</h2>
@@ -1016,13 +1030,13 @@ function App() {
             const Icon = timelineIcons[kind];
             return <li className="timeline-item" key={id} id={status?"active-block":undefined} tabIndex={status?-1:undefined} data-kind={kind} data-status={status} aria-current={status === "current" ? "time" : undefined}>
               <div className="timeline-clock">
-                {start ? <time>{start}</time> : <span>Весь день</span>}
+                {start ? <time>{carriedOver?"00:00":start}</time> : <span>Весь день</span>}
                 {end && <time className="timeline-end">{end}</time>}
               </div>
               <div className="timeline-card">
                 <span className="timeline-icon"><Icon size={17} aria-hidden="true" /></span>
                 <div className="timeline-copy">
-                  <div className="timeline-caption"><span>{carriedOver ? "Работа · с вечера" : label}</span>
+                  <div className="timeline-caption"><span>{carriedOver ? `${label} · с вечера` : label}</span>
                     {status && <span className="timeline-status">{status === "current" ? "Сейчас" : "Далее"}</span>}
                   </div>
                   <strong>{title}</strong>
@@ -1035,14 +1049,17 @@ function App() {
       </section>
       <section className="section-block" aria-labelledby="today-tasks">
         <div className="section-heading"><h2 id="today-tasks">{isToday?"Задачи на сегодня":"Задачи на день"}</h2><button className="text-action" onClick={() => {resetFilters();setFilter("all");setActiveTab("tasks");}}>Все задачи <ChevronRight size={15} aria-hidden="true" /></button></div>
-        {overdueTasks.length > 0 && <div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks)}</div>}
-        {todayTasks.length > 0 && renderTaskList(todayTasks)}
-        {!overdueTasks.length && !todayTasks.length && <div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true" /><strong>{completedToday?"Все задачи выполнены":isToday?"Срочных задач нет":"Задач на эту дату нет"}</strong></div>}
-        {upcomingTasks.length > 0 && <div className="section-block upcoming-tasks"><h3>Дальше</h3>{renderTaskList(upcomingTasks)}</div>}
+        {priorities.length>0&&<div className="section-block myday-priorities"><div className="myday-priority-heading"><h3 id="myday-priority-title" tabIndex={-1}>Главное сегодня</h3><span>{priorities.length} из 3 · рекомендации</span></div>
+          <div className="task-list myday-priority-list">{priorities.map(p=>p.kind==="task"?(()=>{const task=tasks[p.index];return task&&<div key={`task:${p.id}`} className="myday-priority-row" data-priority-id={`task:${p.id}`}><TaskCard task={task} onToggle={()=>toggleTask(task.id)} onEdit={()=>openTaskEditor(task)}/>{!readPrismSlot(task.prismSlot)&&<button type="button" className="text-action myday-priority-plan" onClick={()=>beginPlanner(homeDay,task.id)} aria-label={`Запланировать: ${task.title}`}>В план <ChevronRight size={14} aria-hidden="true"/></button>}</div>;})(): (()=>{const item=profile.hw[p.index];return item&&<article key={`hw:${p.id}`} className="task-card myday-priority-homework" data-priority-id={`homework:${p.id}`}><button type="button" className="task-check" onClick={()=>toggleHomework(p.id)} aria-label={`Отметить выполненным: ${String(item.title||"Домашнее задание")}`}><Circle size={19}/></button><div className="task-copy"><strong className="task-title">{String(item.title||"Домашнее задание")}</strong><div className="task-meta"><span className={p.rank===0?"late":""}>{p.rank===0?"Просрочено · ":"Срок: "}{dueLabel(p.due)}</span><span>{String(profile.subjects.find(x=>x.id===item.subj)?.name||"Учёба")}</span></div></div><button type="button" className="quiet-icon" aria-label="Изменить домашнее задание" onClick={()=>openHomeworkEditor(item,p.index)}><Pencil size={15}/></button></article>;})())}</div>
+        </div>}
+        {overdueTasks.some(t=>!priorityTaskIds.has(t.id))&&<div className="section-block"><h3 className="overdue-heading">Просрочено</h3>{renderTaskList(overdueTasks.filter(t=>!priorityTaskIds.has(t.id)))}</div>}
+        {todayTasks.some(t=>!priorityTaskIds.has(t.id))&&renderTaskList(todayTasks.filter(t=>!priorityTaskIds.has(t.id)))}
+        {!overdueTasks.length&&!todayTasks.length&&!priorities.length&&<div className="quiet-empty"><CheckCircle2 size={20} aria-hidden="true"/><strong>{completedToday?"Все задачи выполнены":isToday?"Срочных задач нет":"Задач на эту дату нет"}</strong></div>}
+        {upcomingTasks.some(t=>!priorityTaskIds.has(t.id))&&<div className="section-block upcoming-tasks"><h3>Дальше</h3>{renderTaskList(upcomingTasks.filter(t=>!priorityTaskIds.has(t.id)))}</div>}
       </section>
-      {homeHomework.length>0 && <section className="section-block">
+      {homeHomework.some(h=>!priorityHomeworkIds.has(h.id))&&<section className="section-block">
         <div className="section-heading"><h2>Домашние задания</h2><span>{homeHomework.filter(h=>Number(h.item.status)===2).length} из {homeHomework.length}</span></div>
-        <div className="task-list">{homeHomework.map(({item,id})=>{
+        <div className="task-list">{homeHomework.filter(h=>!priorityHomeworkIds.has(h.id)).map(({item,id})=>{
           const done=Number(item.status)===2;
           return <div key={id} className="task-card"><button className={done?"task-check checked":"task-check"} onClick={()=>toggleHomework(id)} aria-pressed={done} aria-label={"Домашнее задание · "+String(item.title)}>{done?<Check/>:<Circle/>}</button>
             <div className="task-copy"><strong className="task-title">{String(item.title||"Задание")}</strong><div className="task-meta">{String(profile.subjects.find(x=>x.id===item.subj)?.name||"Учёба")}</div></div></div>;
@@ -1330,9 +1347,10 @@ function App() {
                   initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:0}}
                   transition={{duration:reduceMotion?0:.85,ease:"easeOut"}}/>
               </svg>
-              <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
+              <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:timeline.length?"В плане · "+timeline.length:priorities.length?"Есть важные дела":"Свободный день"}</span>
             </div>}
-            {!settingsOpen && activeTab==="today" && !nextBlock && !totalToday && !timeline.length && <div className="myday-empty-hero"><strong>Запиши первое дело.</strong><button type="button" className="myday-hero-cta" onClick={openTaskComposer}><Plus size={17} aria-hidden="true"/> Добавить задачу</button></div>}
+            {!settingsOpen && activeTab==="today" && !nextBlock && !totalToday && !timeline.length && !priorities.length && <div className="myday-empty-hero"><strong>Запиши первое дело.</strong><button type="button" className="myday-hero-cta" onClick={openTaskComposer}><Plus size={17} aria-hidden="true"/> Добавить задачу</button></div>}
+            {!settingsOpen&&activeTab==="today"&&priorities.length>0&&<button type="button" className="myday-priority-jump" aria-controls="myday-priority-title" onClick={()=>{const target=document.getElementById("myday-priority-title");target?.focus({preventScroll:true});target?.scrollIntoView({block:"center",behavior:reduceMotion?"instant":"smooth"});}}>Главные задачи · {priorities.length}<ChevronRight size={16} aria-hidden="true"/></button>}
             {!settingsOpen && nextBlock && <button className="prism-next" data-motion={reduceMotion?"off":"auto"} type="button" aria-controls="active-block" onClick={()=>{
               const row=document.getElementById("active-block");
               row?.focus({preventScroll:true});

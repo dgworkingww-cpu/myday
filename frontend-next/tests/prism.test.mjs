@@ -102,3 +102,49 @@ test("planner respects carried-over shifts, contained overlaps and exact edges",
   assert.ok(options.every(o=>!prismSlotOverlaps(entries,o.start,o.end)));
   assert.equal(prismFreeSlots(entries,11*60+5,30)[0].start,665);
 });
+
+test("day load unions overlapping/adjacent intervals and explains un-timed estimates",async()=>{
+  const {summarizePrismWindow}=await import("../src/domain/prismSchedule.ts");
+  const result=summarizePrismWindow([{start:"09:00",end:"11:00"},{start:"10:00",end:"12:00"},{start:"12:00",end:"12:30"},{start:"09:00",end:"11:00"},{start:"15:00"},{title:"Без времени"}],480,1320);
+  assert.equal(result.busy,240);assert.equal(result.free,600);
+  assert.equal(result.estimated,1);assert.equal(result.untimed,1);
+  assert.deepEqual(result.busyRanges,[{start:540,end:750},{start:900,end:930}]);
+  assert.deepEqual(result.gaps,[{start:480,end:540},{start:750,end:900},{start:930,end:1320}]);
+  assert.equal(result.busy+result.free,result.end-result.start);
+});
+test("remaining window respects night shifts, passed time and exact boundaries",async()=>{
+  const {summarizePrismWindow}=await import("../src/domain/prismSchedule.ts");
+  const entries=[{start:"23:00",end:"09:00",carriedOver:true},{start:"21:30",end:"02:00"}];
+  const full=summarizePrismWindow(entries,480,1320);
+  assert.equal(full.busy,90);assert.equal(full.free,750);
+  assert.deepEqual(full.gaps,[{start:540,end:1290}]);
+  const after=summarizePrismWindow(entries,1319,1320);assert.equal(after.busy,1);assert.equal(after.free,0);
+  assert.equal(summarizePrismWindow(entries,1380,1320).free,0);
+  assert.equal(summarizePrismWindow(entries,540,1320).busy,30);
+  assert.equal(summarizePrismWindow([{start:"10:00",end:"nope"}],480,1320).estimated,1);
+});
+test("priority recommendations are deterministic, capped and do not duplicate IDs or invent deadlines",async()=>{
+  const {dayPriorities}=await import("../src/domain/prismSchedule.ts");
+  const date="2026-12-31";
+  const tasks=[{id:"overdue",title:"A",due:"2026-12-30",prio:1},{id:"today",title:"B",due:date,prio:2,prismSlot:{date,start:"12:00",end:"13:00"}},{id:"today",title:"duplicate",due:date,prio:2},{id:"next",title:"C",due:"2027-01-01",prio:2},{id:"undated",title:"D",prio:2},{id:"done",title:"E",due:date,status:2},{id:"planned",title:"F",prismSlot:{date,start:"15:00",end:"16:00"}}];
+  const hw=[{id:"hw",title:"Лаба",due:date},{id:"completed",due:date,status:2}];
+  const snapshot=JSON.stringify(tasks);
+  assert.deepEqual(dayPriorities(tasks,hw,date).map(p=>`${p.kind}:${p.id}`),["task:overdue","task:today","homework:hw"]);
+  assert.deepEqual(dayPriorities(tasks,hw,date,false).map(p=>p.id),["today","hw","planned"]);
+  assert.deepEqual(dayPriorities([tasks[4]],[],date).map(p=>p.id),["undated"]);
+  assert.equal(JSON.stringify(tasks),snapshot);
+});
+
+test("day load agrees with a minute-by-minute oracle across 150 overlapping cases",async()=>{
+  const {summarizePrismWindow,timeFromMinute}=await import("../src/domain/prismSchedule.ts");
+  let seed=20261231;const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;};
+  for(let trial=0;trial<150;trial++){
+    const from=480+random(840),to=1320;
+    const intervals=Array.from({length:1+random(12)},()=>{const a=random(1440),b=random(1440);return {a,b};});
+    const entries=intervals.map(({a,b})=>({start:timeFromMinute(a),end:timeFromMinute(b)}));
+    const result=summarizePrismWindow(entries,from,to);
+    let oracle=0;for(let minute=from;minute<to;minute++)if(intervals.some(({a,b})=>minute>=a&&minute<(b<a?1440:Math.max(a+1,b))))oracle++;
+    assert.equal(result.busy,oracle,`trial ${trial}`);assert.equal(result.free+result.busy,to-from);
+    assert.equal(result.gaps.reduce((sum,g)=>sum+g.end-g.start,0),result.free);
+  }
+});

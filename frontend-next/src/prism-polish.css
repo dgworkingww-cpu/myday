@@ -332,3 +332,35 @@
 @media (max-width:370px) {
   .app-shell .study-screen .myday-segmented[data-count="4"],.app-shell .myday-segmented[data-count="4"],.app-shell #more-settings .prism-studio .myday-segmented[data-count="4"] {border-radius:19px;}
 }
+
+/* Day overview: calm facts, bounded planning range and no artificial deadlines. */
+.app-shell .today-screen>.myday-capacity {grid-column:1/-1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:13px 15px;display:grid;gap:11px;box-shadow:var(--prism-lift);}
+.myday-capacity-head {display:flex;align-items:center;gap:9px;min-width:0;}
+.myday-capacity-icon {display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);}
+.myday-capacity-head>div {min-width:0;flex:1;display:grid;gap:2px;}
+.myday-capacity-head h2 {margin:0;color:var(--ink);font-size:16px;line-height:1.2;font-weight:650;}
+.myday-capacity-head small,.myday-capacity-numbers small {color:var(--muted);font-size:12px;line-height:1.35;}
+.myday-capacity-head button {flex:none;min-height:44px;padding-inline:3px;}
+.myday-capacity-numbers {display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.myday-capacity-numbers>div {display:grid;gap:3px;}
+.myday-capacity-numbers strong {font-size:clamp(20px,6.1vw,26px);font-weight:680;letter-spacing:-.035em;color:var(--ink);font-variant-numeric:tabular-nums;}
+.myday-capacity-numbers .myday-free-number {color:var(--accent-strong);}
+.myday-capacity-track {height:9px;position:relative;background:var(--accent-soft);border-radius:20px;overflow:hidden;}
+.myday-capacity-track span {position:absolute;height:100%;background:var(--accent-strong);border-radius:2px;}
+.myday-capacity-gap,.myday-capacity-note,.myday-capacity-foot {margin:0;color:var(--muted);font-size:12px;line-height:1.4;}
+.myday-capacity-gap strong {color:var(--ink);font-variant-numeric:tabular-nums;font-weight:620;}
+.myday-capacity-note {padding:6px 8px;background:var(--accent-soft);border-radius:9px;color:var(--ink);}
+.myday-capacity-demand {display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;line-height:1.4;color:var(--muted);}
+.myday-capacity-demand.overloaded strong {color:var(--danger-ink,var(--danger));}
+.myday-priority-heading {display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;padding:4px 2px 0;}
+.myday-priority-heading h3 {margin:0;color:var(--ink);font-weight:650;font-size:15px;}
+.myday-priority-heading span {color:var(--muted);font-size:11px;}
+.myday-priority-row {min-width:0;border-bottom:1px solid var(--line);}
+.myday-priority-row:last-child {border-bottom:0;}
+.app-shell .myday-priority-row .task-card {border-bottom:0;}
+.myday-priority-plan {min-height:44px;margin-inline:44px 5px;padding-inline:5px;font-size:12px;}
+.app-shell .myday-priority-list .quiet-icon {width:44px;height:44px;}
+@media (max-width:370px){.app-shell .today-screen>.myday-capacity{padding:10px 12px;gap:9px;}.myday-capacity-head h2 {font-size:15px;}.myday-capacity-head small{font-size:11px;}}
+.app-shell .myday-priority-jump {display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:3px;padding:4px 10px 4px 0;background:none;border:0;color:var(--ink);font:inherit;font-size:13px;font-weight:650;cursor:pointer;}
+.app-shell .myday-priority-jump svg {color:var(--accent-strong);}
+.app-shell #myday-priority-title {scroll-margin-block:25px;}

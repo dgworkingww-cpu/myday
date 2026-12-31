@@ -1,4 +1,5 @@
 import type { DayEntry } from "./day";
+import type { MydayTask } from "../types/profile";
 export function prismClock(t?:string):number|null{
   const m=/^([01]?\d|2[0-3]):([0-5]\d)$/.exec(t??"");
   return m?Number(m[1])*60+Number(m[2]):null;
@@ -49,7 +50,7 @@ export function prismMinuteAt(y: number, height: number, start: number, end: num
   return Math.max(start, Math.min(last, Math.round((start + ratio * (end - start)) / 15) * 15));
 }
 
-function occupiedMinutes(entry:DayEntry) {
+export function occupiedMinutes(entry:DayEntry) {
   const a=prismClock(entry.start), b=prismClock(entry.end);
   if(a===null)return null;
   const start=entry.carriedOver?0:a;
@@ -91,4 +92,55 @@ export function prismFreeSlots(entries:DayEntry[], from:number, required:number,
   for(const item of timed){if(item.start>cursor)gap(item.start);cursor=Math.max(cursor,item.end);}
   gap(limit);
   return result;
+}
+
+
+/** A wall-clock window, not a promise of availability. Union busy intervals
+ * once, use the same bounds as the planner, and disclose un-timed entries. */
+export function summarizePrismWindow(entries:readonly DayEntry[], from:number, to=prismPlannerHours.end) {
+  const end=Math.max(0,Math.min(1440,Math.floor(to)));
+  const start=Math.min(end,Math.max(0,Math.ceil(from)));
+  const ranges=entries.flatMap(entry=>{
+    const interval=occupiedMinutes(entry);
+    if(!interval)return [];
+    const a=Math.max(start,interval.start),b=Math.min(end,interval.end);
+    return b>a?[{start:a,end:b}]:[];
+  }).sort((a,b)=>a.start-b.start||a.end-b.end);
+  const busyRanges:Array<{start:number;end:number}>=[];
+  for(const item of ranges){
+    const last=busyRanges.at(-1);
+    if(last&&item.start<=last.end)last.end=Math.max(last.end,item.end);
+    else busyRanges.push({...item});
+  }
+  const gaps:Array<{start:number;end:number}>=[];
+  let cursor=start;
+  for(const interval of busyRanges){if(interval.start>cursor)gaps.push({start:cursor,end:interval.start});cursor=interval.end;}
+  if(cursor<end)gaps.push({start:cursor,end});
+  const busy=busyRanges.reduce((n,r)=>n+r.end-r.start,0),free=end-start-busy;
+  const estimated=entries.filter(e=>prismClock(e.start)!==null&&prismClock(e.end)===null&&!e.carriedOver&&!!occupiedMinutes(e)&&occupiedMinutes(e)!.start<end&&occupiedMinutes(e)!.end>start).length;
+  const untimed=entries.filter(e=>prismClock(e.start)===null).length;
+  return {start,end,busy,free,busyRanges,gaps,estimated,untimed};
+}
+
+export type DayPriority={kind:"task"|"homework";id:string;rank:number;due:string;priority:number;index:number};
+const civilDate=(v:unknown)=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:"";
+/** Recommendations only; never modify a deadline, priority, slot or record. */
+export function dayPriorities(tasks:readonly MydayTask[],homework:readonly Record<string,unknown>[],date:string,includeOverdue=true):DayPriority[]{
+  const candidates:DayPriority[]=[],seen=new Set<string>();
+  const add=(item:DayPriority)=>{const key=item.kind+":"+item.id;if(!seen.has(key)){seen.add(key);candidates.push(item);}};
+  tasks.forEach((task,index)=>{
+    if(Number(task.status)===2)return;
+    const due=civilDate(task.due),slot=readPrismSlot(task.prismSlot),priority=Number(task.prio)||0;
+    // Do not surface hidden overdue records by another route.
+    if(due&&due<date&&!includeOverdue)return;
+    const rank=due&&due<date?0:due===date?1:slot?.date===date?2:!due&&!slot&&priority>=2?3:-1;
+    if(rank>=0)add({kind:"task",id:task.id,rank,due,priority,index});
+  });
+  homework.forEach((item,index)=>{
+    if(Number(item.status)===2)return;
+    const due=civilDate(item.due),id=String(item.id||index);
+    const rank=due&&due<date&&includeOverdue?0:due===date?1:-1;
+    if(rank>=0)add({kind:"homework",id,rank,due,priority:0,index});
+  });
+  return candidates.sort((a,b)=>a.rank-b.rank||(a.due||"9999").localeCompare(b.due||"9999")||b.priority-a.priority||a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id)).slice(0,3);
 }

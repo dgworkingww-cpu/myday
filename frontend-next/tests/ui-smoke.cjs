@@ -193,7 +193,11 @@ async function waitForServer(child) {
     await page.waitForFunction(() => getComputedStyle(document.querySelector(".day-wave")).animationName === "none");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.getByText("Задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
-    await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
+    await page.getByRole("heading", { name: "Главное сегодня", exact: true }).waitFor({ timeout: 10000 });
+    if (!await page.locator("[data-priority-id=\"task:overdue-seed\"]").getByText(/Просрочено/).count()) throw new Error("Overdue priority missing its deadline warning");
+    if (await page.getByText("Просроченная задача из Telegram", { exact: true }).count()!==1) throw new Error("Priority task duplicated on home");
+    if (await page.locator("[data-priority-id]").count()>3) throw new Error("More than three daily priorities");
+    await page.getByRole("region",{name:"Нагрузка дня"}).waitFor();
     await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
     const navTabs = page.locator(".bottom-nav .nav-item");
     if (await navTabs.count() !== 5) throw new Error("Bottom navigation must contain exactly five direct tabs");
