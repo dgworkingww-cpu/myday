@@ -13,10 +13,10 @@ const dateLabel=(date:string)=>{
  return Number.isNaN(civilDate.getTime())?date:shortDate.format(civilDate);
 };
 
-export default function PrismPlanner({date,minDate,onDate,nextDate,duration,overdue,reason,tasks,chosen,onTask,options,feedback,plan,onConfirm,onClear,onClose,reduce}:{
+export default function PrismPlanner({date,minDate,onDate,nextDate,duration,overdue,reason,tasks,chosen,onTask,options,feedback,plan,onConfirm,onClear,onCreateTask,onClose,reduce}:{
  date:string;minDate:string;onDate:(date:string)=>void;nextDate?:string;duration:number;overdue:boolean;reason:string;
  tasks:MydayTask[];chosen:string;onTask:(id:string)=>void;options:Array<{start:number;end:number;free:number}>;
- feedback:string;plan:PrismSlot|null;onConfirm:(start:number)=>void;onClear:()=>void;onClose:()=>void;reduce:boolean;
+ feedback:string;plan:PrismSlot|null;onConfirm:(start:number)=>void;onClear:()=>void;onCreateTask:()=>void;onClose:()=>void;reduce:boolean;
 }) {
  const [selected,setSelected]=useState<number|undefined>();
  const value=options.find(o=>o.start===selected)??options[0];
@@ -47,7 +47,7 @@ export default function PrismPlanner({date,minDate,onDate,nextDate,duration,over
      {plan&&<button type="button" className="text-action" onClick={onClear}>Убрать блок, оставить задачу</button>}
      <button type="button" className="primary-button" disabled={!value} onClick={()=>value&&onConfirm(value.start)}>{plan?"Перенести блок":"Поставить в план"}</button>
     </div>
-   </>:<p className="settings-footnote">Нет открытых задач. Создай задачу, чтобы подобрать ей время.</p>}
+   </>:<div className="prism-no-slot"><p className="settings-footnote">Нет открытых задач. Добавь дело, и MyDay подберёт свободное время.</p><button className="primary-button" type="button" onClick={onCreateTask}>Добавить задачу</button></div>}
    {feedback&&<p className="settings-footnote" role="status">{feedback}</p>}
   </motion.section>
  </PrismBackdrop>;

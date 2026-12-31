@@ -3,7 +3,7 @@ import { animate, motion, useMotionValue } from "motion/react";
 import type { House } from "lucide-react";
 import type { PrismTab } from "./domain/prism";
 
-export type NavTab=PrismTab | "games";
+export type NavTab=PrismTab;
 type Item={id:NavTab;label:string;Icon:typeof House};
 type Cell={id:NavTab;left:number;width:number};
 type Finger={id:number;x:number;y:number;drag:boolean;kind:string;sampleX:number;sampleAt:number;velocity:number};

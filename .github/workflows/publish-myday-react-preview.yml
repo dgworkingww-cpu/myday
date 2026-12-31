@@ -1,12 +1,17 @@
-name: Publish MYDAY React preview
+name: Publish MYDAY organizer
 
 on:
   push:
     branches: [main]
     paths:
-      - "frontend-next/**"
-      - "supabase/functions/myday-svoyak/**"
-      - "supabase/migrations/20261222193330_myday_svoyak_rooms.sql"
+      - "frontend-next/src/**"
+      - "!frontend-next/src/games/**"
+      - "!frontend-next/src/tusnya*"
+      - "!frontend-next/src/hub*"
+      - "frontend-next/index.html"
+      - "frontend-next/package.json"
+      - "frontend-next/vite.config.ts"
+      - "frontend-next/scripts/publish-organizer.mjs"
       - ".github/workflows/publish-myday-react-preview.yml"
   workflow_dispatch:
 
@@ -18,70 +23,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish-preview:
+  publish-organizer:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: frontend-next/package.json
-
       - name: Install dependencies
         working-directory: frontend-next
         run: npm install --no-package-lock
-
       - name: Build React frontend
         working-directory: frontend-next
         run: npm run build
-
-      - name: Verify the independently deployed online rooms
-        env:
-          BEFORE: ${{ github.event.before }}
-          PROJECT_REF: rzgsctbvgzerqizfjhuq
+      - name: Publish only MyDay organizer, retaining the existing TUSNYA release
         run: |
           set -euo pipefail
-          if [[ -n "$BEFORE" ]] && ! git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -E '^(supabase/(functions/myday-svoyak/|migrations/20261222193330_myday_svoyak_rooms\.sql$)|frontend-next/(src/games/|public/svoyak/)|\.github/workflows/publish-myday-react-preview\.yml$)' >/dev/null; then
-            exit 0
+          node frontend-next/scripts/publish-organizer.mjs
+          # Guard against any modification or deletion of previous standalone assets.
+          if git diff --name-only --diff-filter=MD -- next | grep -v '^next/index.html$'; then
+            echo 'Unexpected modification to existing published assets'; exit 1
           fi
-          # Backend releases are deployed with the Supabase connector first.
-          # Bump version in the health response and here for an incompatible backend.
-          endpoint="https://$PROJECT_REF.supabase.co/functions/v1/myday-svoyak"
-          curl --retry 5 --retry-all-errors --retry-delay 3 --fail --silent --show-error "$endpoint" | jq -e '.ok and .version == 5' >/dev/null
-          status=$(curl --silent --show-error -w '%{http_code}' -o "$RUNNER_TEMP/myday-room-auth.json" -X POST "$endpoint" --header 'Content-Type: application/json' --data '{"action":"create"}')
-          test "$status" = "401"
-          jq -e '.code == "AUTH_REQUIRED"' "$RUNNER_TEMP/myday-room-auth.json" >/dev/null
-          echo "Online room storage is ready and unsigned Telegram requests are rejected."
-
-      - name: Publish preview under /next without replacing the current app
-        run: |
-          previous_voice="$RUNNER_TEMP/previous-studio-voice"
-          if [[ -d next/svoyak/studio-voice ]]; then cp -R next/svoyak/studio-voice "$previous_voice"; fi
-          rm -rf next
-          mkdir -p next
-          cp -R frontend-next/dist/. next/
-          if [[ -d "$previous_voice" ]]; then
-            mkdir -p next/svoyak
-            cp -R "$previous_voice" next/svoyak/studio-voice
-          fi
-          test -s next/index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add next
+          git add next/index.html next/assets
           if git diff --cached --quiet; then
-            echo "Preview assets are already up to date."
-            exit 0
+            echo "Organizer assets are already up to date."
+          else
+            git commit -m "chore(deploy): publish MyDay organizer without touching TUSNYA"
+            git push origin HEAD:main
           fi
-          git commit -m "chore(deploy): publish React preview under /next"
-          git push origin HEAD:main
-      - name: Refresh Telegram Mini App URL after every frontend release
+      - name: Refresh MyDay Telegram Mini App URL
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
@@ -90,69 +67,9 @@ jobs:
             echo "Telegram bot token is not configured; menu URL refresh skipped."
             exit 0
           fi
-          curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
-          echo "Telegram menu button cache version refreshed."
-
-      - name: Load cached Svoyak studio voice
-        id: studio-voice
-        uses: actions/cache@v4
-        with:
-          path: frontend-next/dist/svoyak/studio-voice
-          key: svoyak-piper-1.9.2-${{ hashFiles('frontend-next/scripts/svoyak-voice-corpus.mjs', 'frontend-next/scripts/render-svoyak-voice.py', 'frontend-next/src/games/local-party.ts', 'supabase/functions/myday-svoyak/arena.ts', 'supabase/functions/myday-svoyak/bank/*.ts') }}
-
-      - uses: actions/setup-python@v5
-        if: steps.studio-voice.outputs.cache-hit != 'true'
-        with:
-          python-version: '3.12'
-
-      - name: Render the Russian studio voice
-        if: steps.studio-voice.outputs.cache-hit != 'true'
-        env:
-          OMP_NUM_THREADS: '1'
-          OPENBLAS_NUM_THREADS: '1'
-        run: |
-          set -euo pipefail
-          python -m pip --disable-pip-version-check install 'piper-tts==1.9.2'
-          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; fi
-          model="$RUNNER_TEMP/svoyak-voice/Dmitri.onnx"
-          mkdir -p "$(dirname "$model")"
-          host=https://huggingface.co/rhasspy/piper-voices/resolve/0ca208a/ru/ru_RU/dmitri/medium
-          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-dmitri-medium.onnx?download=true" -o "$model"
-          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-dmitri-medium.onnx.json" -o "$model.json"
-          printf '%s  %s\n' 9ed9941bac7373f2ec1be36627e0e71a349a59ca5522d4363fd50701db05193a "$model" c3741c9c1558fc38e902fd80d39155c32a7d019d7d17e3a43eac66b7bd3fbe09 "$model.json" | sha256sum --check
-          mkdir -p frontend-next/dist/svoyak/studio-voice
-          if [[ -d next/svoyak/studio-voice ]]; then
-            cp -an next/svoyak/studio-voice/. frontend-next/dist/svoyak/studio-voice/
+          bot_username="$(curl --fail --silent --show-error "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getMe" | jq -r ' .result.username // ""')"
+          if [[ "${bot_username,,}" != "myday20_bot" ]]; then
+            echo "Configured token is not the MyDay bot; refusing to alter its menu."; exit 1
           fi
-          node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
-            python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice
-
-      - name: Render additional warm Russian host for TUSNYA
-        if: steps.studio-voice.outputs.cache-hit != 'true'
-        env:
-          TUSNYA_WARM_VOICE: '1'
-          OMP_NUM_THREADS: '1'
-          OPENBLAS_NUM_THREADS: '1'
-        run: |
-          set -euo pipefail
-          model="$RUNNER_TEMP/svoyak-voice/Denis.onnx"
-          host=https://huggingface.co/rhasspy/piper-voices/resolve/0ca208a/ru/ru_RU/denis/medium
-          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-denis-medium.onnx?download=true" -o "$model"
-          curl --retry 4 --fail --location --silent --show-error "$host/ru_RU-denis-medium.onnx.json" -o "$model.json"
-          printf '%s  %s\n' 879bc365cb14d1380e3f5ed6044162ccf54c99f6161871569b7f830aec3ce841 "$model" 5891b94580ae739a8cdc5d17591db6800333f85164d13599aca893883d99b9eb "$model.json" | sha256sum --check
-          node --experimental-strip-types frontend-next/scripts/svoyak-voice-corpus.mjs |
-            python frontend-next/scripts/render-svoyak-voice.py "$model" frontend-next/dist/svoyak/studio-voice/warm
-
-      - name: Publish optional studio voice without delaying app updates
-        run: |
-          set -euo pipefail
-          test -s frontend-next/dist/svoyak/studio-voice/manifest.json
-          rm -rf next/svoyak/studio-voice
-          mkdir -p next/svoyak
-          cp -R frontend-next/dist/svoyak/studio-voice next/svoyak/studio-voice
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add next/svoyak/studio-voice
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(deploy): publish Svoyak studio narration"
-          git push origin HEAD:main
+          curl --fail --silent --show-error -X POST "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/setChatMenuButton" -H 'Content-Type: application/json' --data "$(jq -n --arg url "https://dgworkingww-cpu.github.io/myday/next/?v=$GITHUB_SHA" '{menu_button:{type:"web_app",text:"Открыть MYDAY",web_app:{url:$url}}}')" | jq -e '.ok == true' >/dev/null
+          echo "MyDay menu button cache version refreshed."

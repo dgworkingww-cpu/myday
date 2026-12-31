@@ -205,3 +205,65 @@
 .app-shell .search-results strong { font-size: max(14px, .875rem); line-height: 1.3; }
 .app-shell .search-results :is(small,p) { font-size: max(12px, .75rem); line-height: 1.35; }
 .app-shell[data-prism-text=large] .search-results strong { font-size: max(16px, 1rem); }
+
+/* Organizer release: human-first day overview, direct actions, calm glass dock.
+   Reuse the existing Prism tokens; no framework or shader dependency. */
+.app-shell[data-tab=today] .day-sky { opacity:.28; }
+.app-shell[data-tab=today] .sky-dust { opacity:.22; }
+.app-shell[data-tab=today] .page-heading { padding:clamp(16px,4.7vw,28px); }
+.app-shell .myday-empty-hero { display:grid;gap:7px;max-width:390px;margin-top:16px; }
+.myday-empty-hero p { margin:0;font-size:.81rem;font-weight:650;color:var(--muted); }
+.myday-empty-hero strong { font-size:clamp(17px,4.7vw,22px);font-weight:620;line-height:1.28;letter-spacing:-.025em;color:var(--ink); }
+.myday-hero-cta { min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;justify-self:start;margin-top:3px;padding:8px 14px;border:0;border-radius:999px;background:var(--action);color:var(--prism-on-action);font-weight:650;font:inherit;cursor:pointer; }
+.myday-quick-actions { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;background:var(--surface);padding:7px;border-radius:var(--prism-r-group);box-shadow:inset 0 0 0 1px var(--prism-edge),var(--prism-lift); }
+.myday-quick-action { display:grid;align-content:center;justify-items:center;gap:8px;min-height:75px;min-width:0;padding:9px 5px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer; }
+.myday-quick-action svg { color:var(--accent-strong);stroke-width:2.1; }
+.myday-quick-action span { font-size:clamp(11px,3.2vw,13px);line-height:1.25;text-align:center; }
+.myday-quick-action:hover { background:var(--accent-soft); }
+.myday-quick-action:active,.myday-hero-cta:active { transform:scale(.97); }
+.myday-sync { display:flex;align-items:center;justify-content:flex-end;gap:6px;min-height:27px;font-size:12px;line-height:1.3;color:var(--muted);padding:2px 6px; }
+.myday-sync-dot { width:7px;height:7px;flex:none;border-radius:100%;background:currentColor;opacity:.65; }
+.myday-sync[data-state=synced] .myday-sync-dot { background:#218a63;opacity:1; }
+.myday-sync[data-state=error] { color:var(--danger-ink,#b94333); }
+.myday-sync button { min-height:44px;padding-inline:5px; }
+.myday-import-panel { display:grid;gap:12px;padding:15px 16px;border:1px solid var(--line);border-radius:var(--prism-r-group);background:var(--surface); }
+.myday-import-panel>div:first-child { display:flex;align-items:center;gap:10px; }
+.myday-import-panel>div:first-child>svg { flex:none;color:var(--accent-strong);stroke-width:2; }
+.myday-import-panel>div:first-child>div { display:grid;gap:3px;min-width:0; }
+.myday-import-panel strong { color:var(--ink);font-size:15px;line-height:1.3; }
+.myday-import-panel small { color:var(--muted);font-size:13px;line-height:1.3; }
+.myday-import-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+.myday-import-actions a { display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;text-align:center;white-space:normal; }
+.myday-custom-date { display:grid;gap:6px; }
+.myday-focus-options { display:grid;gap:7px;min-width:0; }
+.myday-focus-options .filter-row { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.myday-focus-options .filter-row button { min-height:42px; }
+.app-shell .prism-sample-dock span { font-size:clamp(9px,2.65vw,12px); }
+.app-shell .prism-sample small { font-size:.75rem;letter-spacing:0; }
+.app-shell .nav-item svg { width:22px;height:22px;stroke-width:2.2; }
+.app-shell .nav-item span { font-size:clamp(10px,2.8vw,12px); }
+@media (hover:none) { .myday-quick-action:hover { background:transparent; } }
+@media (prefers-reduced-motion:reduce) { .myday-hero-cta:active,.myday-quick-action:active { transform:none; } }
+.app-shell[data-prism-motion=off] :is(.myday-hero-cta,.myday-quick-action):active { transform:none; }
+
+/* Compact actions remain within the first screen even on older phones. */
+.app-shell .myday-quick-actions { grid-column:1/-1; }
+.app-shell .study-screen .schedule-day.active {
+  background:var(--accent-soft);color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+}
+.app-shell .study-screen .schedule-day.active :is(strong,span) {color:inherit;}
+.app-shell .prism-focus-surface .prism-focus-header {position:sticky;top:0;z-index:2;background:var(--surface-raised);border-radius:12px;}
+@media (max-width:370px),(max-height:620px) {
+  .app-shell[data-tab=today] .page-heading {min-height:0;padding:13px 15px;margin-bottom:8px;}
+  .app-shell[data-tab=today] .page-heading h1 {font-size:30px;}
+  .app-shell .myday-empty-hero {margin-top:7px;gap:4px;}
+  .app-shell .myday-empty-hero strong {font-size:16px;}
+  .app-shell .myday-quick-actions {padding:4px;gap:4px;}
+  .app-shell .myday-quick-action {min-height:57px;gap:4px;padding-block:5px;}
+  .app-shell .today-screen.screen-stack {gap:14px;}
+  .app-shell .home-week {margin-top:0;}
+  .app-shell .prism-focus-surface {gap:9px;min-height:0;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content;}
+  .app-shell .prism-focus-surface .prism-focus-display {gap:7px;padding:12px;}
+  .app-shell .prism-focus-digits {font-size:clamp(44px,14vw,62px);padding-block:0;}
+  .app-shell .prism-focus-surface .modal-grabber {margin-bottom:-5px;}
+}

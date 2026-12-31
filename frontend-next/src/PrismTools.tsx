@@ -62,9 +62,9 @@ export function PrismBackdrop({children,reduce,onDismiss}:{children:ReactNode;re
  </motion.div>;
 }
 
-export type PrismTimerState={remaining:number;until:number;total:number;title:string;paused?:boolean};
-export function PrismFocusPanel({timer,clock,onToggle,onReset,onClose,reduce}:{
- timer:PrismTimerState;clock:number;onToggle:()=>void;onReset:()=>void;onClose:()=>void;reduce:boolean;
+export type PrismTimerState={remaining:number;until:number;total:number;title:string;taskId?:string;paused?:boolean};
+export function PrismFocusPanel({timer,clock,tasks,onConfigure,onToggle,onReset,onClose,reduce}:{
+ timer:PrismTimerState;clock:number;tasks:Array<{id:string;title:string}>;onConfigure:(minutes:number,taskId:string)=>void;onToggle:()=>void;onReset:()=>void;onClose:()=>void;reduce:boolean;
 }) {
  const remaining=Math.max(0,Math.ceil(timer.until?(timer.until-clock)/1000:timer.remaining));
  const active=timer.until>clock;
@@ -76,15 +76,16 @@ export function PrismFocusPanel({timer,clock,onToggle,onReset,onClose,reduce}:{
  return <PrismBackdrop reduce={reduce} onDismiss={onClose}>
   <motion.section className="task-modal prism-focus-surface" role="dialog" aria-modal="true" aria-labelledby="prism-focus-title" data-focus-state={state} {...prismSheetMotion(reduce)}>
    <div className="modal-grabber" aria-hidden="true"/>
-   <header className="modal-head prism-focus-header"><h2 id="prism-focus-title">Фокус</h2><button type="button" className="quiet-icon" data-close-modal aria-label="Закрыть" onClick={onClose}><X size={20} aria-hidden="true"/></button></header>
+   <header className="modal-head prism-focus-header"><h2 id="prism-focus-title">Фокус</h2><button type="button" className="quiet-icon" data-close-modal data-initial-focus aria-label="Закрыть" onClick={onClose}><X size={20} aria-hidden="true"/></button></header>
    <div className="prism-focus-display">
     <div className="prism-focus-meta"><span role="status">{status}</span><span>{Math.round(timer.total/60)} мин</span></div>
     <div className="prism-focus-digits" role="timer" aria-label="Осталось"><span>{minutes}</span><span className="prism-focus-colon">:</span><span>{seconds}</span></div>
     <div className="prism-focus-track" role="progressbar" aria-label="Прогресс сессии" aria-valuemin={0} aria-valuemax={timer.total} aria-valuenow={elapsed} aria-valuetext={Math.round(progress)+"%"}><span aria-hidden="true" style={{width:progress+"%"}}/></div>
    </div>
+   {(state==="ready"||state==="done")&&<div className="myday-focus-options"><div role="group" aria-label="Длительность фокуса" className="filter-row">{[15,25,45].map(min=><button type="button" key={min} aria-pressed={timer.total===min*60} className={timer.total===min*60?"selected":""} onClick={()=>onConfigure(min,timer.taskId||"")}>{min} мин</button>)}</div><label className="field-label" htmlFor="focus-task">На чём сосредоточиться?</label><select className="text-field" id="focus-task" value={tasks.some(t=>t.id===timer.taskId)?timer.taskId:""} onChange={e=>onConfigure(timer.total/60,e.target.value)}><option value="">Без задачи</option>{tasks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></div>}
    <div className="prism-focus-context"><span>{timer.title==="Тихий блок"?"Сессия без задачи":"Текущая задача"}</span><strong>{timer.title}</strong></div>
    <div className="prism-focus-actions">
-    <button type="button" className="primary-button" data-initial-focus onClick={onToggle}>{active?<Pause size={18} aria-hidden="true"/>:<Play size={18} aria-hidden="true"/>}{active?"Пауза":state==="done"?"Начать заново":state==="paused"?"Продолжить":"Начать"}</button>
+    <button type="button" className="primary-button" onClick={onToggle}>{active?<Pause size={18} aria-hidden="true"/>:<Play size={18} aria-hidden="true"/>}{active?"Пауза":state==="done"?"Начать заново":state==="paused"?"Продолжить":"Начать"}</button>
     <button type="button" className="prism-focus-reset" onClick={onReset} disabled={state==="ready"}><RotateCcw size={17} aria-hidden="true"/>Сбросить</button>
    </div>
    <p className="prism-focus-hint">{hint}</p>

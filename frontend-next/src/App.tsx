@@ -11,7 +11,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState }
 import { AnimatePresence, MotionConfig, motion, useIsPresent } from "motion/react";
 import {
   CalendarDays, Check, CheckCircle2, ChevronLeft, ChevronRight, Circle,
-  GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness, Gamepad2,
+  GraduationCap, House, Layers3, Plus, Search, Settings2, BriefcaseBusiness, Mic, Timer, FileUp,
   X, BookOpen, Cloud, RefreshCw, Trash2, StickyNote, Pencil, ChevronDown,
 } from "lucide-react";
 import { useProfile } from "./hooks/useProfile";
@@ -30,11 +30,6 @@ const FeatureParity = lazy(() => import("./FeatureParity").catch(() => ({
   </section>,
 })));
 
-const Games = lazy(() => import("./games/Games").catch(() => ({
-  default: () => <section className="settings-card" role="alert">Не удалось загрузить игры.
-    <button className="sync-retry" type="button" onClick={()=>window.location.reload()}>Перезагрузить MyDay</button>
-  </section>,
-})));
 type TabId = NavTab;
 type TaskFilter = "all" | "open" | "done";
 const tabs: Array<{ id: TabId; label: string; Icon: typeof House }> = [
@@ -42,7 +37,6 @@ const tabs: Array<{ id: TabId; label: string; Icon: typeof House }> = [
   { id: "plan", label: "План", Icon: CalendarDays },
   { id: "tasks", label: "Задачи", Icon: CheckCircle2 },
   { id: "study", label: "Учёба", Icon: GraduationCap },
-  { id: "games", label: "Игры", Icon: Gamepad2 },
   { id: "more", label: "Ещё", Icon: Layers3 },
 ];
 const headings: Record<TabId, string> = {
@@ -50,7 +44,6 @@ const headings: Record<TabId, string> = {
   plan: "Календарь",
   tasks: "Задачи",
   study: "Учёба",
-  games: "Игры",
   more: "Ещё",
 };
 const dayDateFormat = new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" });
@@ -227,9 +220,11 @@ function App() {
     document.addEventListener("visibilitychange",tick);
     return ()=>{window.clearInterval(id);document.removeEventListener("visibilitychange",tick);};
   },[focusOpen,focusTimer.until]);
-  const visibleTabs = prism.tabs.flatMap<NavTab>(id=>id==="more"?["games","more"]:[id]).map(id=>tabs.find(tab=>tab.id===id)!).map(tab=>tab.id==="study"&&prism.mode==="work"?{...tab,label:"Смены",Icon:BriefcaseBusiness}:tab);
+  const visibleTabs = prism.tabs.map(id=>tabs.find(tab=>tab.id===id)!).map(tab=>tab.id==="study"&&prism.mode==="work"?{...tab,label:"Смены",Icon:BriefcaseBusiness}:tab);
   const [homeSelection, setHomeSelection] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [quickEntry, setQuickEntry] = useState(false);
+  const openQuickEntry = () => { setSettingsOpen(false); setQuickEntry(true); setActiveTab("more"); };
   const [today, setToday] = useState(() => new Date());
   const [completion, setCompletion] = useState<Completion | null>(null);
   useEffect(() => {
@@ -548,13 +543,16 @@ function App() {
     })}));setPlannerFeedback("Блок убран. Задача и дедлайн остались.");
   };
   const beginFocus=()=>{
-    const task=planCandidates[0], now=Date.now();
-    const title=task?.title||"Тихий блок";
-    if(!focusTimer.until||focusTimer.until<=now){
-      const seconds=Math.max(5,Math.min(90,Number(task?.mins||25)||25))*60;
-      if(focusTimer.title!==title||focusTimer.total!==seconds)setFocusTimer({remaining:seconds,total:seconds,until:0,title});
-    }
+    const now=Date.now();
+    // Set an initial suggestion only once; reopening must never replace a paused session.
+    setFocusTimer(t=>t.taskId===undefined&&!t.until&&!t.paused
+      ? {...t,taskId:planCandidates[0]?.id||"",title:planCandidates[0]?.title||"Тихий блок"} : t);
     setFocusClock(now);setFocusOpen(true);
+  };
+  const configureFocus=(minutes:number,taskId:string)=>{
+    const now=Date.now();
+    setFocusClock(now);
+    setFocusTimer(t=>t.until>now||t.paused?t:{total:minutes*60,remaining:minutes*60,until:0,paused:false,taskId,title:planCandidates.find(task=>task.id===taskId)?.title||"Тихий блок"});
   };
   const togglePrismTimer=()=>{
     const now=Date.now();setFocusClock(now);
@@ -911,7 +909,7 @@ function App() {
     if (prism.mode !== next.mode) {
       setScheduleSpace(next.mode === "work" ? "work" : "study");
       setActiveTab(next.start);
-    } else if(activeTab!=="games"&&!next.tabs.includes(activeTab)) setActiveTab(next.start);
+    } else if(!next.tabs.includes(activeTab)) setActiveTab(next.start);
   };
   const setStudySetting = (key: string, value: unknown) => {
     if (key === "studyMode") setScheduleWeek("auto");
@@ -988,13 +986,17 @@ function App() {
   );
   const renderToday = () => (
     <div className="screen-stack today-screen">
+      <div className="myday-quick-actions" role="group" aria-label="Быстрые действия">
+        <button type="button" className="myday-quick-action prism-pressable" onClick={openQuickEntry}><Mic size={20} aria-hidden="true"/><span>Быстрый ввод</span></button>
+        <button type="button" className="myday-quick-action prism-pressable" onClick={()=>beginPlanner(homeDay)}><CalendarDays size={20} aria-hidden="true"/><span>Найти окно</span></button>
+        <button type="button" className="myday-quick-action prism-pressable" onClick={beginFocus}><Timer size={20} aria-hidden="true"/><span>Фокус</span></button>
+      </div>
       <HomeWeek days={weekDays} selected={homeDay} today={day} onPick={pickDate}
         shift={step=>pickDate(dateKey(plusDays(homeDate,step)))}
         weekLabel={["alternating","hybrid"].includes(String(profile.scheduleConfig.studyMode || "alternating"))
           ? (weekDays.length && weekStart(weekDays[0].date)!==weekStart(weekDays[6].date)
               ? (currentWeekType(profile,weekDays[0].date)==="odd"?"Нижняя → верхняя":"Верхняя → нижняя")
               : (currentWeekType(profile,homeDate)==="odd"?"Нижняя":"Верхняя")+" неделя") : String(homeDate.getFullYear())}/>
-      <div className="prism-quick-tools">{planCandidates.length>0&&<button type="button" className="sync-retry prism-pressable" onClick={()=>beginPlanner(homeDay)}><CalendarDays size={16}/> Найти окно</button>}<button type="button" className="sync-retry prism-pressable" onClick={beginFocus}>Фокус</button></div>
       <section className="section-block" aria-labelledby="today-timeline">
         <div className="section-heading">
           <h2 id="today-timeline">Расписание</h2>
@@ -1190,6 +1192,7 @@ function App() {
       ) : (
         <section className="study-banner"><BriefcaseBusiness size={22} /><div><strong>Рабочее расписание</strong><span>Новые смены по умолчанию разовые, без еженедельного повтора</span></div></section>
       )}
+      {scheduleSpace==="study"&&<div className="myday-import-panel"><div><FileUp size={22} aria-hidden="true"/><div><strong>Импорт расписания</strong><small>Из фотографии, PDF или таблицы</small></div></div><div className="myday-import-actions"><a className="primary-button" href={"../ocr.html?from=next"+(profile.settings.theme==="light"||profile.settings.theme==="dark"?`&theme=${profile.settings.theme}`:"")}>Фото / PDF</a><a className="sync-retry" href="../index.html?open=schedule-import">Excel / CSV</a></div></div>}
       <div className="date-nav study-nav">
         <button aria-label="Неделя назад" onClick={()=>changeWeek(-7)}><ChevronLeft size={18}/></button>
         <button aria-label="Вернуть текущую неделю" onClick={()=>changeWeek(0)}>{weekDates.includes(day)?"Текущая неделя":"К текущей неделе"}</button>
@@ -1214,7 +1217,7 @@ function App() {
       {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Предметы</h2><p>{subjects.length ? subjects.length + " в учебном профиле" : "Учебный список"}</p></div><button className="text-action" aria-label="Добавить предмет" onClick={() => { setEditingSubjectId(null); setSubjectName(""); setSubjectClosed(false); setShowSubjectForm(true); }}><Plus size={14} /> Добавить</button></div>
         {subjects.length ? <div className="subject-list">{subjects.map((subject, index) => <div className="subject-row" key={String(subject.id || index)}><span className="subject-dot">{String(subject.name || "П").slice(0, 1)}</span><div className="task-copy"><strong>{String(subject.name || "Предмет")}</strong><span className="task-meta">{subject.closed ? "Зачёт получен" : "В работе"}</span></div><button className="quiet-icon schedule-delete" aria-label={"Изменить предмет " + String(subject.name || "Предмет")} onClick={() => openSubjectEditor(subject)}><Pencil size={14} /></button><button className="quiet-icon schedule-delete" aria-label={"Удалить предмет " + String(subject.name || "Предмет")} onClick={() => deleteSubject(String(subject.id || ""))}><Trash2 size={14} /></button></div>)}</div> : <div className="quiet-empty"><GraduationCap size={18} /><div><strong>Предметы ещё не добавлены</strong><span>Список предметов из старой версии сохранится в профиле.</span></div></div>}
       </section>}
-      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { setTaskSpace("study"); setTaskCategory("Учёба"); setShowTaskForm(true); }}>Добавить <Plus size={15} /></button></div>
+      {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Учебные задачи</h2><p>Курсовые, лабораторные и подготовка</p></div><button className="text-action" onClick={() => { openTaskComposer(); setTaskSpace("study"); setTaskCategory("Учёба"); }}>Добавить <Plus size={15} /></button></div>
         {tasks.filter((task) => task.space === "study" && task.status !== 2).length ? <div className="task-list">{tasks.filter((task) => task.space === "study" && task.status !== 2).map((task) => <TaskCard key={task.id} task={task} onToggle={() => toggleTask(task.id)} onDelete={() => deleteTask(task.id)} />)}</div> : <div className="quiet-empty"><CheckCircle2 size={18} /><div><strong>Учебных задач нет</strong><span>Добавь работу или подготовку к занятию.</span></div></div>}
       </section>}
       {scheduleSpace === "study" && <section className="section-block"><div className="section-heading"><div><h2>Домашние задания</h2><p>{profile.hw.length} в учебном профиле</p></div><button className="text-action" aria-label="Добавить домашнее задание" onClick={() => { setEditingHomeworkId(null); setHomeworkTitle(""); setHomeworkDescription(""); setHomeworkDue(todayKey()); setHomeworkSubject(String(subjects[0]?.id || "")); setHomeworkStatus(0); setShowHomeworkForm(true); }}><Plus size={14} /> Добавить</button></div>
@@ -1277,7 +1280,7 @@ function App() {
   );
   const renderMore = () => (
     <Suspense fallback={<div className="quiet-empty" role="status">Загружаем инструменты…</div>}>
-    <FeatureParity profile={profile} updateProfile={updateProfile} day={day} tomorrow={tomorrow}>
+    <FeatureParity key={quickEntry?"quick-entry":"tools"} initialPage={quickEntry?"quick":"home"} profile={profile} updateProfile={updateProfile} day={day} tomorrow={tomorrow}>
       <button type="button" className="feature-tile more-settings-link" onClick={()=>setSettingsOpen(true)}>
         <span className="feature-tile-icon"><Settings2 size={18}/></span><strong>Настройки</strong><ChevronRight size={16}/>
       </button>
@@ -1298,7 +1301,7 @@ function App() {
         <div className="topbar-actions">
           <button className="icon-button settings-shortcut" type="button" aria-label={settingsOpen?"Закрыть настройки":"Открыть настройки"} aria-pressed={settingsOpen} onClick={()=>setSettingsOpen(!settingsOpen)}>{settingsOpen?<X size={20}/>:<Settings2 size={20}/>}</button>
           <button className="icon-button" type="button" aria-label="Поиск" onClick={() => {setSettingsOpen(false);setSearchOpen(true);}}><Search size={18} aria-hidden="true" /><span>Поиск</span></button>
-          {!settingsOpen && activeTab !== "more" && activeTab !== "games" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
+          {!settingsOpen && activeTab !== "more" && <button className="add-button" type="button" aria-label={addAction.label} onClick={() => addAction.run()}><Plus size={23} aria-hidden="true" /></button>}
         </div>
       </header>
       <main className="main-content" inert={!!modalHeading}>
@@ -1329,11 +1332,12 @@ function App() {
               <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" opacity=".17" fill="none" strokeWidth="3.5"/>
                 <motion.circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" strokeLinecap="round" strokeWidth="3.5"
-                  initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:isToday?(today.getHours()*60+today.getMinutes())/1440:0}}
+                  initial={{pathLength:0}} animate={{pathLength:totalToday?completedToday/totalToday:0}}
                   transition={{duration:reduceMotion?0:.85,ease:"easeOut"}}/>
               </svg>
-              <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:isToday?"Прошло "+Math.floor((today.getHours()*60+today.getMinutes())/14.4)+"% дня":timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
+              <span>{totalToday?"Выполнено задач · "+completedToday+" из "+totalToday:timeline.length?"В плане · "+timeline.length:"Свободный день"}</span>
             </div>}
+            {!settingsOpen && activeTab==="today" && !nextBlock && !totalToday && !timeline.length && <div className="myday-empty-hero"><strong>Запиши первое дело.</strong><button type="button" className="myday-hero-cta" onClick={openTaskComposer}><Plus size={17} aria-hidden="true"/> Добавить задачу</button></div>}
             {!settingsOpen && nextBlock && <button className="prism-next" data-motion={reduceMotion?"off":"auto"} type="button" aria-controls="active-block" onClick={()=>{
               const row=document.getElementById("active-block");
               row?.focus({preventScroll:true});
@@ -1346,10 +1350,11 @@ function App() {
           </div>
 
         </div>
+        {!settingsOpen && <div className="myday-sync" data-state={syncState} role="status" aria-live="polite"><span className="myday-sync-dot" aria-hidden="true"/><span>{syncState === "synced" ? "Синхронизировано" : syncState === "local" ? (temporaryOnly?"Только в этой вкладке":"На этом устройстве") : syncState === "error" ? "Не удалось синхронизировать" : "Синхронизация…"}</span>{syncState==="error"&&<button type="button" className="text-action" onClick={()=>void retrySync()}>Повторить</button>}</div>}
         <div className="task-feedback" role="status">{taskFeedback && <span><Check size={16} aria-hidden="true" />{taskFeedback}</span>}</div>
         <motion.section key={route} className="content-panel" initial={routeEntry}
           animate={{opacity:1,x:0,y:0}} transition={reduceMotion?{duration:0}:{duration:.21,ease:prismEaseOut}}>
-          {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : activeTab === "games" ? <Suspense fallback={<div className="quiet-empty" role="status">Загружаем игры…</div>}><Games /></Suspense> : renderMore()}
+          {settingsOpen ? renderSettings() : activeTab === "today" ? renderToday() : activeTab === "tasks" ? renderTasks() : activeTab === "plan" ? renderCalendar() : activeTab === "study" ? renderStudy() : renderMore()}
         </motion.section>
       </main>
       <AnimatePresence>
@@ -1363,7 +1368,7 @@ function App() {
         )}
       </AnimatePresence>
       <PrismNav items={visibleTabs} active={activeTab} showActive={!settingsOpen} inert={!!modalHeading} reduce={reduceMotion}
-        onPick={id=>{setSettingsOpen(false);if(id==="today"&&!settingsOpen){setHomeSelection("");window.scrollTo({top:0,left:0,behavior:"instant"});}if(id==="study"&&prism.mode==="work")setScheduleSpace("work");setActiveTab(id);}}/>
+        onPick={id=>{setQuickEntry(false);setSettingsOpen(false);if(id==="today"&&!settingsOpen){setHomeSelection("");window.scrollTo({top:0,left:0,behavior:"instant"});}if(id==="study"&&prism.mode==="work")setScheduleSpace("work");setActiveTab(id);}}/>
 
       <AnimatePresence>
         {slotEdit&&<PrismBackdrop key="week-time" reduce={reduceMotion} onDismiss={()=>setSlotEdit(null)}>
@@ -1391,8 +1396,8 @@ function App() {
         {planner&&<PrismPlanner key="prism-planner" reduce={reduceMotion} date={planner.date} minDate={day} onDate={setPlannerDate} nextDate={nextPlanDate}
           duration={duration} overdue={overdue} reason={plannerReason} tasks={planCandidates} chosen={planner.taskId}
           onTask={taskId=>{setPlanner({...planner,taskId});setPlannerFeedback("");}} options={plannerOptions} feedback={plannerFeedback}
-          plan={readPrismSlot(plannedTask?.prismSlot)} onConfirm={confirmPrismSlot} onClear={clearPrismSlot} onClose={()=>setPlanner(null)}/>}
-        {focusOpen&&<PrismFocusPanel key="prism-focus" reduce={reduceMotion} timer={focusTimer} clock={focusClock} onToggle={togglePrismTimer}
+          plan={readPrismSlot(plannedTask?.prismSlot)} onConfirm={confirmPrismSlot} onClear={clearPrismSlot} onCreateTask={()=>{setPlanner(null);openTaskComposer();}} onClose={()=>setPlanner(null)}/>}
+        {focusOpen&&<PrismFocusPanel key="prism-focus" reduce={reduceMotion} timer={focusTimer} clock={focusClock} tasks={planCandidates} onConfigure={configureFocus} onToggle={togglePrismTimer}
           onReset={()=>setFocusTimer(t=>({...t,remaining:t.total,until:0,paused:false}))} onClose={()=>setFocusOpen(false)}/>}
         {showScheduleForm && <PrismBackdrop key="schedule" reduce={reduceMotion} onDismiss={closeScheduleForm}>
           <motion.form className="task-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title" {...prismSheetMotion(reduceMotion)} onSubmit={(event) => { event.preventDefault(); saveScheduleEntry(); }}>
@@ -1445,12 +1450,13 @@ function App() {
             <div className="modal-grabber" /><div className="modal-head"><h2 id="task-modal-title">{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" data-initial-focus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
             <DueChoices value={taskDue} today={day} tomorrow={tomorrow} onChange={setTaskDue} customLabel={formatDate(taskDue)} />
+            <div className="myday-custom-date"><label className="field-label" htmlFor="task-date">Другая дата</label><DateTimeField id="task-date" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div>
             <details className="disclosure composer-disclosure" id="task-advanced">
               <summary><span>Дополнительные поля</span><ChevronDown size={16} aria-hidden="true" /></summary>
               <div className="disclosure-content">
                 <label className="field-label" htmlFor="task-description">Описание</label><textarea id="task-description" className="text-field modal-textarea" value={taskDescription} onChange={(event) => setTaskDescription(event.target.value)} placeholder="Подробности, ссылка или заметка (необязательно)" maxLength={1200} />
                 <label className="field-label" htmlFor="task-category">Категория</label><input id="task-category" className="text-field" value={taskCategory} onChange={(event) => setTaskCategory(event.target.value)} placeholder="Например, Личные дела" maxLength={60} />
-                <div className="form-grid"><div><label className="field-label" htmlFor="task-date">Другая дата</label><DateTimeField id="task-date" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
+                <div className="form-grid"><div><label className="field-label" htmlFor="task-priority">Приоритет</label><select id="task-priority" className="text-field" value={taskPriority} onChange={(event) => setTaskPriority(Number(event.target.value))}><option value={0}>Низкий</option><option value={1}>Обычный</option><option value={2}>Высокий</option></select></div></div>
                 <div className="form-grid"><div><label className="field-label" htmlFor="task-minutes">Оценка времени, минут</label><input id="task-minutes" className="text-field" type="number" min={0} max={1440} step="any" value={taskMinutes} onChange={(event) => setTaskMinutes(Math.max(0, Math.min(1440, Number(event.target.value) || 0)))} /></div></div>
                 <div className="task-subtasks-editor">
                   <label className="field-label" htmlFor="task-subtask-input">Подзадачи</label>

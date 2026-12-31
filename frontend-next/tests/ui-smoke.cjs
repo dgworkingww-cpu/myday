@@ -196,9 +196,9 @@ async function waitForServer(child) {
     await page.getByRole("heading", { name: "Просрочено", exact: true }).waitFor({ timeout: 10000 });
     await page.getByText("Просроченная задача из Telegram", { exact: true }).waitFor({ timeout: 10000 });
     const navTabs = page.locator(".bottom-nav .nav-item");
-    if (await navTabs.count() !== 6) throw new Error("Bottom navigation must contain exactly six direct tabs");
+    if (await navTabs.count() !== 5) throw new Error("Bottom navigation must contain exactly five direct tabs");
     const tabLabels = await navTabs.locator("span").allTextContents();
-    if (tabLabels.join("|") !== "Сегодня|План|Задачи|Учёба|Игры|Ещё") throw new Error("Unexpected bottom navigation tabs: " + tabLabels.join("|") );
+    if (tabLabels.join("|") !== "Сегодня|План|Задачи|Учёба|Ещё") throw new Error("Unexpected bottom navigation tabs: " + tabLabels.join("|") );
     const timeline = page.locator("ol.day-timeline .timeline-item");
     await timeline.first().waitFor();
     const timelineText = await timeline.allTextContents();
@@ -729,66 +729,29 @@ async function waitForServer(child) {
         });
         return { width: window.innerWidth, scrollWidth: document.documentElement.scrollWidth, navLeft: navRect.left, navRight: navRect.right, buttons };
       });
-      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 6 ||
+      if (layout.scrollWidth > width + 1 || layout.navLeft < 3 || layout.navRight > width - 3 || layout.buttons.length !== 5 ||
         layout.buttons.some((button) => button.left < layout.navLeft || button.right > layout.navRight || button.width < 40 || button.height < 42)) {
         throw new Error("Responsive layout overflow/misalignment at " + width + "px: " + JSON.stringify(layout));
       }
     }
 
     await page.setViewportSize({ width:320, height:760 });
-    const gamesTab=page.locator('[data-prism-tab="games"]');
-    const savesBeforeGame=cloudActions.filter(a=>a==="save").length;
-    await gamesTab.click();
-    await page.getByRole("heading",{name:"Свояк",exact:true}).waitFor();
-    if(await page.getByRole("button",{name:/^Шлакоблокунь/}).count())throw Error("Word fusion should be a question category, not a separate lobby tile");
-    await page.getByRole("button",{name:"Онлайн с друзьями",exact:true}).click();
-    await page.getByRole("heading",{name:"Каждый со своего телефона",exact:true}).waitFor();
-    const answerTime=page.getByRole("group",{name:"Сколько секунд на ответ?"});
-    if(await answerTime.getByRole("button",{name:"30 с",exact:true}).getAttribute("aria-pressed")!=="true")throw Error("Online default answer duration is not 30s");
-    await answerTime.getByRole("button",{name:"45 с",exact:true}).click();
-    await page.locator(".studio-select select").selectOption("dark");
-    await page.getByText("Темы: случайные",{exact:true}).click();
-    await page.getByRole("button",{name:"Выбрать всё",exact:true}).click();
-    // Curated party topics no longer contain the old general-bank Sports category.
-    const topics=page.getByRole("group",{name:"Какие темы включить"});
-    const darkHumor=topics.getByRole("button",{name:"Чёрный юмор",exact:true});
-    if(await darkHumor.getAttribute("aria-pressed")!=="true")throw Error("Select all did not select the curated topic");
-    const selectedCount=await topics.locator('button[aria-pressed="true"]').count();
-    await darkHumor.click();
-    if(await darkHumor.getAttribute("aria-pressed")!=="false" || await topics.locator('button[aria-pressed="true"]').count()!==selectedCount-1)throw Error("Dark humor topic did not disable");
-    await page.getByText("Дополнительные правила",{exact:true}).click();
-    await page.getByRole("checkbox",{name:/Снимать баллы/}).uncheck();
-    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Studio settings overflow at 320px");
-    await page.getByRole("button",{name:/По коду друга/}).click();
-    const roomCode=page.getByRole("textbox",{name:"Код комнаты"});
-    await roomCode.fill("abc234");
-    if(await roomCode.inputValue()!=="ABC234")throw Error("Room code is not normalized");
-    if(!await page.getByRole("button",{name:"Войти в игру",exact:true}).isEnabled())throw Error("Valid room code is not accepted");
-    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Online game lobby overflows at 320px");
-    await page.getByRole("button",{name:"К «Свояку»",exact:true}).click();
-    await page.getByRole("button",{name:"Играть",exact:true}).click();
-    await page.getByRole("checkbox",{name:"Вопросы на время"}).uncheck();
-    // Fix the seed only while launching the legacy MyDay board; restore randomness afterwards.
-    await page.evaluate(()=>{window.__mydaySmokeRandom=Math.random;Math.random=()=>123/4294967296;});
-    try {
-      await page.getByRole("button",{name:"Открыть табло"}).click();
-    } finally {
-      await page.evaluate(()=>{Math.random=window.__mydaySmokeRandom;delete window.__mydaySmokeRandom;});
-    }
-    await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
-    if(await page.locator(".game-values button").count()!==30)throw Error("Game board does not have 30 cells");
-    if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error("Game board overflows at 320px");
-    await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков",exact:true}).click();
-    await page.getByRole("button",{name:"DeLorean",exact:true}).click();
-    await page.getByText("Верно · +100",{exact:true}).waitFor();
-    await page.getByRole("button",{name:"К табло",exact:true}).click();
-    if(!await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Played cell can be replayed");
+    if (await page.locator('[data-prism-tab="games"]').count()) throw Error("Games tab leaked into the organizer");
+    // Games are tested separately via the standalone TUSNYA entry point.
     await page.locator('[data-prism-tab="today"]').click();
-    await gamesTab.click();
-    await page.getByRole("button",{name:"Продолжить",exact:true}).click();
-    await page.getByRole("heading",{name:"Табло",exact:true}).waitFor();
-    if(!await page.getByRole("button",{name:"Тачки из поп-культуры, 100 очков, сыграно",exact:true}).isDisabled())throw Error("Game progress was not restored");
-    if(cloudActions.filter(a=>a==="save").length!==savesBeforeGame)throw Error("Game changed the profile");
+    await page.getByRole('button',{name:'Быстрый ввод',exact:true}).click();
+    await page.getByRole('heading',{name:'Быстрый ввод',exact:true}).waitFor();
+    await page.getByLabel('Другая дата',{exact:true}).waitFor();
+    await page.getByRole('button',{name:'Продиктовать голосом',exact:true}).waitFor();
+    await page.locator('[data-prism-tab="today"]').click();
+    await page.getByRole('button',{name:'Фокус',exact:true}).click();
+    await page.getByRole('button',{name:'15 мин',exact:true}).click();
+    await page.getByRole('button',{name:'Начать',exact:true}).click();
+    await page.getByRole('button',{name:'Пауза',exact:true}).click();
+    await page.getByRole('dialog',{name:'Фокус'}).getByRole('button',{name:'Закрыть'}).click();
+    await page.getByRole('button',{name:'Фокус',exact:true}).click();
+    await page.getByRole('button',{name:'Продолжить',exact:true}).waitFor();
+    await page.getByRole('dialog',{name:'Фокус'}).getByRole('button',{name:'Закрыть'}).click();
 
     if (pageErrors.length || consoleErrors.length) throw new Error("Browser errors: " + JSON.stringify({ pageErrors, consoleErrors }));
     console.log(JSON.stringify({ result: "passed", viewports: [320, 360, 390, 430], cloudActions, revision, tasks: remoteData.tasks.length }, null, 2));

@@ -26,6 +26,7 @@ type Props = {
   day: string;
   tomorrow: string;
   children: ReactNode;
+  initialPage?: "home" | "quick";
 };
 
 const keyOf = (date: Date) => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
@@ -72,8 +73,8 @@ function lessonsForDate(profile: MydayProfile, key: string): MydayLesson[] {
   return [...unique.values()].sort((a, b) => a.s.localeCompare(b.s));
 }
 
-export default function FeatureParity({ profile, updateProfile, day, tomorrow, children }: Props) {
-  const [page, setPage] = useState("home");
+export default function FeatureParity({ profile, updateProfile, day, tomorrow, children, initialPage="home" }: Props) {
+  const [page, setPage] = useState<string>(initialPage);
   const openedTool = useRef<HTMLButtonElement | null>(null);
   const backButton = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -359,10 +360,10 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
             {voiceMessage && <p className="settings-footnote" aria-live="polite">{voiceMessage}</p>}
             {quickType === "task" && <>
               <DueChoices value={quickDue} today={day} tomorrow={tomorrow} onChange={setQuickDue} customLabel={quickDue && new Date(quickDue + "T12:00:00").toLocaleDateString("ru-RU")} />
+              <div className="myday-custom-date"><label className="field-label" htmlFor="quick-due">Другая дата</label><DateTimeField id="quick-due" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div>
               <details className="disclosure">
                 <summary><span>Дополнительные поля</span><ChevronDown size={16} aria-hidden="true" /></summary>
                 <div className="disclosure-content form-grid">
-                  <div><label className="field-label" htmlFor="quick-due">Другая дата</label><DateTimeField id="quick-due" type="date" value={quickDue} onChange={(event) => setQuickDue(event.target.value)} /></div>
                   <div><label className="field-label" htmlFor="quick-space">Пространство</label><select id="quick-space" className="text-field" value={quickSpace} onChange={(event) => setQuickSpace(event.target.value as typeof quickSpace)}><option value="personal">Личное</option><option value="study">Учёба</option><option value="work">Работа</option></select></div>
                 </div>
               </details>
