@@ -1,3 +1,4 @@
+import Segmented from "./Segmented";
 import { useContext, useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, Download, Palette, SlidersHorizontal, Upload } from "lucide-react";
 import { SettingsSearchContext, type AppearancePane } from "./SettingsBrowser";
@@ -5,9 +6,8 @@ import { DEFAULT_PRISM, PRISM_MODES, PRISM_NAMES, PRISM_TABS, PRISM_THEMES, getP
 const accents = [["#5556d8","Индиго"], ["#3476b5","Синий"], ["#9d4f8c","Сливовый"], ["#bb522f","Терракота"], ["#2b324d","Графит"]] as const;
 const schemes = [["auto","Авто"],["light","Светлая"],["dark","Тёмная"]] as const;
 function Choices<T extends string>({ title, value, options, onChange }: {title:string; value:T; options:ReadonlyArray<readonly [T,string]>;onChange:(v:T)=>void}) {
-  return <div className="prism-control"><strong>{title}</strong><div className="prism-options" role="group" aria-label={title}>
-    {options.map(([k,label])=><button type="button" key={k} aria-pressed={k===value} onClick={()=>onChange(k)}>{label}</button>)}
-  </div></div>;
+  return <div className="prism-control"><strong>{title}</strong><Segmented className="prism-options" label={title} value={value} options={options.map(([id,label])=>({id,label}))} onChange={onChange}/></div>;
+
 }
 export default function PrismStudio({ prefs, scheme, preferredDark, onSave }: {
   prefs:PrismPrefs; scheme:PrismScheme; preferredDark:boolean; onSave:(prefs:PrismPrefs,scheme:PrismScheme)=>void;
@@ -59,9 +59,7 @@ export default function PrismStudio({ prefs, scheme, preferredDark, onSave }: {
       <h2 id="prism-studio-title">Оформление</h2>
       <span className="prefs-value">{swatch.name}</span>
     </div>
-    <div className="prism-options prism-scheme" role="group" aria-label="Цветовая схема">
-      {schemes.map(([id,label])=><button type="button" key={id} title={id==="auto"?"Как в системе":undefined} aria-pressed={appearance===id} onClick={()=>{setAppearance(id);setFeedback("");}}>{label}</button>)}
-    </div>
+    <Segmented className="prism-options prism-scheme" label="Цветовая схема" value={appearance} options={schemes.map(([id,label])=>({id,label,title:id==="auto"?"Как в системе":undefined}))} onChange={id=>{setAppearance(id);setFeedback("");}}/>
     <button className="prism-editor-toggle" type="button" aria-expanded={editorOpen} aria-controls="prism-appearance-editor"
       onClick={()=>setEditorOpen(v=>!v)}>
       <SlidersHorizontal size={17} aria-hidden="true"/>
@@ -75,9 +73,7 @@ export default function PrismStudio({ prefs, scheme, preferredDark, onSave }: {
       <span className="prism-sample-orbit" aria-hidden="true">20 мин</span>
       <div className="prism-sample-dock">{draft.tabs.map(t=><span key={t} data-current={t===draft.start}>{tabName(t)}</span>)}</div>
     </div>
-    <div className="prism-options prism-studio-tabs" role="group" aria-label="Раздел мастерской">
-      {([["appearance","Вид"],["panel","Панель"],["modes","Режимы"]] as const).map(([id,label])=><button key={id} type="button" aria-pressed={id===pane} onClick={()=>setPane(id)}>{label}</button>)}
-    </div>
+    <Segmented className="prism-options prism-studio-tabs" label="Раздел мастерской" value={pane} options={[{id:"appearance",label:"Вид"},{id:"panel",label:"Панель"},{id:"modes",label:"Режимы"}]} onChange={setPane}/>
     {pane==="appearance"&&<>
       <div className="prism-control prism-preset-control"><strong>Темы</strong><div className="prism-presets" role="group" aria-label="Темы">{(Object.entries(PRISM_THEMES) as [PrismPrefs["preset"],typeof swatch][]).map(([id,item])=><button type="button" key={id}
         aria-pressed={id===draft.preset} onClick={()=>{setDraft({...draft,preset:id,accent:"",wallpaper:item.wallpaper});setFeedback("");}}>

@@ -1,3 +1,4 @@
+import Segmented from "./Segmented";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { motion, useIsPresent, type MotionProps } from "motion/react";
 import { Pause, Play, RotateCcw, X } from "lucide-react";
@@ -82,7 +83,7 @@ export function PrismFocusPanel({timer,clock,tasks,onConfigure,onToggle,onReset,
     <div className="prism-focus-digits" role="timer" aria-label="Осталось"><span>{minutes}</span><span className="prism-focus-colon">:</span><span>{seconds}</span></div>
     <div className="prism-focus-track" role="progressbar" aria-label="Прогресс сессии" aria-valuemin={0} aria-valuemax={timer.total} aria-valuenow={elapsed} aria-valuetext={Math.round(progress)+"%"}><span aria-hidden="true" style={{width:progress+"%"}}/></div>
    </div>
-   {(state==="ready"||state==="done")&&<div className="myday-focus-options"><div role="group" aria-label="Длительность фокуса" className="filter-row">{[15,25,45].map(min=><button type="button" key={min} aria-pressed={timer.total===min*60} className={timer.total===min*60?"selected":""} onClick={()=>onConfigure(min,timer.taskId||"")}>{min} мин</button>)}</div><label className="field-label" htmlFor="focus-task">На чём сосредоточиться?</label><select className="text-field" id="focus-task" value={tasks.some(t=>t.id===timer.taskId)?timer.taskId:""} onChange={e=>onConfigure(timer.total/60,e.target.value)}><option value="">Без задачи</option>{tasks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></div>}
+   {(state==="ready"||state==="done")&&<div className="myday-focus-options"><Segmented className="filter-row" label="Длительность фокуса" value={timer.total/60} options={[...new Set([15,25,45,timer.total/60])].sort((a,b)=>a-b).map(min=>({id:min,label:`${min} мин`}))} onChange={min=>onConfigure(min,timer.taskId||"")}/><label className="field-label" htmlFor="focus-task">На чём сосредоточиться?</label><select className="text-field" id="focus-task" value={tasks.some(t=>t.id===timer.taskId)?timer.taskId:""} onChange={e=>onConfigure(timer.total/60,e.target.value)}><option value="">Без задачи</option>{tasks.map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></div>}
    <div className="prism-focus-context"><span>{timer.title==="Тихий блок"?"Сессия без задачи":"Текущая задача"}</span><strong>{timer.title}</strong></div>
    <div className="prism-focus-actions">
     <button type="button" className="primary-button" onClick={onToggle}>{active?<Pause size={18} aria-hidden="true"/>:<Play size={18} aria-hidden="true"/>}{active?"Пауза":state==="done"?"Начать заново":state==="paused"?"Продолжить":"Начать"}</button>

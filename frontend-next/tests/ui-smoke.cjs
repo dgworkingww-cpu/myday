@@ -444,6 +444,7 @@ async function waitForServer(child) {
     const advancedFields = taskDialog.locator("details#task-advanced");
     if (await advancedFields.getAttribute("open") !== null) throw new Error("Advanced task fields should start collapsed");
     const dueDate = taskDialog.locator("#task-date");
+    if(await dueDate.inputValue()!=="")throw Error("New task from task list received an unrequested deadline");
     for (const [label, expectedDate] of [["Завтра", key(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1))], ["Без срока", ""], ["Сегодня", todayKey]]) {
       await taskDialog.getByRole("button", { name: label, exact: true }).click();
       if (await dueDate.inputValue() !== expectedDate) throw new Error("Task due-date preset '" + label + "' selected " + await dueDate.inputValue() + " instead of " + expectedDate);
@@ -472,6 +473,14 @@ async function waitForServer(child) {
       return profile.tasks?.some((task) => task.title === "Задача из React smoke test");
     }, null, { timeout: 8000 });
     await waitForCondition(() => remoteData.tasks.some((task) => task.title === "Задача из React smoke test"), "New task did not synchronize to the cloud profile");
+    const segments=page.getByRole("group",{name:"Фильтр задач"});
+    const activeSegment=segments.locator("button[aria-pressed=true]");
+    await activeSegment.focus();
+    await page.keyboard.press("End");
+    if(await activeSegment.innerText()!=="Готово")throw Error("Segment keyboard End failed");
+    await page.keyboard.press("Home");
+    if(await activeSegment.innerText()!=="Активные")throw Error("Segment keyboard Home failed");
+    if(await segments.locator(".myday-segment-indicator").count()!==1)throw Error("Segment has no unique moving selection");
     await page.locator('.filter-row[aria-label="Фильтр задач"]').getByRole("button", { name: "Все", exact: true }).click();
     const smokeTaskCard = page.locator(".task-card").filter({ hasText: "Задача из React smoke test" });
     await smokeTaskCard.getByRole("button", { name: "Изменить задачу" }).click();
@@ -742,6 +751,7 @@ async function waitForServer(child) {
     await page.getByRole('button',{name:'Быстрый ввод',exact:true}).click();
     await page.getByRole('heading',{name:'Быстрый ввод',exact:true}).waitFor();
     await page.getByLabel('Другая дата',{exact:true}).waitFor();
+    if(await page.locator('#quick-due').inputValue()!=='')throw Error('Quick capture received an unrequested deadline');
     await page.getByRole('button',{name:'Продиктовать голосом',exact:true}).waitFor();
     await page.locator('[data-prism-tab="today"]').click();
     await page.getByRole('button',{name:'Фокус',exact:true}).click();

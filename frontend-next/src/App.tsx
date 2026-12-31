@@ -1,3 +1,4 @@
+import Segmented from "./Segmented";
 import HomeWeek from "./HomeWeek";
 import SettingsBrowser from "./SettingsBrowser";
 import PrismStudio from "./PrismStudio";
@@ -123,6 +124,7 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
   const late = !!task.due && task.due < todayKey() && !completed;
   const subtasks = Array.isArray(task.subs) ? task.subs as Array<{ t?: string; d?: boolean }> : [];
   const completedSubtasks = subtasks.filter((item) => Boolean(item.d)).length;
+  const slot = readPrismSlot(task.prismSlot);
   return (
     <motion.article inert={!present} aria-hidden={!present} layout initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className={`task-card ${completed ? "completed" : ""}`}>
       <button type="button" className={`task-check ${completed ? "checked" : ""}`} onClick={onToggle} aria-label={completed ? "Вернуть задачу в работу" : "Отметить выполненной"} aria-pressed={completed}>
@@ -131,11 +133,12 @@ function TaskCard({ task, onToggle, onDelete, onEdit }: { task: MydayTask; onTog
       <div className="task-copy">
         <div className="task-title">{task.title}</div>{task.desc && <div className="task-description">{task.desc}</div>}
         <div className="task-meta">
-          <span className={late ? "late" : ""}>{dueLabel(task.due)}</span>
+          <span className={late ? "late" : ""}>{task.due?`Срок: ${dueLabel(task.due)}`:"Без срока"}</span>
           <span className="meta-dot" />
           <span>{task.space === "study" ? "Учёба" : task.space === "work" ? "Работа" : task.cat || "Личное"}</span>
           {task.prio === 2 && <span className="priority">Важно</span>}{Number(task.mins || 0) > 0 && <span>{Number(task.mins)} мин</span>}{subtasks.length > 0 && <span>Подзадачи {completedSubtasks}/{subtasks.length}</span>}
         </div>
+        {slot&&<div className="myday-task-slot"><CalendarDays size={13} aria-hidden="true"/><span>Запланировано: {dueLabel(slot.date)} · {slot.start}–{slot.end}</span></div>}
       </div>
       {onEdit && <button type="button" className="quiet-icon delete-task" aria-label="Изменить задачу" onClick={onEdit}><Pencil size={15} /></button>}{onDelete && <button type="button" className="quiet-icon delete-task" aria-label="Удалить задачу" onClick={onDelete}><Trash2 size={16} /></button>}
     </motion.article>
@@ -248,7 +251,7 @@ function App() {
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
   const [taskSpaceFilter, setTaskSpaceFilter] = useState<"all" | "personal" | "study" | "work">("all");
   const [taskCategoryFilter, setTaskCategoryFilter] = useState("all");
-  const [deadline,setDeadline] = useState<"today"|"late"|"none"|"">("");
+  const [deadline,setDeadline] = useState<"today"|"late"|"next7"|"none"|"">("");
   const [priorityMode, setPriorityMode] = useState(false);
   const [filter, setFilter] = useState<TaskFilter>("open");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -563,8 +566,11 @@ function App() {
     setTaskSpaceFilter("all");setTaskCategoryFilter("all");setDeadline("");setPriorityMode(false);
   };
   const filtered=deadline!=="" || priorityMode || taskSpaceFilter!=="all" || taskCategoryFilter!=="all";
+  const next7End=dateKey(plusDays(new Date(day+"T12:00:00"),6));
+  const matchesDeadline=(task:MydayTask,choice:typeof deadline)=>!choice||(choice==="today"?task.due===day:choice==="late"?task.status!==2&&!!task.due&&task.due<day:choice==="next7"?!!task.due&&task.due>=day&&task.due<=next7End:!task.due);
+  const eligibleTasks=tasks.filter(task=>(filter==="all"||(filter==="done"?task.status===2:task.status!==2))&&(taskSpaceFilter==="all"||(task.space||"personal")===taskSpaceFilter)&&(taskCategoryFilter==="all"||String(task.cat||"Личные дела")===taskCategoryFilter));
   const visibleTasks = tasks.filter((task) =>
-    (!deadline || (deadline==="today"?task.due===day:deadline==="late"?task.status!==2 && task.due && task.due<day:!task.due)) &&
+    matchesDeadline(task,deadline) &&
     (filter === "all" || (filter === "done" ? task.status === 2 : task.status !== 2)) &&
     (taskSpaceFilter === "all" || (task.space || "personal") === taskSpaceFilter) &&
     (taskCategoryFilter === "all" || String(task.cat || "Личные дела") === taskCategoryFilter)
@@ -612,7 +618,7 @@ function App() {
     setEditingTaskId(null);
     setTaskTitle("");
     setTaskDescription("");
-    setTaskDue(activeTab==="today"?homeDay:todayKey());
+    setTaskDue(activeTab==="today"?homeDay:"");
     setTaskPriority(1);
     setTaskRepeat("");
     setTaskMinutes(0);
@@ -1081,22 +1087,18 @@ function App() {
     <div className="screen-stack tasks-screen">
       <div className="prism-quick-tools"><button type="button" className="sync-retry prism-pressable" onClick={beginFocus}>Фокус</button>
         {planCandidates.length>0&&<button type="button" className="sync-retry prism-pressable" onClick={()=>beginPlanner(day)}>Найти окно</button>}</div>
-      <div className="filter-row" role="group" aria-label="Фильтр задач">
-        {(["open", "all", "done"] as TaskFilter[]).map((value) => <button key={value} className={filter === value ? "selected" : ""} aria-pressed={filter === value} onClick={() => {setFilter(value);if(value==="done" && deadline==="late")setDeadline("");}}>{value === "open" ? "Активные" : value === "all" ? "Все" : "Готово"}</button>)}
-      </div>
+      <Segmented<TaskFilter> className="filter-row" label="Фильтр задач" value={filter} options={[{id:"open",label:"Активные"},{id:"all",label:"Все"},{id:"done",label:"Готово"}]} onChange={value=>{setFilter(value);if(value==="done"&&deadline==="late")setDeadline("");}}/>
       <details className="disclosure" id="task-filters">
         <summary><span>Дополнительные фильтры</span>{(taskSpaceFilter !== "all" || taskCategoryFilter !== "all" || priorityMode) && <span className="filter-applied">Активны</span>}<ChevronDown size={16} aria-hidden="true" /></summary>
         <div className="disclosure-content">
-          <div className="filter-row" role="group" aria-label="Пространство задач">
-            {([{id:"all",label:"Все"},{id:"personal",label:"Личное"},{id:"study",label:"Учёба"},{id:"work",label:"Работа"}] as const).map((item) => <button key={item.id} className={taskSpaceFilter === item.id ? "selected" : ""} aria-pressed={taskSpaceFilter === item.id} onClick={() => setTaskSpaceFilter(item.id)}>{item.label}</button>)}
-          </div>
+          <Segmented className="filter-row" label="Пространство задач" value={taskSpaceFilter} options={[{id:"all",label:"Все"},{id:"personal",label:"Личное"},{id:"study",label:"Учёба"},{id:"work",label:"Работа"}]} onChange={setTaskSpaceFilter}/>
           <div className="form-grid"><select className="text-field" aria-label="Категория задач" value={taskCategoryFilter} onChange={(event) => setTaskCategoryFilter(event.target.value)}><option value="all">Все категории</option>{[...new Set(tasks.map((task) => String(task.cat || "Личные дела")))].map((category) => <option key={category} value={category}>{category}</option>)}</select><button className={priorityMode ? "sync-retry active" : "sync-retry"} aria-pressed={priorityMode} onClick={() => setPriorityMode((value) => !value)}>Сначала важные</button></div>
         </div>
       </details>
       <div className="task-overview">
         <div className="deadline-picks" role="group" aria-label="Срок задачи">
-        {([["today","Сегодня"],["late","Просрочено"],["none","Без срока"]] as const).map(([id,label])=>
-          (id!=="late" || filter!=="done") && <button key={id} type="button" aria-pressed={deadline===id} onClick={()=>setDeadline(deadline===id?"":id)}>{label}</button>)}
+        {([["today","Сегодня"],["late","Просрочено"],["next7","7 дней"],["none","Без срока"]] as const).map(([id,label])=>
+          (id!=="late" || filter!=="done") && <button key={id} type="button" aria-pressed={deadline===id} onClick={()=>setDeadline(deadline===id?"":id)}><span>{label}</span><b className="myday-filter-count" aria-hidden="true">{eligibleTasks.filter(t=>matchesDeadline(t,id)).length}</b></button>)}
         </div>
         {(filtered || estimated>0) && <div className="task-stats"><span>Задач · {visibleTasks.length}{estimated>0?" · "+durationText(estimated)+" по оценкам":""}</span>
           {filtered && <button className="text-action" onClick={resetFilters}>Сбросить фильтры</button>}</div>}
@@ -1120,9 +1122,7 @@ function App() {
     }) : [];
     return (
     <div className="screen-stack plan-screen">
-      <div className="filter-row prism-calendar-view" role="group" aria-label="Вид календаря">
-        {([["week","Неделя"],["month","Месяц"]] as const).map(([v,label])=><button type="button" className={calendarView===v?"selected":""} key={v} aria-pressed={calendarView===v} onClick={()=>setCalendarView(v)}>{label}</button>)}
-      </div>
+      <Segmented className="filter-row prism-calendar-view" label="Вид календаря" value={calendarView} options={[{id:"week",label:"Неделя"},{id:"month",label:"Месяц"}]} onChange={setCalendarView}/>
       {calendarView==="week" ? <PrismWeek days={plannerWeek} today={day} selected={selectedDate} onPick={showCalendarDate}
         onShift={step=>showCalendarDate(dateKey(plusDays(new Date(selectedDate+"T12:00:00"),step)))} onCreate={openEventComposer} onEdit={openWeekEntry}/> : <section className="calendar-card">
         <div className="calendar-head"><button className="quiet-icon" aria-label="Предыдущий месяц" onClick={() => moveCalendarMonth(-1)}><ChevronLeft size={19} /></button><strong>{calendarMonth.toLocaleDateString("ru-RU", { month: "long", year: "numeric" })}</strong><button className="quiet-icon" aria-label="Следующий месяц" onClick={() => moveCalendarMonth(1)}><ChevronRight size={19} /></button></div>
@@ -1183,10 +1183,7 @@ function App() {
     const cancelledLessons = scheduleSpace === "study" ? profile.exc.filter((entry) => entry.date === selectedScheduleDate && entry.type === "cancel").map((entry) => ({ ...entry, lid: String(entry.lid || ""), details: entry.o && typeof entry.o === "object" ? entry.o as Record<string, unknown> : {} })) : [];
     const subjects = profile.subjects;
     return <div className="screen-stack study-screen" data-space={scheduleSpace}>
-      <div className="schedule-space-switch" role="group" aria-label="Раздел расписания">
-        <button className={scheduleSpace === "study" ? "active" : ""} aria-pressed={scheduleSpace === "study"} onClick={() => setScheduleSpace("study")}><GraduationCap size={15} /> Учёба</button>
-        <button className={scheduleSpace === "work" ? "active" : ""} aria-pressed={scheduleSpace === "work"} onClick={() => setScheduleSpace("work")}><BriefcaseBusiness size={15} /> Работа</button>
-      </div>
+      <Segmented className="schedule-space-switch" label="Раздел расписания" value={scheduleSpace} options={[{id:"study",label:"Учёба",icon:<GraduationCap size={16}/>},{id:"work",label:"Работа",icon:<BriefcaseBusiness size={16}/>}]} onChange={setScheduleSpace}/>
       {scheduleSpace === "study" ? (
         <section className="study-banner"><BookOpen size={22} /><div><strong>{String(profile.scheduleConfig.studyMode || "alternating") === "cycle" ? "Циклическое расписание" : String(profile.scheduleConfig.studyMode || "alternating") === "dates" ? "Расписание по датам" : resolvedWeek === "fixed" ? "Постоянное расписание" : resolvedWeek === "odd" ? "Нижняя · нечётная неделя" : "Верхняя · чётная неделя"}</strong><span>{scheduleWeek === "auto" ? "По настройкам расписания" : "Выбрано вручную"}</span></div></section>
       ) : (
@@ -1205,9 +1202,7 @@ function App() {
         const count = scheduleSpace === "work" ? workForDate(profile, key).length : lessonsForDate(profile, date, scheduleWeek === "auto" ? undefined : scheduleWeek).length;
         return <button key={key} className={active ? "schedule-day active" : "schedule-day"} aria-pressed={active} aria-description={fullDate.format(date)} onClick={() => setSelectedScheduleDate(key)}><span>{dayNames[date.getDay()]}</span><strong>{date.getDate()}</strong><i className={count ? "has-items" : ""} /></button>;
       })}</div>
-      {scheduleSpace === "study" && !["fixed", "cycle", "dates"].includes(String(profile.scheduleConfig.studyMode || "alternating")) && <div className="filter-row week-filter" role="group" aria-label="Вариант расписания">
-        {[{ id: "auto", label: "Авто" }, { id: "odd", label: "Нижняя" }, { id: "even", label: "Верхняя" }, { id: "fixed", label: "Постоянное" }].map((option) => <button key={option.id} className={scheduleWeek === option.id ? "selected" : ""} onClick={() => setScheduleWeek(option.id as typeof scheduleWeek)}>{option.label}</button>)}
-      </div>}
+      {scheduleSpace === "study" && !["fixed", "cycle", "dates"].includes(String(profile.scheduleConfig.studyMode || "alternating")) && <Segmented className="filter-row week-filter" label="Вариант расписания" value={scheduleWeek} options={[{id:"auto",label:"Авто"},{id:"odd",label:"Нижняя"},{id:"even",label:"Верхняя"},{id:"fixed",label:"Постоянное"}]} onChange={setScheduleWeek}/>}
       <section className="section-block">
         <div className="section-heading"><div><h2>{new Intl.DateTimeFormat("ru-RU", { weekday: "long", day: "numeric", month: "long" }).format(selectedDateObject)}</h2><p>{scheduleItems.length ? scheduleCount(scheduleItems.length,scheduleSpace==="work") : "Пока нет записей"}</p></div><div className="calendar-actions">{scheduleSpace === "study" && <button className="text-action" onClick={addOneDayLesson}><Plus size={14} /> На эту дату</button>}<button className="text-action" onClick={openScheduleForm}><Plus size={15} /> Добавить</button></div></div>
         {minutes>0 && <div className="time-insight"><strong>Занято · {durationText(minutes)}</strong>{longestBreak>0 && <span>Перерыв до {durationText(longestBreak)}</span>}</div>}
@@ -1450,7 +1445,7 @@ function App() {
             <div className="modal-grabber" /><div className="modal-head"><h2 id="task-modal-title">{editingTaskId ? "Редактировать задачу" : "Добавить задачу"}</h2><button data-close-modal className="quiet-icon" type="button" aria-label="Закрыть" onClick={() => { setShowTaskForm(false); setEditingTaskId(null); }}><X size={19} /></button></div>
             <label className="field-label" htmlFor="task-title">Что нужно сделать?</label><input id="task-title" className="text-field" data-initial-focus value={taskTitle} onChange={(event) => setTaskTitle(event.target.value)} placeholder="Например, сдать лабораторную" maxLength={180} required />
             <DueChoices value={taskDue} today={day} tomorrow={tomorrow} onChange={setTaskDue} customLabel={formatDate(taskDue)} />
-            <div className="myday-custom-date"><label className="field-label" htmlFor="task-date">Другая дата</label><DateTimeField id="task-date" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div>
+            <div className="myday-custom-date"><label className="field-label" htmlFor="task-date">Дата срока</label><DateTimeField id="task-date" type="date" value={taskDue} onChange={(event) => setTaskDue(event.target.value)} /></div>
             <details className="disclosure composer-disclosure" id="task-advanced">
               <summary><span>Дополнительные поля</span><ChevronDown size={16} aria-hidden="true" /></summary>
               <div className="disclosure-content">

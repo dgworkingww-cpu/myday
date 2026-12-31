@@ -1,3 +1,4 @@
+import Segmented from "./Segmented";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { CalendarDays, Check, ChevronDown, ChevronRight, ClipboardList, FileText, Plus, Trash2, BriefcaseBusiness, Sparkles, StickyNote, Settings2, GraduationCap, Mic, MicOff, Send } from "lucide-react";
@@ -89,7 +90,7 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
   const [quickText, setQuickText] = useState("");
   const [quickFeedback, setQuickFeedback] = useState("");
   const [quickType, setQuickType] = useState<"task" | "note">("task");
-  const [quickDue, setQuickDue] = useState(today());
+  const [quickDue, setQuickDue] = useState("");
   const [quickSpace, setQuickSpace] = useState<"personal" | "study" | "work">("personal");
   const [voiceListening, setVoiceListening] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
@@ -190,6 +191,7 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
       patch((current) => ({ ...current, tasks: [task, ...current.tasks] }));
     }
     setQuickText("");
+    setQuickDue("");
     setQuickFeedback(quickType === "task" ? "Задача добавлена" : "Заметка сохранена");
   };
 
@@ -320,7 +322,7 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
   const toolTiles = (tools: ReadonlyArray<readonly [string, string, typeof Plus]>) => tools.map(([id, title, Icon]) => (
     <button className="feature-tile" key={id} type="button" onClick={(event) => {
       openedTool.current = event.currentTarget;
-      if (id === "quick" && !quickText) { setQuickDue(day); setQuickFeedback(""); }
+      if (id === "quick" && !quickText) { setQuickDue(""); setQuickFeedback(""); }
       setPage(id);
     }}><span className="feature-tile-icon"><Icon size={18} aria-hidden="true" /></span><strong>{title}</strong><ChevronRight size={16} aria-hidden="true" /></button>
   ));
@@ -354,7 +356,7 @@ export default function FeatureParity({ profile, updateProfile, day, tomorrow, c
           {goBack}
           {page === "quick" && <section className="settings-card">
             <div className="section-heading"><div><h2>Быстрый ввод</h2><p>Запиши мысль или сразу преврати её в задачу</p></div></div>
-            <div className="filter-row"><button className={quickType === "task" ? "selected" : ""} onClick={() => setQuickType("task")}>Задача</button><button className={quickType === "note" ? "selected" : ""} onClick={() => setQuickType("note")}>Заметка</button></div>
+            <Segmented className="filter-row" label="Тип записи" value={quickType} options={[{id:"task",label:"Задача"},{id:"note",label:"Заметка"}]} onChange={setQuickType}/>
             <label className="field-label" htmlFor="quick-text">Что нужно записать?</label><textarea id="quick-text" className="text-field feature-textarea" value={quickText} onChange={(event) => { setQuickText(event.target.value); setQuickFeedback(""); }} placeholder={quickType === "task" ? "Например, отправить преподавателю лабораторную" : "Идея, мысль или то, что нельзя забыть"} maxLength={500} />
             <button type="button" className={voiceListening ? "sync-retry active" : "sync-retry"} onClick={toggleVoiceCapture}><>{voiceListening ? <MicOff size={16} /> : <Mic size={16} />}{voiceListening ? "Остановить диктовку" : "Продиктовать голосом"}</></button>
             {voiceMessage && <p className="settings-footnote" aria-live="polite">{voiceMessage}</p>}

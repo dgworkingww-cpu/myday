@@ -267,3 +267,68 @@
   .app-shell .prism-focus-digits {font-size:clamp(44px,14vw,62px);padding-block:0;}
   .app-shell .prism-focus-surface .modal-grabber {margin-bottom:-5px;}
 }
+
+/* Shared segmented control — a single moving surface, not N unrelated chips. */
+.app-shell .myday-segmented,
+.app-shell #more-settings .prism-studio .myday-segmented {
+  display:grid;grid-template-columns:repeat(var(--segment-count),minmax(0,1fr));align-items:stretch;
+  gap:3px;padding:4px;min-width:0;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  border-radius:17px;background:color-mix(in srgb,var(--muted) 11%,var(--surface));
+  box-shadow:inset 0 1px 3px #14172a08;isolation:isolate;
+}
+.app-shell .myday-segmented>button,
+.app-shell #more-settings .prism-studio .myday-segmented>button {
+  position:relative;display:grid;place-items:center;min-height:44px;min-width:0;padding:5px 3px;
+  border:0;border-radius:13px;font:inherit;font-weight:580;font-size:13px;line-height:1.2;
+  text-align:center;white-space:normal;overflow-wrap:normal;color:var(--muted);background:transparent;
+  box-shadow:none;isolation:isolate;touch-action:manipulation;cursor:pointer;
+}
+.app-shell .myday-segmented>button:is(.active,.selected,[aria-pressed=true]),
+.app-shell #more-settings .prism-studio .myday-segmented>button[aria-pressed=true] {
+  color:var(--ink);font-weight:680;background:transparent;box-shadow:none;
+}
+.app-shell .myday-segmented>button:active {scale:1;}
+.myday-segment-indicator {
+  position:absolute;inset:0;border-radius:13px;background:var(--surface-raised);
+  box-shadow:0 2px 6px #10152a1c,inset 0 0 0 1px color-mix(in srgb,var(--line) 56%,transparent);
+  pointer-events:none;z-index:-1;
+}
+.myday-segment-label {position:relative;display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0;}
+.myday-segment-icon {display:flex;align-items:center;color:inherit;flex:none;}
+.app-shell .myday-segmented>button:focus-visible {outline:2px solid var(--accent-strong);outline-offset:-2px;}
+.app-shell .myday-segmented>button:disabled {opacity:.5;cursor:default;}
+@media (max-width:370px) {
+  .app-shell .myday-segmented[data-count="4"],.app-shell #more-settings .prism-studio .myday-segmented[data-count="4"],.app-shell #more-settings .prism-studio .myday-segmented[data-count="5"] {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media (min-width:371px) {
+  .app-shell #more-settings .prism-studio .myday-segmented[data-count="5"] {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+.app-shell[data-prism-text=large] .myday-segmented>button {font-size:15px;}
+.app-shell[data-prism-text=large] .myday-segmented:is([data-count="4"],[data-count="5"]) {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media (forced-colors:active) { .myday-segment-indicator {border:2px solid Highlight;} }
+.app-shell .myday-task-slot {display:flex;align-items:flex-start;gap:5px;margin-top:5px;color:var(--accent-strong);font-size:12px;line-height:1.35;}
+.myday-task-slot svg {flex:none;margin-top:1px;}
+.app-shell .deadline-picks {display:flex;flex-wrap:wrap;gap:6px;}
+.app-shell .deadline-picks button {display:inline-flex;align-items:center;gap:5px;min-height:44px;}
+.myday-filter-count {font-size:11px;font-variant-numeric:tabular-nums;opacity:.85;font-weight:650;}
+/* The task list remains useful at 320px rather than four chips wrapping 3+1. */
+@media (max-width:370px) {
+  .app-shell .deadline-picks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+  .app-shell .deadline-picks button {justify-content:center;min-width:0;padding-inline:5px;}
+  .app-shell .tasks-screen {gap:8px;}
+  .app-shell[data-tab=tasks] .page-heading {margin-bottom:5px;}
+  .app-shell .tasks-screen .empty-panel {padding:13px 10px 12px;gap:7px;grid-template-columns:36px minmax(0,1fr);align-items:center;text-align:start;}
+  .app-shell .tasks-screen .empty-panel .empty-symbol {width:34px;height:34px;border-radius:12px;margin:0;}
+  .app-shell .tasks-screen .empty-panel h3 {justify-self:start;font-size:16px;}
+  .app-shell .tasks-screen .empty-panel .primary-button {grid-column:1/-1;min-height:44px;margin:0;width:100%;}
+}
+/* Multi-row segments have a rectangular silhouette, not a giant capsule. */
+.app-shell .study-screen .myday-segmented {border-radius:17px;}
+.app-shell .myday-focus-options .myday-segmented {border-radius:17px;}
+:root[data-theme=dark] .app-shell .myday-segment-indicator {
+  background:color-mix(in srgb,var(--surface-raised) 79%,var(--accent) 21%);
+  box-shadow:0 2px 6px #00000035,inset 0 0 0 1px color-mix(in srgb,var(--accent) 37%,var(--line));
+}
+@media (max-width:370px) {
+  .app-shell .study-screen .myday-segmented[data-count="4"],.app-shell .myday-segmented[data-count="4"],.app-shell #more-settings .prism-studio .myday-segmented[data-count="4"] {border-radius:19px;}
+}

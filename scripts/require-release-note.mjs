@@ -64,7 +64,7 @@ const isolatedRoomRelease = changed.some(isolatedRoomRuntime)
 const organizerStaticPath = file => file === "next/index.html" || /^next\/assets\/[\w.-]+\.(js|css)$/.test(file);
 const organizerStaticSafe = !execFileSync("git", ["diff", "--name-only", "--diff-filter=MD", base, head, "--", "next/assets"], {encoding:"utf8"}).trim();
 const frontendOnly = changed.every((file) => file.startsWith("frontend-next/")
-  || frontendNote.test(file) || file === "scripts/require-release-note.mjs"
+  || frontendNote.test(file) || /^docs\/research\/myday-\d{4}-\d{2}-\d{2}-[a-z0-9-]+\.md$/.test(file) || file === "scripts/require-release-note.mjs"
   || file === ".github/workflows/publish-myday-react-preview.yml"
   || (organizerStaticSafe && organizerStaticPath(file)))
   && meaningfulRuntimeChanged.every((file) => file.startsWith("frontend-next/"));

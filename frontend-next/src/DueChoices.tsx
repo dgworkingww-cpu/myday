@@ -1,3 +1,4 @@
+import Segmented from "./Segmented";
 export default function DueChoices({ value, today, tomorrow, onChange, customLabel }: {
   value: string;
   today: string;
@@ -8,12 +9,8 @@ export default function DueChoices({ value, today, tomorrow, onChange, customLab
   const choices = [[today, "Сегодня"], [tomorrow, "Завтра"], ["", "Без срока"]];
   return (
     <fieldset className="due-fieldset">
-      <legend className="field-label">Срок</legend>
-      <div className="filter-row">
-        {choices.map(([date, label]) => (
-          <button key={label} type="button" className={value === date ? "selected" : ""} aria-pressed={value === date} onClick={() => onChange(date)}>{label}</button>
-        ))}
-      </div>
+      <legend className="field-label">Срок сдачи</legend>
+      <Segmented className="filter-row" label="Быстрый выбор срока" value={value} options={choices.map(([id,label])=>({id,label}))} onChange={onChange}/>
       {value && !choices.some(([date]) => date === value) && <span className="custom-due">{customLabel}</span>}
     </fieldset>
   );
