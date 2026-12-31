@@ -1,0 +1,2 @@
+import{f as e,u as t}from"./telegram-r8UTLnJi.js";var n=e(t(),1),r=12e3;function i(e=null){let t=e,n=!1;return{commit(e){e!==t&&(t=e,n=!1)},claim(e){return e===null||e!==t||n?!1:(n=!0,!0)}}}function a(e,t,a){let o=(0,n.useRef)(i(e));return(0,n.useLayoutEffect)(()=>(o.current.commit(e),()=>o.current.commit(null)),[e]),(0,n.useEffect)(()=>{if(!e||!t)return;let n=window.setTimeout(()=>{o.current.claim(e)&&a()},r);return()=>window.clearTimeout(n)},[e,t]),()=>o.current.claim(e)}export{a as t};
+//# sourceMappingURL=media-load-watchdog-BAsksWSQ.js.map

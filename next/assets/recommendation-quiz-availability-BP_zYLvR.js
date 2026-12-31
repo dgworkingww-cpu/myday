@@ -1,0 +1,2 @@
+import{r as e,s as t}from"./svoyak-local-edition74-BzHL9wMI.js";import{t as n}from"./svoyak-editorial74-CxcY1u-U.js";function r(r){let i=e(r===`spicy`?`adult`:r,[],n).themes;return{ready:i>=6&&t(`party-inline-v63`,r===`spicy`?`adult`:r,[]).length>=6,detail:i+` тем доступны`}}export{r as quizRecommendationAvailability};
+//# sourceMappingURL=recommendation-quiz-availability-BP_zYLvR.js.map

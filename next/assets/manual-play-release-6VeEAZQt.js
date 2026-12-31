@@ -1,0 +1,2 @@
+var e=()=>{},t=Object.freeze({enabled:!1,completed:null,status:`idle`,packAvailable:!1,hush:e,replay:e,toggle:e}),n=Object.freeze({stop:e}),r=Object.freeze({}),i=(...e)=>t,a=(...e)=>n,o=(...e)=>n,s=(...e)=>r,c=(...e)=>null,l=(...e)=>null,u=(...e)=>null;export{a,s as i,u as n,i as o,c as r,o as s,l as t};
+//# sourceMappingURL=manual-play-release-6VeEAZQt.js.map

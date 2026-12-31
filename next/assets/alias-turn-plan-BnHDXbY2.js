@@ -1,0 +1,2 @@
+function e(e,t){let n=Math.max(0,Math.floor(e)),r=Math.floor(n/2),i=Math.min(Math.max(1,Math.floor(t)),r),a=[],o=0;for(let e=0;e<i;e++){let t=Math.floor(r/i)+ +(e<r%i);for(let e of[0,1])a.push({team:e,start:o,end:o+t}),o+=t}return{teamQuota:r,rounds:i,unused:n-o,ranges:a}}export{e as t};
+//# sourceMappingURL=alias-turn-plan-BnHDXbY2.js.map
