@@ -1,0 +1,114 @@
+{
+  "acceptedSHA256": "f058726943eabb408a18f5a43070e847e8392bb07b69d7aa208aed2b73ebbde1",
+  "scope": "only independently reviewed shared safe Imposter smart and mix, adult pin21 unchanged",
+  "row": {
+    "sampleIndex": 58,
+    "id": "ordinary:imposter:smart:7d35442920decece376d",
+    "auditedId": "ordinary:imposter:smart:7d35442920decece376d",
+    "scope": "ordinary",
+    "game": "imposter",
+    "mood": "smart",
+    "topics": null,
+    "adult": false,
+    "availability": "active",
+    "beforePrompt": "Чёрный список / Блокировка",
+    "beforePayload": [
+      "Чёрный список",
+      "Блокировка"
+    ],
+    "beforePromptDigest": "3e31703efc720f055c716f0350a0ff650b1d8579f7d6ee6aedae0e0597040a60",
+    "beforeMedia": null,
+    "beforeSource": null,
+    "beforeLicense": null,
+    "afterPrompt": "Отключить уведомления / Убрать чат в архив",
+    "afterPayload": [
+      "Отключить уведомления",
+      "Убрать чат в архив"
+    ],
+    "afterPromptDigest": "57492bb02f8a6a25f9404ef816ee1228047f8eb4c9c19d5603bc5c60881ad641",
+    "afterMedia": null,
+    "afterSource": null,
+    "afterLicense": null,
+    "authorReason": "Distinct common messaging actions sharing aim of reducing distractions, clear sound versus list visibility, unlike near-synonym old pair. Future shared safe bank only with parity.",
+    "previousHardStops": [
+      "mechanic"
+    ],
+    "priorIndependentReason": "Blacklist and blocking are often same feature/action; indistinguishable associations.",
+    "sourceEvidence": {
+      "role": "original fictional or voluntary social prompt, no claimed current meme, no protected media, no external factual claim"
+    },
+    "status": "author proposal only; independent gate pending",
+    "nearestSameGame": [
+      [
+        0.417910447761194,
+        "ordinary:imposter:party:1f17022af13208f36898",
+        "Спать у друга / Спать в такси"
+      ],
+      [
+        0.41379310344827586,
+        "constructor:b11-im-014",
+        "Старое уведомление"
+      ],
+      [
+        0.4050632911392405,
+        "ordinary:imposter:party:1055325c7fa61375a8b1",
+        "Залипнуть в телефоне / Уснуть с телефоном"
+      ],
+      [
+        0.3870967741935484,
+        "ordinary:imposter:spicy:1aa7fdebe76a6b6479be",
+        "Отель / Гостевая комната"
+      ],
+      [
+        0.34782608695652173,
+        "ordinary:imposter:holiday:ea299ac8c3cb707c164f",
+        "Корпоратив / Домашняя вечеринка"
+      ]
+    ],
+    "futureVersion": "ordinary shared safe Imposter new version only if local/server parity and old pins preserved; no direct current runtime change",
+    "decision": "pass",
+    "scores10": {
+      "originality": 8,
+      "humor": null,
+      "clarity": 10,
+      "emotionalReaction": 8,
+      "categoryFit": 10,
+      "mechanicFit": 10,
+      "relevance": 10,
+      "discussionPotential": 8,
+      "naturalness": 10,
+      "replayDesire": 9
+    },
+    "mean": 9.22,
+    "minApplicable": 8,
+    "hardFailures": [],
+    "independentReason": "Отключение уведомлений и архив чата — две разные распространённые функции, совпадающий мотив убрать отвлечение, отличимые следствия звук/список. Не near-synonym блокировки/чёрного списка; архив/backup прежней пары имеют отношение к хранению, не к действиям над чатом. Не умышленная шутка, блеф создаёт игру. Новые shared safe pin only, old rooms untouched.",
+    "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+    "exactBeforePayloadAndDigestVerified": true,
+    "exactAfterPayloadAndDigestVerified": true,
+    "exactAuditAndCurrentPreimageVerified": true,
+    "sameGameExactNormalizedDuplicate": false,
+    "reviewContext": {
+      "scope": "ordinary",
+      "game": "imposter",
+      "topics": null,
+      "mood": "smart",
+      "adult": false,
+      "availability": "active",
+      "intensity": null
+    },
+    "sourceVerification": "Original fictional/voluntary or everyday common-answer prompt; no claim of current trend and no external content reproduced."
+  },
+  "slots": [
+    {
+      "game": "imposter",
+      "mood": "smart",
+      "index": 6
+    },
+    {
+      "game": "imposter",
+      "mood": "mix",
+      "index": 32
+    }
+  ]
+}

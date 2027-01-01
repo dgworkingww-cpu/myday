@@ -3,11 +3,11 @@ import {parseLobbyInvite,inviteAppUrl,parseHubStart,hubStartUrl} from "./invite.
 // https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 const publicKeyHex="e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d";
 export const TUSNYA_BOT_ID="9050111427";
-export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=quality55";
+export const TUSNYA_URL="https://dgworkingww-cpu.github.io/myday/next/tusnya.html?v=online56";
 export const TUSNYA_NEWS = {
- version: "Живее и удобнее · 55",
- photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/fd3f6386c81c8a5911798ddb3e6f447cc2c306a6/frontend-next/public/tusnya/news/quality-v55.jpg",
- caption: "🔥 ТУСНЯ 55 — ЖИВЕЕ И УДОБНЕЕ\n\n• Переработана 41 карточка в разных играх: меньше странных формулировок и больше конкретных ситуаций.\n• Удалён ещё один повторяющийся сценарий. Строгие темы и добровольный 18+ сохранены.\n• При удалении игры из избранного управление остаётся на следующей карточке. Очистка поиска больше не должна неожиданно возвращать фокус в поле после касания.\n• Синхронизация мультимедиа и старые онлайн-комнаты без изменений.\n\nЗаходи, выбирай и играй!"
+ version: "Онлайн проверен · 56",
+ photo: "https://raw.githubusercontent.com/dgworkingww-cpu/myday/80214ef84f4b3b731256f28509cbe30cf28331bd/frontend-next/public/tusnya/news/online-v56.jpg",
+ caption: "🔥 ТУСНЯ 56 — ОНЛАЙН ПРОВЕРЕН\n\n• Уточнены два вопроса Свояка и обновлена одна пара слов в Самозванце. Для новых партий используются новые версии колод, старые комнаты сохраняются.\n• Проверены подключение нескольких игроков, общий экран, скрытые ответы и синхронный показ медиа.\n• Автоматически пройдено 10 000 модельных сессий на новых игровых банках и столько же на прежних (9 игр, 10 режимов). Дополнительно 300 браузерных партий в трёх локальных играх.\n\nПродолжаем улучшать вопросы и игру."
 } as const;
 const webhookDigest="a33572ff14e67110d5c34042beeffd786018b1e92c071416d608f0e43b9a7cd0";
 const enc=new TextEncoder();

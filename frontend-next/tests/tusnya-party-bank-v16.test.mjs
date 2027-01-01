@@ -1,3 +1,4 @@
+import {beforeParty27Imposter} from "./party27-preimage.mjs";
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -13,7 +14,7 @@ import {trendingDeck,imposterGroups} from '../src/games/trending-data.ts';
 import {partyMoodCount} from '../src/games/party-online-model.ts';
 const rnd=seed=>()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
 const key=x=>JSON.stringify(x),keep=()=>.999999;
-const actual=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?trendingDeck(imposterGroups,m,keep):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
+const actual=(g,m)=>g==='who'?moodPrompts('who',m):g==='spy'?moodSpyPlaces(m):g==='imposter'?beforeParty27Imposter(trendingDeck(imposterGroups,m,keep),m):freshDeck(g==='flag'?flagGroups:syncGroups,m,keep);
 test('V16 exact reviewed 15 changed slots, strict categories and immutable V15',()=>{
  assert.equal(createHash('sha256').update(readFileSync(new URL('../../supabase/functions/tusnya-party/bank-v15.ts',import.meta.url))).digest('hex'),'1a2365527335d66fc45eeea90ed62e1956558d33fa3a5b5fd1ad6e937fc3a5c4');
  let total=0,edited=0;

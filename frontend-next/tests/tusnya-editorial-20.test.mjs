@@ -37,5 +37,5 @@ test('local v8 restore, varied pictures and compatibility',()=>{
   for(const group of d.groups){assert.equal(group.clues.length,5);for(const q of group.clues){assert.ok(q.choices[q.answer]);if(q.photo)photos.add(q.photo);}}
  }}
  assert.equal(photos.size,19);
- const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:53/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);
+ const index=fs.readFileSync(new URL('../../supabase/functions/myday-svoyak/index.ts',import.meta.url),'utf8');assert.match(index,/version:5,catalog:54/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);assert.match(index,/editorialCanJoin\(roomCatalog,data\.editorialRevision\)/);
 });

@@ -1,0 +1,301 @@
+{
+  "acceptedOnlySHA256": [
+    "a6c3c3f0ffd381641e75145dedf9d62b53c8d4be0dc4bc4a3ccef626e88466b8",
+    "f058726943eabb408a18f5a43070e847e8392bb07b69d7aa208aed2b73ebbde1"
+  ],
+  "accepted": [
+    {
+      "sampleIndex": 107,
+      "id": "svoyak:53:Геймерская тусовка: Roblox и Mario:3:7e3133e8ecd2c95c3e10",
+      "auditedId": "svoyak:53:Геймерская тусовка: Roblox и Mario:3:7e3133e8ecd2c95c3e10",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Какой предмет помогает оседлать свинью в Minecraft?",
+      "beforePayload": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "beforePromptDigest": "5183709a8403d3c0b63c2614b7d3684d330b385ddadecbab5280e7ca5d116440",
+      "beforeMedia": null,
+      "beforeSource": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+      "beforeLicense": null,
+      "afterPrompt": "Что нужно закрепить на свинье в Minecraft, чтобы сесть на неё?",
+      "afterPayload": {
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом."
+      },
+      "afterPromptDigest": "03b2607d6614a04493f62dd41e5e77eb1a9126036c7e53b1c2881335ee4292b0",
+      "afterMedia": null,
+      "afterSource": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+      "afterLicense": null,
+      "authorReason": "Remove shared answer root «оседлать»; exact tier3 choices/answer/explanation and official source remain. Text-only game fact, no soundtrack or external media.",
+      "previousHardStops": [
+        "answer-giveaway"
+      ],
+      "priorIndependentReason": "Stem uses оседлать, which directly echoes седло; tier recognition becomes word-root retrieval despite fact being correct.",
+      "sourceEvidence": {
+        "role": "official Mojang primary text source, directly verified today; no media",
+        "url": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "checkedAt": "2026-12-25",
+        "evidence": "Official Minecraft mobs page lines 550–553 explicitly identifies saddle as equipment enabling pig mount. Additional official 2025 update confirms pig saddle removal. Existing source/answer/options/tier unchanged.",
+        "corroboratingURL": "https://www.minecraft.net/en-us/article/craftable-saddles-and-fresh-music"
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.46153846153846156,
+          "svoyak:53:Зум ломает мозг:3:a046e4c883c97f91f31e",
+          "Что на макрофото похоже на прозрачные кубики из Minecraft?"
+        ],
+        [
+          0.43410852713178294,
+          "svoyak:53:Размер немного вышел из чата:1:50067137ecda82ab5ea8",
+          "Что готовят на фестивале в Сеймуре, чтобы накормить толпу одним блюдом?"
+        ],
+        [
+          0.43243243243243246,
+          "svoyak:53:Улица, ты серьёзно?:1:ae23b24b8155f2115cbe",
+          "Что напоминает заднее сиденье этого чуда с колёсами?"
+        ],
+        [
+          0.423728813559322,
+          "svoyak:53:Природа сломала физику:3:e1632686be635d348053",
+          "Это не лут из Minecraft. Какой зверь оставляет такие кубики?"
+        ],
+        [
+          0.40540540540540543,
+          "svoyak:53:Интернет-абсурд 2026: от осени к декабрю:3:b91fca62d7aaa1375b6e",
+          "Что делает снежный барс с мордой кошки Мэй-Мэй в ноябрьском меме, чтобы привлечь внимание?"
+        ]
+      ],
+      "futureVersion": "future catalog54+ only; preserve exact old board53 and MyDay, same choices/correct/tier/source; no media",
+      "catalog": 53,
+      "theme": "Геймерская тусовка: Roblox и Mario",
+      "tier": 3,
+      "beforeRuntimeQuestion": {
+        "prompt": "Какой предмет помогает оседлать свинью в Minecraft?",
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом.",
+        "reference": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "source": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "aliases": [
+          "Седло"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestion": {
+        "prompt": "Что нужно закрепить на свинье в Minecraft, чтобы сесть на неё?",
+        "choices": [
+          "Поводок",
+          "Ковёр",
+          "Ножницы",
+          "Седло"
+        ],
+        "correct": 3,
+        "explanation": "Свинью можно использовать как ездовое животное с седлом.",
+        "reference": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "source": "https://www.minecraft.net/en-us/article/minecraft-mobs",
+        "aliases": [
+          "Седло"
+        ],
+        "typed": false
+      },
+      "afterRuntimeQuestionDigest": "aa54b386743f6bda1b10f8686b3f6b456b4c17bf541e84fb52650deaf7c73619",
+      "decision": "pass",
+      "scores10": {
+        "originality": 8,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 9,
+        "discussionPotential": 8,
+        "naturalness": 10,
+        "replayDesire": 8
+      },
+      "mean": 8.89,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Официальное описание Minecraft mobs, строки550–553, прямо подтверждает использование седла для поездки на свинье. Новый вопрос убирает корень «оседлать» и не выдаёт ответ; варианты все предметы, поводок/ковёр в Minecraft реальные похожие отвлекающие. Легко для опытного игрока, умеренно для общей компании; tier3 существующего набора допустим с разными уровнями подготовки. Тема широкая «Геймерская тусовка», Minecraft уже в исходной теме, фактическое обучение без шутки. Только future catalog54+, old53 и MyDay неизменны.",
+      "humorNotApplicableReason": "Factual Minecraft trivia, no joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndStagedPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Direct official Mojang https://www.minecraft.net/en-us/article/minecraft-mobs line553 confirms saddle, checked text only; no media or music retrieved. Future catalog54+ only."
+    },
+    {
+      "sampleIndex": 107,
+      "id": "svoyak:53:Гиннесс, вы серьёзно?:2:8c499c4d3c235fae6f99",
+      "auditedId": "svoyak:53:Гиннесс, вы серьёзно?:2:8c499c4d3c235fae6f99",
+      "scope": "quiz",
+      "game": "svoyak",
+      "mood": "party",
+      "topics": null,
+      "adult": false,
+      "availability": "active",
+      "beforePrompt": "Комик Блейн поднялся на заснеженную вершину, чтобы 30 минут рассказывать шутки. На какую гору?",
+      "beforePayload": {
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году."
+      },
+      "beforePromptDigest": "8a34ebbcdec9b34247425c5ccda0ac043c2ec2fcd7eaec46a494581d559a5cf3",
+      "beforeMedia": null,
+      "beforeSource": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+      "beforeLicense": null,
+      "afterPrompt": "В 2026 комик дал получасовой стендап на высочайшей горе Африки. На какой?",
+      "afterPayload": {
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году."
+      },
+      "afterPromptDigest": "87b6173cd27b263fcaf8e4f8f8056121089b91c48cae0a9bebe71cfc277620e4",
+      "afterMedia": null,
+      "afterSource": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+      "afterLicense": null,
+      "authorReason": "Adds fair geographical clue while retaining exact tier2 answer/options and unusual record; avoids arbitrary mountain guessing. Official Guinness source confirms.",
+      "previousHardStops": [
+        "obscure-factual"
+      ],
+      "priorIndependentReason": "Fact accurate and unusual, but mountain answer arbitrary among plausible peaks without geographical clue; asks obscure location rather than joke.",
+      "sourceEvidence": {
+        "role": "official primary text source, verified directly today; no media",
+        "url": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set",
+        "checkedAt": "2026-12-25",
+        "evidence": "Guinness Dec17 2026 lines59–66: Blaine Langberg performed a 30-minute set on Africa’s highest peak Kilimanjaro June19. Existing answer/tier/options/source unchanged."
+      },
+      "status": "author proposal only; independent gate pending",
+      "nearestSameGame": [
+        [
+          0.40298507462686567,
+          "svoyak:53:Ёлка была не по ГОСТу:5:507e0dd73ccaa864c8fe",
+          "В 1950-м в Сиэтле ради 3600 ламп на ёлке поставили что отдельно?"
+        ],
+        [
+          0.4027777777777778,
+          "svoyak:53:Декабрь: мемы и вирусные истории:5:a41bc7b97a5899c6602f",
+          "Из чего получился огромный «латте-арт» на море в вирусных кадрах с Сахалина?"
+        ],
+        [
+          0.3816793893129771,
+          "svoyak:53:Звери как люди:3:ef37497c1b1d12597983",
+          "Что делает белка на сломанной ветке: пранк или личная гигиена?"
+        ],
+        [
+          0.38016528925619836,
+          "svoyak:53:Где мои 2016:2:255569d4b444620368ca",
+          "Как назывался челлендж, где все замирали как фигуры?"
+        ],
+        [
+          0.37362637362637363,
+          "svoyak:53:Любовь дороже здравого смысла:4:b2adc0759e26aa81faf6",
+          "Guinness в июле 2026-го рассказал о бразильской паре, установившей рекорд за 30 секунд. Что Ренато сделал 195 раз?"
+        ]
+      ],
+      "futureVersion": "future catalog54+ only; preserve exact old board53 and MyDay, same choices/correct/tier/source; no media",
+      "catalog": 53,
+      "theme": "Гиннесс, вы серьёзно?",
+      "tier": 2,
+      "beforeRuntimeQuestion": {
+        "prompt": "Комик Блейн поднялся на заснеженную вершину, чтобы 30 минут рассказывать шутки. На какую гору?",
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году.",
+        "reference": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set"
+      },
+      "afterRuntimeQuestion": {
+        "prompt": "В 2026 комик дал получасовой стендап на высочайшей горе Африки. На какой?",
+        "choices": [
+          "Эльбрус",
+          "Килиманджаро",
+          "Фудзи",
+          "Монблан"
+        ],
+        "correct": 1,
+        "explanation": "Его стендап на вершине Килиманджаро официально получил рекорд высоты в 2026 году.",
+        "reference": "https://www.guinnessworldrecords.com/news/2026/12/american-comedian-climbs-kilimanjaro-to-break-record-with-comedy-in-the-clouds-set"
+      },
+      "afterRuntimeQuestionDigest": "51ced61d1002207e5c3c861f182850fee8e677985e157648ad745c671b8b2d9c",
+      "decision": "pass",
+      "scores10": {
+        "originality": 9,
+        "humor": null,
+        "clarity": 10,
+        "emotionalReaction": 8,
+        "categoryFit": 10,
+        "mechanicFit": 9,
+        "relevance": 10,
+        "discussionPotential": 9,
+        "naturalness": 10,
+        "replayDesire": 9
+      },
+      "mean": 9.33,
+      "minApplicable": 8,
+      "hardFailures": [],
+      "independentReason": "Guinness 17.12.2026 строки63–66 прямо подтверждает рекорд на Килиманджаро 19 июня и 30-минутное выступление. Добавлена честная подсказка «высочайшая гора Африки», соответствует лёгкому tier2 и убирает угадывание вслепую. История сама забавная, но вопрос фактический, юмор в формулировке не обязан быть. Только будущий catalog54+.",
+      "humorNotApplicableReason": "Factual fixed-answer quiz or non-comic lexical/pair target, no scripted joke intended.",
+      "exactBeforePayloadAndDigestVerified": true,
+      "exactAfterPayloadAndDigestVerified": true,
+      "exactAuditAndCurrentPreimageVerified": true,
+      "sameGameExactNormalizedDuplicate": false,
+      "reviewContext": {
+        "scope": "quiz",
+        "game": "svoyak",
+        "topics": null,
+        "mood": "party",
+        "adult": false,
+        "availability": "active",
+        "intensity": null
+      },
+      "sourceVerification": "Direct official Guinness primary, published17.12.2026, lines63–66 confirm highest land stand-up and 30 min on Kilimanjaro June19. Text only; future catalog."
+    }
+  ]
+}
